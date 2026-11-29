@@ -365,9 +365,17 @@ ol.steps b{font-weight:700;}
       <span class="sub">次の3行を打ちます。ログオフで消えているので、今日も必要です</span></li>
   </ol>
 
+  <div class="timerule"><span class="big">★</span><b>git のコマンドは1行ずつ打ち、そのたびに画面に出たものを確かめてから次の行を打ちます。</b>下の「ここで確認」と違うものが出たら、次の行を打たずに止まり、出た文をそのままにして TA HELP! を押します。<code>fatal:</code> や <code>error:</code> で始まる行が出たら、失敗しています。</div>
+
   <pre class="code">git config --global user.name "<span class="nm" data-k="fullname">【自分の名前（ローマ字）】</span>"
 git config --global user.email "<span class="nm" data-k="noreply">【noreply アドレス】</span>"
 git config --global http.proxy http://<span class="nm" data-k="userid">【同志社のユーザID】</span>@proxy.doshisha.ac.jp:8080</pre>
+
+  <p class="note">打ったあと、何も出なければ OK です。続けて次の1行で、入ったかを確かめます。</p>
+
+  <pre class="code">git config --global --list</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>user.name=</code>・<code>user.email=</code>・<code>http.proxy=</code> の3行に、自分が入れたものが出ていれば OK です（直す人以外は <code>http.proxy=</code> の行だけでかまいません）。違っていたら、その行を打ち直します。</div>
 
   <p class="note">直す人以外は、1行目と2行目を打たなくてかまいません（3行目の proxy は全員が打ちます）。<br>3行目（proxy）は、<b>学内でだけ</b>打ちます。<b>自宅など学外では打ちません。</b>打ってしまって <code>git</code> がつながらなくなったら、<code>git config --global --unset http.proxy</code> で外します。</p>
 
@@ -378,6 +386,8 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <pre class="code">git clone https://github.com/<span class="nm" data-k="owner">【リポジトリ担当のユーザー名】</span>/<span class="nm" data-k="repo">【リポジトリ名】</span>.git</pre>
 
+  <div class="verify"><b>ここで確認</b>　最初に <code>Cloning into '<span class="nm" data-k="repo">【リポジトリ名】</span>'...</code> と出て、<code>fatal:</code> の行が出ずに終われば OK です。左のエクスプローラーか、デスクトップの <code>enshu4</code> の中に <code><span class="nm" data-k="repo">【リポジトリ名】</span></code> のフォルダができています。<code>warning: auto-detection of host provider took too long</code> はエラーではないので、そのまま待ちます。<br><code>fatal: repository … not found</code> と出たら、【 】の名前が違います（掲示板の公開URLと見比べる）。<code>Failed to connect to github.com port 443</code> と出たら、3行目の proxy が入っていません。</div>
+
   <ol class="steps" start="6">
     <li>できたフォルダ（<code><span class="nm" data-k="repo">【リポジトリ名】</span></code>）を「File」→「フォルダーを開く」で開き直し、新しいターミナルで <code>git branch</code> を打つ<br>
       <span class="sub"><code>'nutc': unknown terminal type.</code> と出たら、<code>$env:TERM = "xterm"</code> を一回打ってから、もう一度打ちます（ターミナルを新しく開いたら、もう一度）</span></li>
@@ -385,7 +395,7 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <pre class="code">git branch</pre>
 
-  <div class="verify"><b>ここで確認</b>　<code>* main</code> と出れば、準備は終わりです。</div>
+  <div class="verify"><b>ここで確認</b>　<code>* main</code> と出れば、準備は終わりです。<code>fatal: not a git repository</code> と出たら、開いているのがクローンしたフォルダではありません。手順6の「フォルダーを開く」からやり直します。</div>
 
   <div class="verify"><b>ここで確認（チームで1回）</b>　スマホで公開URLを開き、ピッチで見せる操作が最後まで通るかを試します。第3週目の 16:20 のあとや、授業のあとにマージしたチームは、そのとき入ったものも含めて確かめてください。通らなければ、<a class="ulink" href="#s1-2">1-2</a> で申告します。</div>
 
@@ -484,20 +494,67 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
     <div class="ibrow"><label class="iblab" for="fb-file">直したファイル</label><div class="ibin"><input type="hidden" data-k="file" id="fb-file" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="fbpicks"><button type="button" class="fbpick" data-v="app.js">app.js</button><button type="button" class="fbpick" data-v="index.html">index.html</button><button type="button" class="fbpick" data-v="style.css">style.css</button></span><span class="ibhint">直したファイルを選びます。2つ以上直したときは、<code>git add</code> のあとに、ほかのファイルの名前を空白で区切って続けます</span><span class="ibmsg" aria-live="polite"></span></div></div>
   </div>
 
-  <pre class="code">git switch main
-git pull
-git switch -c <span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span>
-git branch</pre>
+  <div class="timerule"><span class="big">★</span><b>git のコマンドは1行ずつ打ち、そのたびに画面に出たものを確かめてから次の行を打ちます。</b>下の「ここで確認」と違うものが出たら、次の行を打たずに止まり、出た文をそのままにして TA HELP! を押します。<code>fatal:</code> や <code>error:</code> で始まる行が出たら、失敗しています。</div>
 
-  <p class="note">直して <code>Ctrl + S</code> で保存し、ブラウザで確かめたら、もう一度 <code>git branch</code> で <code>*</code> が自分のブランチに付いていることを確かめてから送ります。<code>git add</code> のあとのファイルの名前は、上の欄で選んだものに変わります。<code>git commit -m</code> の  の中は、直したことに書き換えます。</p>
+  <h3 class="sub3" id="s2-3-1" style="scroll-margin-top:70px;">① 新しい <code>main</code> から、自分のブランチを作る</h3>
 
-  <pre class="code">git add <span class="nm" data-k="file">【直したファイル】</span>
-git commit -m "スマホでボタンを押せるようにする（#<span class="nm" data-k="issue">【Issue番号】</span>）"
-git push -u origin <span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span></pre>
+  <pre class="code">git switch main</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>Switched to branch 'main'</code> か <code>Already on 'main'</code> と出れば OK です。<code>error: Your local changes … would be overwritten</code> と出たら、保存していない書き換えが残っています。TA HELP! を押します。</div>
+
+  <pre class="code">git pull</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>Already up to date.</code> か、<code>Fast-forward</code> とファイルの名前の一覧が出れば OK です。ほかのメンバーが直したものが、これで手元に入ります。</div>
+
+  <pre class="code">git switch -c <span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span></pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>Switched to a new branch '<span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span>'</code> と出れば OK です。<code>fatal: a branch named … already exists</code> と出たら、同じ名前のブランチが前からあります。上の欄の Issue の番号が正しいかを見直し、正しければ TA HELP! を押します。</div>
+
+  <pre class="code">git branch</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>*</code> が <code><span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span></code> の行に付いていれば OK です。<code>* main</code> のままなら、このあとの作業はしません。</div>
+
+  <h3 class="sub3" id="s2-3-2" style="scroll-margin-top:70px;">② 直して保存し、送る</h3>
+
+  <p class="note">直して <code>Ctrl + S</code> で保存し、ブラウザで確かめます。タブの名前の右に白い ● が残っていたら、保存されていません。</p>
+
+  <pre class="code">git status</pre>
+
+  <div class="verify"><b>ここで確認</b>　1行目が <code>On branch <span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span></code> で、<code>modified:</code> のあとに直したファイルの名前が赤い字で出ていれば OK です。<code>nothing to commit, working tree clean</code> と出たら、保存されていません。直していないファイルの名前が出ていたら、送る前に TA HELP! を押します。</div>
+
+  <p class="note"><code>git add</code> のあとのファイルの名前は、上の欄で選んだものに変わります。</p>
+
+  <pre class="code">git add <span class="nm" data-k="file">【直したファイル】</span></pre>
+
+  <pre class="code">git status</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>Changes to be committed:</code> の下に、直したファイルの名前が緑の字で出ていれば OK です。赤い字のままなら、<code>git add</code> のファイルの名前が違います。</div>
+
+  <p class="note"><code>git commit -m</code> の " " の中は、直したことに書き換えます。</p>
+
+  <pre class="code">git commit -m "スマホでボタンを押せるようにする（#<span class="nm" data-k="issue">【Issue番号】</span>）"</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>[<span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span> </code> に続けて英数字7文字と、書いた文が出て、次の行に <code>1 file changed</code> のように出れば OK です。<code>[main </code> と出たら、<code>main</code> にいたまま記録しています。送らずに TA HELP! を押します。</div>
+
+  <pre class="code">git push -u origin <span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span></pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>* [new branch]</code> の行と、<code>Create a pull request for '<span class="nm" data-k="myname">【名字】</span>-fix<span class="nm" data-k="issue">【Issue番号】</span>' on GitHub by visiting:</code> の下に <code>https://github.com/…/pull/new/…</code> が出れば OK です。<br>「Git Credential Manager」の「Connect to GitHub」の画面が出たら × で閉じ、続けて出る「拡張機能 'GitHub' が…」で「許可(A)」を押します（第3週目と同じ）。× で閉じたときに <code>(407) プロキシ認証が必要です</code> と出ますが、そのあと「許可(A)」で送れます。<br><code>! [rejected]</code> か <code>error: failed to push some refs</code> と出たら、送れていません。TA HELP! を押します。</div>
+
+  <h3 class="sub3" id="s2-3-3" style="scroll-margin-top:70px;">③ Pull Request を出して、マージする</h3>
 
   <p class="note">ターミナルに出た <code>https://github.com/…/pull/new/…</code> を <code>Ctrl</code> を押しながらクリックし、本文に次の1行を書いて「Create pull request」を押します。今日は GitHub にサインインしているのが直す人だけなので、<b>マージも直した人が行います。</b>マージの前に、チームのもう1人がその画面で、直したところを確かめます。</p>
 
   <pre class="code">closes #<span class="nm" data-k="issue">【Issue番号】</span></pre>
+
+  <div class="verify"><b>ここで確認</b>　Pull Request の画面で「Merge pull request」→「Confirm merge」を押し、紫の「Merged」が出れば OK です。Issue の一覧を開き直すと、その Issue は Open の一覧から消えています（「Closed」に移る）。「This branch has conflicts」と出てマージのボタンが押せないときは、自分で直さず TA HELP! を押します。</div>
+
+  <p class="note">マージしたら、ターミナルで手元の <code>main</code> も新しくします。</p>
+
+  <pre class="code">git switch main</pre>
+
+  <pre class="code">git pull</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>git pull</code> で <code>Fast-forward</code> と、直したファイルの名前が出れば OK です。次の Issue を直すときは、① からくり返します。</div>
 
   <div class="warn">手元で直っても、<code>main</code> にマージするまで公開URLは変わりません。マージしたら数分待ち、公開URLを開き直して確かめてください。<br><b>14:00 までに書き換えが終わらないものは、そこでやめます。</b>Pull Request を出さない（マージしない）ままなら、<code>main</code> と公開URLは変わりません。止まったときの直し方は、第3週目の 3-4 の表と同じです。</div>
 
@@ -895,8 +952,13 @@ git push -u origin <span class="nm" data-k="myname">【名字】</span>-fix<span
 
   <p class="note">チームのリポジトリをクローンした場所（<a class="ulink" href="#s1-1">1-1</a> の 6 のフォルダ）で、ターミナルから打ちます。JM教室のPCで書くときは、ログオフで消えているので、<a class="ulink" href="#s1-1">1-1</a> の準備（<code>git config</code> の3行とクローン）をもう一度してから打ちます。先に <code>git pull</code> で最新にしてください。<br>自分のコミットだけが出るので、出たものをそのまま貼ります。<b>ほかのメンバーのコミットが混じっていたら、<code>--author</code> に入れたものが違っています</b>（下の囲み）。§0 の「自分の GitHub ユーザー名」には、リポジトリ担当のものではなく、<b>自分のユーザー名</b>を書きます。</p>
 
-  <pre class="code">git pull
-git log --author="<span class="nm" data-k="noreply">【noreply アドレス】</span>" --oneline</pre>
+  <pre class="code">git pull</pre>
+
+  <div class="verify"><b>ここで確認</b>　<code>Already up to date.</code> か <code>Fast-forward</code> と出れば OK です。<code>fatal: not a git repository</code> と出たら、クローンしたフォルダを開いていません。</div>
+
+  <pre class="code">git log --author="<span class="nm" data-k="noreply">【noreply アドレス】</span>" --oneline</pre>
+
+  <div class="verify"><b>ここで確認</b>　英数字7文字とコミットの文が1行ずつ並び、自分がした変更の文だけが出ていれば OK です。全部の行を §0 に貼ります。</div>
 
   <div class="idnote"><code>'nutc': unknown terminal type.</code> と出たら、<code>$env:TERM = "xterm"</code> を一回打ってから、もう一度打ちます（第3週目の 1-1 と同じ）。<br>何も出ないときは、<code>--author</code> に入れたものが違っています。<code>git log --oneline</code> で全員の分を出し、<code>git log -1</code> で自分のコミットの <code>Author:</code> の行を確かめてから、その名前で打ち直します。</div>
 

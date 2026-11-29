@@ -349,7 +349,7 @@ ol.steps b{font-weight:700;}
     <div class="ibrow"><label class="iblab" for="ib-noreply">noreply アドレス</label><div class="ibin"><input type="text" data-k="noreply" id="ib-noreply" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="ibhint"><code>数字+ユーザー名@users.noreply.github.com</code> の形です。ブラウザで GitHub にログインし、<a class="ulink" href="https://github.com/settings/emails" target="_blank" rel="noopener">Settings → Emails</a> を開くと、ページ上部「Emails」の説明文の最後に出ています。数字つきのほうを入れます。<b>直す人以外は、授業中はブラウザで GitHub にログインしないので、空のままでかまいません</b></span><span class="ibmsg" aria-live="polite"></span></div></div>
     <div class="ibrow"><label class="iblab" for="ib-userid">同志社のユーザID</label><div class="ibin"><input type="text" data-k="userid" id="ib-userid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="ibhint">JM教室のPCにログオンするときに入れるものです。<b>パスワードは入れません</b></span><span class="ibmsg" aria-live="polite"></span></div></div>
     <div class="ibrow" data-ak="team"><label class="iblab" for="ib-team">チーム番号</label><div class="ibin"><span class="ibauto"><b class="ibautoval"></b>　最初に入れた学籍番号から、自動で入りました<button type="button" class="ibfix">違うときは直す</button></span><input type="text" data-k="team" id="ib-team" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="ibhint">「B-3」のように入れます。リポジトリ名は、ここから作ります</span><span class="ibderived" data-show="repo"></span><span class="ibmsg" aria-live="polite"></span></div></div>
-    <div class="ibrow"><label class="iblab" for="ib-owner">リポジトリ担当の GitHub ユーザー名</label><div class="ibin"><input type="text" data-k="owner" id="ib-owner" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="ibhint">公開URL（<code>https://〇〇.github.io/…</code>）の、<code>.github.io</code> の前の部分（〇〇）です。eclass「テーマ1（小板）：公開URL掲示板」の自分のチームの投稿にある公開URLを、そのままこの欄に貼ってもかまいません（〇〇の部分だけが残ります）。投稿がないときは、チームのリポジトリ担当に聞きます</span><span class="ibmsg" aria-live="polite"></span></div></div>
+    <div class="ibrow"><label class="iblab" for="ib-owner">リポジトリ担当の GitHub ユーザー名</label><div class="ibin"><input type="text" data-k="owner" id="ib-owner" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="ibhint">公開URL（<code>https://〇〇.github.io/…</code>）の、<code>.github.io</code> の前の部分（〇〇）です。eclass「テーマ1（小板）：公開URL掲示板」の自分のチームの投稿にある公開URLを、そのままこの欄に貼ってもかまいません（〇〇の部分だけが残ります）。投稿がないときは、チームのリポジトリ担当に聞きます。リポジトリを作り直したチームは、新しいリポジトリの公開URLを入れます（掲示板の投稿の URL も、今日のうちに新しいものに直しておきます）</span><span class="ibmsg" aria-live="polite"></span></div></div>
     <div class="ibrow" data-ak="sid"><label class="iblab" for="ib-sid">学籍番号</label><div class="ibin"><span class="ibauto"><b class="ibautoval"></b>　最初に入れた学籍番号から、自動で入りました<button type="button" class="ibfix">違うときは直す</button></span><input type="text" data-k="sid" id="ib-sid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに入れる"><span class="ibhint">個人レポートのファイル名に使います</span><span class="ibmsg" aria-live="polite"></span></div></div>
     <p class="ibafter">欄に入れたものは、この PC のブラウザの中だけに残ります。ログオフすると消えます。</p>
   </div>
@@ -387,7 +387,9 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <div class="verify"><b>ここで確認</b>　<code>* main</code> と出れば、準備は終わりです。</div>
 
-  <div class="idnote">AI に頼むときは、Microsoft 365 の Copilot を使います（第3週目と同じ）。GitHub Copilot が正常に使える人は、使ってもかまいません。</div>
+  <div class="verify"><b>ここで確認（チームで1回）</b>　スマホで公開URLを開き、ピッチで見せる操作が最後まで通るかを試します。第3週目の 16:20 のあとや、授業のあとにマージしたチームは、そのとき入ったものも含めて確かめてください。通らなければ、<a class="ulink" href="#s1-2">1-2</a> で申告します。</div>
+
+  <div class="idnote">AI に頼むときは、Microsoft 365 の Copilot を使います（第3週目と同じ）。GitHub Copilot が正常に使える人は、使ってもかまいません。<br>Microsoft 365 の Copilot には、ファイルを全部貼らなくてかまいません。不具合に関係するところ（関数1つ、HTML の部品1つなど）と、何をしたら何が起きるかを貼って頼みます。</div>
 
   <h2 id="s1-2" style="scroll-margin-top:70px;">1-2　申告（13:25 まで）</h2>
 
@@ -539,6 +541,8 @@ git push -u origin <span class="nm" data-k="myname">【名字】</span>-fix<span
       <li>ピッチで使う PC に、ピッチ資料と公開URLを開いておく（<a class="ulink" href="#s4-1">4-1</a>）</li>
     </ul>
   </div>
+
+  <p class="note">ログインや登録が要るアプリは、デモ用のアカウントを1つ作っておき、ブースではそれで入ってもらいます。触ってもらう人に、自分のメールアドレスやパスワードを入れさせないでください。</p>
 
   <div class="foot">PART 3 ／ 14:25 締切・会場の準備</div>
 </section>

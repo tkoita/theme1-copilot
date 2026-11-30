@@ -230,12 +230,216 @@ ol.steps b{font-weight:700;}
 @media (max-width:640px){.infobox .ibrow{grid-template-columns:1fr;}.infobox .iblab{padding-top:0;}}
 @media print{.namebox input{border:1px solid #999;}}
 </style>
+<style>
+/* ---- 送る欄・できたボタン・みんなの進み具合・止まったらボタン（2026-11-10）----
+   ネットワーク応用（tkoita/Net）第4回/教員用/live/live.css と同じ作り。色はテーマ1のティールにそろえる：
+   ティール ＝ 欄と人数、緑 ＝ できた、アンバー ＝ 止まっている・人の側、赤 ＝ 止まっている人数 */
+/* 自分の学籍番号（1ページ目のいちばん上） */
+.me{margin:0 0 16px;padding:12px 16px;background:#fff;border:2px solid #0f766e;border-radius:10px;font-size:13px;color:#111827;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.me .mel{flex:1 1 320px;min-width:0;}
+.me label{font-weight:800;margin-right:8px;}
+.me input{font:inherit;font-size:16px;padding:6px 10px;border:1.5px solid #94a3b8;border-radius:7px;width:11em;max-width:100%;}
+.me .ok{margin-left:8px;font-weight:800;color:#0f6b60;}
+.me .msg.ok{color:#0f6b60;font-weight:800;margin-left:8px;} .me .msg.bad{color:#b91c1c;font-weight:800;margin-left:8px;}
+.me .passrow{display:none;margin-top:8px;}
+.topnotice .me p.hint{margin:6px 0 0;font-size:12.2px;line-height:1.7;color:#3d4957;}
+.me .myteam{margin:8px 0 2px;font-size:15px;font-weight:700;color:#0b4f49;}
+.me .myteam b{font-size:22px;color:#1565c0;margin:0 4px;}
+.me .myteam.none{font-size:13px;color:#8a5a00;font-weight:600;}
+.me .mer{flex:0 0 auto;min-width:150px;text-align:center;background:#e6f6f4;border:1px solid #9fd5cd;border-radius:10px;padding:8px 14px;color:#0b4f49;font-size:12.5px;font-weight:700;line-height:1.5;}
+.me .mer .bignum{font-size:26px;}
+.me .mer .t{display:block;font-size:11px;font-weight:600;color:#5a6a7a;}
+@media (max-width:640px){.me .mer{flex:1 1 100%;}}
+
+/* 手順ごとの「できた」「ここで止まった」 */
+.stepcheck{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 18px;padding:9px 14px;border:1.5px dashed #2f8f55;border-radius:10px;background:#f2fbf5;font-size:13px;}
+.stepcheck .sl{font-weight:800;color:#14532d;margin-right:4px;}
+.stepcheck button{font:inherit;font-weight:800;font-size:13.5px;padding:6px 16px;border-radius:8px;cursor:pointer;}
+.stepcheck button:disabled{opacity:.55;cursor:default;}
+.stepcheck .sdone{border:0;background:#2f8f55;color:#fff;}
+.stepcheck .sstuck{border:1.5px solid #d39e1c;background:#fff;color:#7c5200;}
+.stepcheck .scount{font-size:12.4px;color:#334155;}
+.stepcheck .scount b{font-size:15px;font-variant-numeric:tabular-nums;}
+.stepcheck .scount .red{color:#b91c1c;}
+.stepcheck.done{border-style:solid;background:#dcf5e3;}
+.stepcheck .shint{font-size:12px;color:#7c5200;}
+.stepcheck .selapsed{flex-basis:100%;font-size:12.4px;color:#475569;}
+.stepcheck .selapsed b{font-variant-numeric:tabular-nums;color:#14532d;}
+.stepcheck .msg{flex-basis:100%;font-size:12.4px;font-weight:800;}
+.stepcheck .msg:empty{display:none;}
+.msg.ok{color:#0f6b60;} .msg.bad{color:#b91c1c;}
+
+/* みんなの進み具合・結果 */
+.live{margin-top:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-top:4px solid #0f766e;border-radius:8px;font-size:12.8px;}
+.live h4{margin:0 0 6px;font-size:14px;}
+.live .wait{color:#8a6200;font-weight:700;margin:4px 0;}
+.live p{margin:6px 0;}
+.lstat{font-size:12px;font-weight:700;color:#0b4f49;background:#e6f6f4;border-radius:6px;padding:3px 9px;display:inline-block;margin:0 0 8px;}
+.bars .b{display:grid;grid-template-columns:13em 1fr 3em;gap:8px;align-items:center;margin:3px 0;}
+.bars .b .l{font-weight:700;font-size:12.4px;}
+.bars .b .t{height:16px;background:#eef1f5;border-radius:4px;overflow:hidden;}
+.bars .b .t i{display:block;height:100%;background:#0f766e;transition:width .6s;}
+.bars .b.ok .t i{background:#2f8f55;}
+.bars .b.am .t i{background:#d39e1c;}
+.bars .b.rd .t i{background:#c2410c;}
+.bars .b .n{text-align:right;font-weight:800;font-family:"SFMono-Regular",Consolas,Menlo,monospace;}
+.bignum{font-size:22px;font-weight:800;color:#0b4f49;font-family:"SFMono-Regular",Consolas,Menlo,monospace;}
+.bignum.red{color:#b91c1c;}
+@media (max-width:640px){.bars .b{grid-template-columns:8.5em 1fr 2.6em;}}
+
+/* 送る欄（授業アンケート） */
+.send{margin-top:16px;padding:14px 16px;border:2px solid #0f766e;border-radius:12px;background:#f3fbfa;font-size:13.2px;line-height:1.7;}
+.send h4{margin:0 0 8px;font-size:14.5px;color:#0b4f49;}
+.send .row{display:grid;grid-template-columns:1fr;gap:4px;padding:7px 0;border-top:1px dashed #9fd5cd;}
+.send .row .lab{font-weight:800;}
+.send input,.send select,.send textarea{font:inherit;font-size:15px;padding:6px 9px;border:1.5px solid #94a3b8;border-radius:7px;background:#fff;color:#111827;max-width:100%;}
+.send textarea{width:100%;min-height:4.6em;resize:vertical;box-sizing:border-box;}
+.send .chips{display:flex;flex-wrap:wrap;gap:6px;}
+.send .chips label{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1.5px solid #9fd5cd;border-radius:20px;background:#fff;cursor:pointer;font-weight:700;font-size:12.8px;}
+.send .chips input{width:auto;margin:0;}
+.send .chips label:has(input:checked){background:#0f766e;border-color:#0f766e;color:#fff;}
+.send .go{font:inherit;font-size:15px;font-weight:800;padding:9px 24px;border-radius:9px;border:0;background:#0f766e;color:#fff;cursor:pointer;margin-top:8px;}
+.send .go:disabled{background:#94a3b8;cursor:default;}
+.send .msg{display:block;margin-top:8px;font-weight:800;}
+.send .hint{font-size:12px;color:var(--soft);}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:16px;}
+.pair>.send,.pair>.live{margin-top:0;}
+.live.flash{animation:liveflash 1.4s ease-out;}
+@keyframes liveflash{0%{box-shadow:0 0 0 4px #d39e1c;}100%{box-shadow:0 0 0 0 rgba(211,158,28,0);}}
+@media (max-width:760px){.pair{grid-template-columns:1fr;}}
+
+/* 止まったらボタン（右下に固定） */
+.help{position:fixed;right:14px;bottom:14px;z-index:80;font-size:13px;}
+.help .open{font:inherit;font-weight:800;font-size:15px;letter-spacing:.03em;padding:11px 20px;border-radius:26px;border:0;background:#b91c1c;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;}
+.help .open:disabled{opacity:.6;cursor:default;}
+.help .open.on{background:#d39e1c;color:#1c2027;animation:helppulse 1.6s ease-in-out infinite;}
+.help .open.taken{background:#2f8f55;color:#fff;animation:none;}
+@keyframes helppulse{0%,100%{box-shadow:0 0 0 0 rgba(211,158,28,.7);}50%{box-shadow:0 0 0 9px rgba(211,158,28,0);}}
+.help .panel{display:none;position:absolute;right:0;bottom:56px;width:300px;max-width:calc(100vw - 28px);background:#fff;border:2px solid #d39e1c;border-radius:12px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.18);}
+.help.show .panel{display:block;}
+.help select{font:inherit;font-size:14px;width:100%;padding:6px;border:1.5px solid #94a3b8;border-radius:7px;margin:6px 0;}
+.help button.s{font:inherit;font-weight:800;padding:7px 14px;border-radius:8px;border:0;background:#d39e1c;color:#1c2027;cursor:pointer;margin-right:6px;}
+.help button.r{font:inherit;font-weight:800;padding:7px 14px;border-radius:8px;border:1.5px solid #0f6b60;background:#fff;color:#0f6b60;cursor:pointer;margin-top:8px;}
+.help .hstate{display:block;font-size:14px;}
+.help .msg{display:block;margin-top:6px;font-weight:700;font-size:12.4px;}
+.help .shint{display:block;margin-top:6px;font-size:12px;color:#7c5200;}
+/* TA 用：呼び出しの帯（TA の番号を入れたページにだけ出る） */
+/* TA の画面（html.tamode）：TA の帯（.tabar）が、ヘッダの下の行と時刻の札を隠していた（2026-11-17）。
+   live.js の placeTa() が、ヘッダを時刻の札の下まで伸ばし（padding-bottom）、帯の top をヘッダのすぐ下に合わせる（58px は、合わせる前の仮の値）。
+   時刻の札の場所と形は、学生の画面と同じ（ヘッダの右下。Net・Syspro と同じ） */
+.tabar{position:fixed;left:0;right:0;top:58px;z-index:90;max-height:46vh;overflow:auto;background:#7f1d1d;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:14px;}
+.tabar[hidden]{display:none;}
+.tabar.quiet{background:#14532d;}
+.tabar .tahead{padding:6px 16px;font-weight:800;font-size:13px;letter-spacing:.04em;background:rgba(0,0,0,.25);}
+.tabar .tarow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 16px;border-top:1px solid rgba(255,255,255,.25);}
+.tabar .tarow.call{background:#b91c1c;animation:taflash 1.2s ease-in-out infinite;}
+.tabar .tarow.call.taken{background:#7c2d12;animation:none;}
+.tabar .tarow.stuck{background:#fde68a;color:#422006;}
+@keyframes taflash{0%,100%{background:#b91c1c;}50%{background:#ef4444;}}
+.tabar .tteam{font-size:26px;font-weight:900;font-family:"SFMono-Regular",Consolas,Menlo,monospace;min-width:3.2em;}
+.tabar .tarow.stuck .tteam{font-size:17px;}
+.tabar .tkind{font-weight:900;}
+.tabar .tat{font-weight:700;}
+.tabar .tmin{font-variant-numeric:tabular-nums;}
+.tabar .tby{font-weight:800;background:rgba(255,255,255,.2);border-radius:6px;padding:1px 8px;}
+.tabar button{font:inherit;font-weight:800;font-size:14px;padding:6px 16px;border-radius:8px;border:0;background:#fff;color:#7f1d1d;cursor:pointer;margin-left:auto;}
+.tabar button.sv{background:#dcf5e3;color:#14532d;}
+.tabar button:disabled{opacity:.6;}
+.tabar .tmsg{flex-basis:100%;font-weight:800;}
+.tabar .tmsg:empty{display:none;}
+/* GitHub のしくみの確認（宿題の節） */
+.quiz .chips{flex-direction:column;align-items:flex-start;}
+.quiz .chips label{border-radius:10px;}
+.quiz .qrow.qhit .lab::after{content:"　○ 正解";color:#15803d;}
+.quiz .qrow.qmiss .lab::after{content:"　× ちがいます";color:#b91c1c;}
+.quiz .chips label.right{border-color:#15803d;box-shadow:0 0 0 2px #86efac;}
+.quiz .qwhy{display:block;margin-top:4px;padding:6px 10px;border-left:4px solid #0f766e;background:#fff;font-size:12.8px;line-height:1.7;}
+.quiz .qwhy[hidden]{display:none;}
+/* 役割のボタン（PART 4） */
+.rolepick{margin:16px 0 18px;padding:12px 16px 12px;border:1.5px solid #0f766e;border-left-width:6px;border-radius:10px;background:#f0fdfa;font-size:13.5px;}
+.rolepick .rlead{margin:0 0 8px;font-size:13.4px;line-height:1.75;}
+.rolepick .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px dashed #5eaaa2;}
+.rolepick .rn{font-weight:800;min-width:9em;color:#134e4a;}
+.rolepick button{font:inherit;font-weight:800;font-size:13.5px;padding:6px 16px;border-radius:8px;cursor:pointer;}
+.rolepick .rtake{border:0;background:#0f766e;color:#fff;}
+.rolepick .rtake:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
+.rolepick .rdrop{border:1.5px solid #94a3b8;background:#fff;color:#334155;font-size:12.6px;padding:4px 12px;}
+.rolepick .rwho{font-weight:700;color:#475569;}
+.rolepick .rrow.taken .rwho{color:#0f172a;font-weight:800;}
+.rolepick .rrow.mine{background:#ccfbf1;margin:0 -8px;padding:8px;border-radius:8px;}
+.rolepick .rrow.mine .rwho{color:#115e59;font-weight:900;}
+.rolepick .rstate{display:block;margin-top:8px;font-size:12.4px;color:#475569;}
+.rolepick .msg{display:block;font-weight:800;font-size:12.8px;}
+@media print{.help,.send,.me,.stepcheck,.live,.tabar,.rolepick{display:none!important;}}
+
+/* 書く欄（ノートの代わり。2026-11-11）。.team はチームで1つの欄 */
+.notebox{margin:14px 0 18px;padding:12px 16px 10px;border:2px solid #0f766e;border-radius:12px;background:#f3fbfa;font-size:13.2px;line-height:1.7;}
+.notebox.team{border-color:#7c3aed;background:#f7f3ff;}
+.notebox .nlead{margin:0 0 6px;font-size:13.4px;}
+.notebox .nscope{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:20px;background:#0f766e;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;}
+.notebox.team .nscope{background:#7c3aed;}
+.notebox .nrow{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 0;}
+.notebox .nrow .lab{font-weight:800;}
+.notebox input,.notebox select,.notebox textarea{font:inherit;font-size:15px;padding:6px 9px;border:1.5px solid #94a3b8;border-radius:7px;background:#fff;color:#111827;max-width:100%;box-sizing:border-box;}
+.notebox textarea{width:100%;resize:vertical;}
+.notebox .nrow input{width:100%;}
+.notebox .notest{display:block;min-height:1.5em;font-size:12.4px;font-weight:700;color:#0b4f49;}
+.notebox .notest.bad{color:#b45309;}
+.notebox .sentprev{margin:8px 0 2px;padding:9px 12px;border-radius:8px;background:#fff;border:1.5px dashed #7c3aed;font-size:14.5px;line-height:1.9;}
+.notebox .sentprev i{font-style:normal;color:#94a3b8;}
+.notebox .sentprev b{background:#fde68a;padding:0 3px;border-radius:3px;}
+.notebox .sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 12px;}
+@media (max-width:640px){.notebox .sgrid{grid-template-columns:1fr;}}
+.notebox table.ntbl{width:100%;border-collapse:collapse;margin:6px 0;}
+.notebox table.ntbl th{background:#7c3aed;color:#fff;font-size:12px;padding:5px 6px;text-align:left;line-height:1.35;}
+.notebox table.ntbl td{padding:3px 3px;border-bottom:1px solid #ddd6fe;vertical-align:middle;}
+.notebox table.ntbl td input,.notebox table.ntbl td select{width:100%;font-size:14px;padding:5px 6px;}
+.notebox table.ntbl td.num{width:4.6em;}
+.notebox table.ntbl td.typ{width:8.6em;}
+.notebox table.ntbl td.sum{width:9.5em;font-weight:800;font-size:13px;padding-left:8px;}
+.notebox table.ntbl tr.cut td.sum{color:#b91c1c;font-weight:700;font-size:12px;}
+.notebox table.ntbl tr.top td.sum{background:#fde68a;}
+.notebox details{margin:6px 0;border-top:1px dashed #c4b5fd;padding-top:4px;}
+.notebox details summary{cursor:pointer;font-weight:800;padding:4px 0;}
+.notesum .nsout{margin:6px 0;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #9fd5cd;white-space:pre-wrap;font-size:13px;line-height:1.7;max-height:26em;overflow:auto;}
+.notesum .ncopy{font:inherit;font-size:14px;font-weight:800;padding:7px 18px;border-radius:9px;border:0;background:#0f766e;color:#fff;cursor:pointer;}
+@media print{.notebox .notest,.notesum .ncopy{display:none;}}
+</style>
+<style>
+/* ---- Trouble Report（右下の黒いボタンと、送る欄） */
+.trbtn{position:fixed;right:150px;bottom:14px;z-index:79;font-weight:800;font-size:14px;padding:11px 16px;border-radius:26px;background:#1f2937;color:#fff!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(0,0,0,.25);}
+.trbtn:hover{background:#374151;}
+@media print{.trbtn{display:none!important;}}
+.report{border:2px solid #b91c1c;background:#fff5f5;border-radius:12px;padding:14px 16px;margin:14px 0;}
+.report h4{margin:0 0 8px;color:#b91c1c;font-size:16px;}
+.report label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px;}
+.report input[type=text],.report textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c7ccd4;border-radius:6px;background:#fff;}
+.report .paste{border:2px dashed #b91c1c;border-radius:8px;background:#fff;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:10px;color:#6b7280;font-size:13px;text-align:center;cursor:text;outline:none;}
+.report .paste:focus{background:#fffaf0;}
+.trfig .cap{display:block;font-size:12.5px;color:#4b5563;margin-bottom:8px;}
+.report .rsteps{margin:4px 0 6px 20px;padding:0;font-size:13.5px;line-height:1.7;}
+.report kbd{font-family:inherit;font-size:12px;font-weight:700;border:1px solid #9ca3af;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;}
+.report .pastebtn{font:inherit;font-weight:800;font-size:14px;padding:8px 18px;border-radius:20px;border:0;background:#b91c1c;color:#fff;cursor:pointer;}
+.report .clr{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:16px;border:1px solid #9ca3af;background:#fff;cursor:pointer;}
+.report .paste.has{border-style:solid;border-color:#16a34a;background:#f0fdf4;}
+.report .paste .okline{color:#166534;font-weight:800;font-size:13.5px;}
+.report .paste img{max-width:100%;max-height:320px;border:1px solid #d9dee5;border-radius:4px;}
+.report .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;}
+.report .go{font:inherit;font-weight:800;font-size:15px;padding:9px 22px;border-radius:22px;border:0;background:#b91c1c;color:#fff;cursor:pointer;margin-top:12px;}
+.report .go:disabled{opacity:.6;cursor:default;}
+.report .msg{margin-left:10px;font-weight:700;font-size:13px;}
+.report .msg.ok{color:#166534;}.report .msg.bad{color:#b91c1c;}
+</style>
 </head>
 <body>
 
 <header class="topnav">
   <div class="inner">
-    <a class="brand" href="index.html" title="資料一覧（第1〜3週目）へ">第4週目 進行マニュアル：テーマ1（小板）<span>情報システム演習実験II</span></a>
+    <style>.topnav .inner{height:auto;min-height:54px;padding:5px 0;}.brandstack{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;}.brandstack .prev{font-size:11.5px;font-weight:800;color:#0f766e;text-decoration:none;white-space:nowrap;line-height:1.2;}.brandstack .prev:hover{text-decoration:underline;text-underline-offset:3px;}@media (max-width:640px){.brandstack{flex:0 1 auto;min-width:0;}.brandstack .prev{font-size:11px;}.brandstack .brand{white-space:normal;font-size:11.5px;line-height:1.35;}}@media print{.brandstack .prev{display:none!important;}}</style>
+    <div class="brandstack"><a class="brand" href="index.html" title="資料一覧（第1〜3週目）へ">第4週目 進行マニュアル：テーマ1（小板）<span>情報システム演習実験II</span></a><a class="prev" href="第3週目_進行マニュアル：テーマ1（小板）.html">← 第3週授業資料</a></div>
+    <style>.midstack{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;}.midstack .links{width:100%;}.midstack .mid{font-size:11.5px;font-weight:800;color:#0f766e;text-decoration:none;white-space:nowrap;line-height:1.2;}.midstack .mid:hover{text-decoration:underline;text-underline-offset:3px;}@media print{.midstack .mid{display:none!important;}}</style>
+    <div class="midstack">
     <div class="links">
       <a href="#overview">この日の全体像</a>
       <a href="#part1">PART 1</a>
@@ -246,11 +450,23 @@ ol.steps b{font-weight:700;}
       <a href="#part6">PART 6</a>
       <a href="#report">個人レポート</a>
     </div>
-    <a class="go" href="#report">レポートを見る</a>
+    <a class="mid" href="#progress">みんなの進み具合 ↓</a>
+    </div>
+    <style>.gostack{position:relative;}.nowclock{position:absolute;right:0;top:calc(100% + 9px);z-index:5;font-size:12px;font-weight:800;color:#3d4957;background:#fff;border:1px solid #c2cbd6;box-shadow:0 2px 6px rgba(20,30,45,.12);white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 8px;}.nowclock .ncm{font-weight:700;margin-left:5px;}.nowclock .ncd{display:block;text-align:right;font-weight:800;color:#14532d;}.nowclock .ncd:empty{display:none;}.nowclock .ncb{display:block;min-width:132px;height:7px;margin:3px 0 3px;border-radius:4px;background:#e2e8f0;overflow:hidden;}.nowclock .ncb i{display:block;height:100%;width:100%;border-radius:4px;background:#94a3b8;transition:width .6s linear;}.nowclock .ncb.run i{background:#0f766e;}.nowclock .ncb.soon i{background:#d39e1c;}.nowclock .ncb.over i{background:#dc2626;}.nowclock.over .ncb{background:#fecaca;}.nowclock.soon{background:#fde68a;border-color:#d39e1c;color:#7c4a00;}.nowclock.over{background:#fee2e2;border-color:#dc2626;color:#b91c1c;}@media (max-width:640px){.nowclock .ncm{display:block;margin-left:0;text-align:right;}}@media print{.nowclock{display:none!important;}}</style><style>.gostack{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;}</style>
+    <div class="gostack"><a class="go" href="#report">レポートを見る</a><span class="nowclock" aria-live="off"><span class="ncb" title="いま見ている PART の残り時間"><i></i></span><b class="nct">--:--</b><span class="ncm"></span><span class="ncd"></span></span></div>
   </div>
 </header>
 
 <section class="topnotice" id="top">
+  <div class="me">
+    <div class="mel">
+    <label for="me-sid">自分の学籍番号</label><input id="me-sid" name="sid" inputmode="numeric" autocomplete="off" placeholder="半角の数字"><span class="ok"></span>
+    <p class="myteam" hidden></p>
+    <div class="passrow"><label for="me-pass">合言葉</label><input id="me-pass" name="pass" autocomplete="off"> <span class="hint">教室で伝えます</span></div>
+    <p class="hint">最初に1回だけ入れてください。このブラウザが覚えます（JM教室のPCは、ログオフすると消えます）。手順が1つ終わるたびに「できた」を押してください。止まったら「ここで止まった」を、TA に来てほしいときは右下の「TA HELP!」を押します。<b>状態が変わったら（直った・また止まった）、そのたびにボタンを押し直してください。</b>押した人数は、1人目が押したときから教室の全員に見えます。誰が押したかは出ません。</p>
+    </div>
+    <div class="mer" data-show="joined"></div>
+  </div>
   <h2>今日やること</h2>
   <p>最終回です。14:25 までに仕上げ、ピッチで3分話し、ブースでほかのチームに触ってもらって、17:40 に終わります。新しい機能は作りません。直すのは、公開URLで実際に起きる不具合だけです。</p>
 
@@ -261,6 +477,7 @@ ol.steps b{font-weight:700;}
     <li><b>14:25 締切</b>　この時点の <code>main</code>（公開URL）を、成果物として評価します。書き換えは 14:00 まで（→ <a class="ulink" href="#part3">PART 3</a>）。</li>
     <li><b>AI は Microsoft 365 の Copilot</b>　第3週目と同じです。GitHub Copilot が正常に使える人は、使ってもかまいません。</li>
     <li><b>GitHub にサインインするのは、各チームで不具合を直す1人だけ</b>　サインインは最初の1回だけにします（→ <a class="ulink" href="#s1-1">1-1</a>）。</li>
+    <li><b>困ったとき</b>　まず資料の表で探し、次に Microsoft 365 の Copilot に聞きます。それでも直らなければ、いちばん下の <a class="ulink" href="#treport">Trouble Report</a> を送って、右下の「TA HELP!」を押します。</li>
     <li><b>時刻</b>　13:10〜17:40。休憩は 14:40〜14:55 と 16:25〜16:40 が目安で、チームごとに区切りのよいところで取ってかまいません。14:55 のピッチと 16:40 のブースの後半には、全員そろってください。</li>
     <li><b>新しい宿題は出しません</b>　授業のあとに出すのは、個人レポート、ピッチ資料と A4 ポスター（公開URL掲示板）、次のグループへのアドバイス（公開URL掲示板）の3つです。期限はどれも<b>翌週の月曜 17:00</b>（→ <a class="ulink" href="#s6-2">6-2</a>）。祝日などで変わるときは、実験ガイダンス資料の指示に従ってください。</li>
   </ul>
@@ -329,7 +546,7 @@ ol.steps b{font-weight:700;}
 </section>
 
 <!-- ============================ PART 1 ============================ -->
-<section class="sheet k1" id="part1">
+<section class="sheet k1" id="part1" data-start="13:10" data-end="13:25" data-label="PART 1">
   <div class="eyebrow">PART <span class="no">1</span><span class="badge">13:10〜13:25</span></div>
   <h1>開始確認</h1>
   <p class="lead">出席を送り、PC の準備をし、困っていることがあれば申告します。JM教室のPCはログオフで元に戻るので、準備は今日もやり直します。</p>
@@ -397,6 +614,8 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <div class="verify"><b>ここで確認</b>　<code>* main</code> と出れば、準備は終わりです。<code>fatal: not a git repository</code> と出たら、開いているのがクローンしたフォルダではありません。手順6の「フォルダーを開く」からやり直します。</div>
 
+  <div class="stepcheck" data-step="p1a"><span class="sl">1-1 準備ができた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-p1a">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="p1a">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+
   <div class="verify"><b>ここで確認（チームで1回）</b>　スマホで公開URLを開き、ピッチで見せる操作が最後まで通るかを試します。第3週目の 16:20 のあとや、授業のあとにマージしたチームは、そのとき入ったものも含めて確かめてください。通らなければ、<a class="ulink" href="#s1-2">1-2</a> で申告します。</div>
 
   <div class="idnote">AI に頼むときは、Microsoft 365 の Copilot を使います（第3週目と同じ）。GitHub Copilot が正常に使える人は、使ってもかまいません。<br>Microsoft 365 の Copilot には、ファイルを全部貼らなくてかまいません。不具合に関係するところ（関数1つ、HTML の部品1つなど）と、何をしたら何が起きるかを貼って頼みます。</div>
@@ -431,11 +650,13 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <p class="note">次のリンクから「個人レポート テンプレート（Markdown）」をダウンロードし、一度開いておいてください。<br><a class="ulink" href="data:text/markdown;charset=utf-8;base64,PCEtLQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiDmg4XloLHjgrfjgrnjg4bjg6DmvJTnv5Llrp/pqJNJSSDvvI8g44OG44O844OeMe+8mkdpdEh1YiBDb3BpbG90IOOBq+OCiOOCi+mWi+eZuuWun+e/kgog5YCLIOS6uiDjg6wg44OdIOODvCDjg4ggIOODhiDjg7Mg44OXIOODrCDjg7wg44OICj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCiDjgJDlv4XjgZrlrojjgovjgZPjgajjgJEKICAxLiDjgZPjga7jg5XjgqHjgqTjg6vjga7opovlh7rjgZfvvIgjIyDCpzAg44CcICMjIMKnOO+8ieOCkuOAgTHjgaTjgoLlpInjgYjjgarjgYTjg7vmtojjgZXjgarjgYQKICAyLiDjg5XjgqHjgqTjg6vlkI3jgpLjgIzlrabnsY3nlarlj7df5rCP5ZCNLm1k44CN44Gr5aSJ5pu044GX44Gm5o+Q5Ye644GZ44KLCiAgMy4g5o+Q5Ye644Gv44CM44GT44GuTWFya2Rvd27jg5XjgqHjgqTjg6sx44Gk44Gg44GR44CN44CCWklQ44O7V29yZOODu1BERuODu+eUu+WDj+OBr+S4jeWPrwogIDQuIOWun+ihjOe1kOaenOOBr+OCueOCr+ODquODvOODs+OCt+ODp+ODg+ODiOOBp+OBr+OBquOBj+OAgeOCs+ODvOODieODluODreODg+OCr+OBq+aWh+Wtl+OBp+iyvOOCiwogIDUuIOacrOaWhyAyLDAwMOOAnDIsNTAw5a2X44GM55uu5a6J77yI44Kz44O844OJ44OW44Ot44OD44Kv44O76KGo44Gv5a2X5pWw44Gr5ZCr44KB44Gq44GE77yJCiAgNi4g44GT44Gu44Kz44Oh44Oz44OI77yIPCEtLSAtLT7vvInjga/mtojjgZXjgZrjgavmrovjgZfjgabjgojjgYQKCiDjgJDmnJ/pmZDjgJHnrKw06YCx55uu44Gu57+M6YCx44Gu5pyI5pucIDE3OjAwCiAgICAgICAg4oC756Wd5pel44Gq44Gp44Gn5aSJ44KP44KL5aC05ZCI44GM44GC44KK44G+44GZ44CC5a6f6aiT44Ks44Kk44OA44Oz44K56LOH5paZ44Gu5oyH56S644Gr5b6T44Gj44Gm44GP44Gg44GV44GE44CCCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KLS0+CgojIOWAi+S6uuODrOODneODvOODiO+8mkdpdEh1YiBDb3BpbG90IOOBq+OCiOOCi+mWi+eZuuWun+e/kgoKLS0tCgojIyDCpzDjgIDln7rmnKzmg4XloLEKCnwg6aCF55uuIHwg6KiY5YWl5qyEIHwKfC0tLXwtLS18Cnwg5a2m57GN55Wq5Y+3IHwgfAp8IOawj+WQjSB8IHwKfCDjg4Hjg7zjg6Dnlarlj7cgfCB8Cnwg44OB44O844Og44Gu44OG44O844Oe77yI56ysMemAseebruOBq+axuuOCgeOBn+S4gOaWh++8iSB8IHwKfCDjg6rjg53jgrjjg4jjg6rjga4gVVJMIHwgfAp8IOWFrOmWi1VSTCB8IHwKfCDoh6rliIbjga4gR2l0SHViIOODpuODvOOCtuODvOWQje+8iOODquODneOCuOODiOODquaLheW9k+OBruOCguOBruOBp+OBr+OBquOBj+OAgeiHquWIhuOBruOCguOBru+8iSB8IHwKCiMjIyDoh6rliIbjga7jgrPjg5/jg4Pjg4jkuIDopqcKCjwhLS0g44OB44O844Og44Gu44Oq44Od44K444OI44Oq44Gu44OV44Kp44Or44OA44Gn44CB5LiL44GuMuihjOOCkuaJk+OBoeOAgeWHuuWKm+OCkuOBneOBruOBvuOBvuiyvOOCiuS7mOOBkeOBpuOBj+OBoOOBleOBhO+8iOWKoOW3peOBl+OBquOBhOOBk+OBqO+8iQogICAgIGdpdCBwdWxsCiAgICAgZ2l0IGxvZyAtLWF1dGhvcj0i6Ieq5YiG44GuIG5vcmVwbHkg44Ki44OJ44Os44K5IiAtLW9uZWxpbmUKICAgICAnbnV0Yyc6IHVua25vd24gdGVybWluYWwgdHlwZS4g44Go5Ye644Gf44KJ44CB5YWI44GrICAkZW52OlRFUk0gPSAieHRlcm0iICDjgpLkuIDlm57miZPjgaQKICAgICDkvZXjgoLlh7rjgarjgYTjgajjgY3jga/jgIFnaXQgbG9nIC0xIOOBp+iHquWIhuOBruOCs+ODn+ODg+ODiOOBriBBdXRob3I6IOOBruihjOOCkueiuuOBi+OCgeOAgeOBneOBruWQjeWJjeOBp+aJk+OBoeebtOOBmQogICAgIOOBu+OBi+OBruODoeODs+ODkOODvOOBruOCs+ODn+ODg+ODiOOBjOa3t+OBmOOBo+OBpuOBhOOBn+OCieOAgS0tYXV0aG9yIOOBq+WFpeOCjOOBn+OCguOBruOBjOmBleOBo+OBpuOBhOOCiyAtLT4KCmBgYArvvIjjgZPjgZPjgasgZ2l0IGxvZyDjga7lh7rlipvjgpLosrzjgovvvIkKYGBgCgotLS0KCiMjIMKnMeOAgOaLheW9k+OBl+OBn+mDqOWIhuOBqOWun+ijheWGheWuuQoKPCEtLSA0MDDlrZfnqIvluqbjgILjgIzjganjga7jg5XjgqHjgqTjg6vjga7jgIHjganjga7plqLmlbDjgpLjgIHjganjga4gUHVsbCBSZXF1ZXN0IOOBp+abuOOBhOOBn+OBi+OAjeOBjOWIhuOBi+OCi+OCiOOBhuOBq+abuOOBj+OBk+OBqOOAggogICAgIOOAjOeUu+mdouOCkuaLheW9k+OBl+OBn+OAjeOBruOCiOOBhuOBquabuOOBjeaWueOBp+OBr+OAgeS9leOCkuOBl+OBn+OBi+WIhuOBi+OCiuOBvuOBm+OCk+OAgiAtLT4KCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKKiroh6rliIbjgYzmm7jjgYTjgZ/kuLvjgarjgajjgZPjgo0qKgoKfCDjg5XjgqHjgqTjg6vlkI0gfCDplqLmlbDlkI3jg7vloLTmiYAgfCBQdWxsIFJlcXVlc3QgIyB8CnwtLS18LS0tfC0tLXwKfCB8IHwgIyB8CnwgfCB8ICMgfAp8IHwgfCAjIHwKCi0tLQoKIyMgwqcy44CA5L2/44Gj44Gf44OX44Ot44Oz44OX44OINeS7tgoKPCEtLSA15Lu25b+F6aCI44CCMeS7tuOBq+OBpOOBjeS4i+OBrjXpoIXnm67jgpLjgZnjgbnjgabln4vjgoHjgovjgZPjgajjgIIKICAgICDimIUgMeOBruOAjOWun+mam+OBq+aJk+OBo+OBn+aWh+mdouOAjeOBr+WOn+aWh+OBruOBvuOBvuOAguaVtOOBiOOBpuabuOOBjeebtOOBleOBquOBhOOBk+OBqOOAggogICAgIOKYhSDnrKwy44O7M+mAseebruOBqyBQdWxsIFJlcXVlc3Qg44Gu5pys5paH44Gr6LK844Gj44Gf44CMQ29waWxvdCDjgavpoLzjgpPjgaDmlofjgI3jgYvjgonlhpnjgZnjgZPjgajvvIhHaXRIdWIg44GuIFB1bGwgcmVxdWVzdHMg44Gu44K/44OW44Gn44CB6Ieq5YiG44GuIFB1bGwgUmVxdWVzdCDjgpLplovjgY/jgajoqq3jgoHjgovvvInjgIIKICAgICDimIUg5omT44Gj44Gf5paH6Z2i44GM5q6L44Gj44Gm44GE44Gq44GE44Go44GN44Gv44CB44Kz44O844OJ44GL44KJ6YCG566X44GX44Gm5q2j55u044Gr5pu444GN44CB44CM6KiY6Yyy44GM44Gq44GE44Gu44Gn44CB44Kz44O844OJ44GL44KJ6YCG566X44GX44Gf44CN44Go5pu444GN5re744GI44KL44GT44Go44CCIC0tPgoKIyMjIOODl+ODreODs+ODl+ODiCAxCgoqKjEuIOWun+mam+OBq+aJk+OBo+OBn+aWh+mdou+8iOWOn+aWh+OBruOBvuOBvu+8iSoqCgpgYGAK77yI44GT44GT44Gr6LK844KL77yJCmBgYAoKKioyLiDjgarjgZzjgZ3jgYbmm7jjgYTjgZ/jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKjMuIOWHuuOBpuOBjeOBn+OCguOBruOBruaJseOBhCoq77ya44CA44Gd44Gu44G+44G+5o6h55SoIO+8jyDnm7TjgZfjgabmjqHnlKgg77yPIOaNqOOBpuOBn+OAgOKGkOOAgCoqMeOBpOOBoOOBkeaui+OBl+OBpuOAgeOBu+OBi+OCkua2iOOBmSoqCgoqKjQuIOebtOOBl+OBn+WgtOWQiOOAgeOBqeOBk+OCkuOBqeOBhuebtOOBl+OBn+OBiyoqCgrvvIjjgZPjgZPjgavmm7jjgY/jgILjgIzjgZ3jga7jgb7jgb7mjqHnlKjjgI3jgIzmjajjgabjgZ/jgI3jga7loLTlkIjjga/jgIHjgZ3jga7nkIbnlLHjgpLmm7jjgY/vvIkKCioqNS4g44Gd44Gu44Kz44O844OJ44Gv5LuK44Gp44GT44Gr44GC44KL44GLKirvvJrjgIDjg5XjgqHjgqTjg6vlkI3jgIDjgIDjgIDjgIDjgIDvvI/jgIDooYzjgIDjgIDjgIDjgIDjgIDjgYLjgZ/jgooKCi0tLQoKIyMjIOODl+ODreODs+ODl+ODiCAyCgoqKjEuIOWun+mam+OBq+aJk+OBo+OBn+aWh+mdou+8iOWOn+aWh+OBruOBvuOBvu+8iSoqCgpgYGAK77yI44GT44GT44Gr6LK844KL77yJCmBgYAoKKioyLiDjgarjgZzjgZ3jgYbmm7jjgYTjgZ/jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKjMuIOWHuuOBpuOBjeOBn+OCguOBruOBruaJseOBhCoq77ya44CA44Gd44Gu44G+44G+5o6h55SoIO+8jyDnm7TjgZfjgabmjqHnlKgg77yPIOaNqOOBpuOBnwoKKio0LiDnm7TjgZfjgZ/loLTlkIjjgIHjganjgZPjgpLjganjgYbnm7TjgZfjgZ/jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKjUuIOOBneOBruOCs+ODvOODieOBr+S7iuOBqeOBk+OBq+OBguOCi+OBiyoq77ya44CA44OV44Kh44Kk44Or5ZCN44CA44CA44CA44CA44CA77yP44CA6KGM44CA44CA44CA44CA44CA44GC44Gf44KKCgotLS0KCiMjIyDjg5fjg63jg7Pjg5fjg4ggMwoKKioxLiDlrp/pmpvjgavmiZPjgaPjgZ/mlofpnaLvvIjljp/mlofjga7jgb7jgb7vvIkqKgoKYGBgCu+8iOOBk+OBk+OBq+iyvOOCi++8iQpgYGAKCioqMi4g44Gq44Gc44Gd44GG5pu444GE44Gf44GLKioKCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKKiozLiDlh7rjgabjgY3jgZ/jgoLjga7jga7mibHjgYQqKu+8muOAgOOBneOBruOBvuOBvuaOoeeUqCDvvI8g55u044GX44Gm5o6h55SoIO+8jyDmjajjgabjgZ8KCioqNC4g55u044GX44Gf5aC05ZCI44CB44Gp44GT44KS44Gp44GG55u044GX44Gf44GLKioKCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKKio1LiDjgZ3jga7jgrPjg7zjg4njga/ku4rjganjgZPjgavjgYLjgovjgYsqKu+8muOAgOODleOCoeOCpOODq+WQjeOAgOOAgOOAgOOAgOOAgO+8j+OAgOihjOOAgOOAgOOAgOOAgOOAgOOBguOBn+OCigoKLS0tCgojIyMg44OX44Ot44Oz44OX44OIIDQKCioqMS4g5a6f6Zqb44Gr5omT44Gj44Gf5paH6Z2i77yI5Y6f5paH44Gu44G+44G+77yJKioKCmBgYArvvIjjgZPjgZPjgavosrzjgovvvIkKYGBgCgoqKjIuIOOBquOBnOOBneOBhuabuOOBhOOBn+OBiyoqCgrvvIjjgZPjgZPjgavmm7jjgY/vvIkKCioqMy4g5Ye644Gm44GN44Gf44KC44Gu44Gu5omx44GEKirvvJrjgIDjgZ3jga7jgb7jgb7mjqHnlKgg77yPIOebtOOBl+OBpuaOoeeUqCDvvI8g5o2o44Gm44GfCgoqKjQuIOebtOOBl+OBn+WgtOWQiOOAgeOBqeOBk+OCkuOBqeOBhuebtOOBl+OBn+OBiyoqCgrvvIjjgZPjgZPjgavmm7jjgY/vvIkKCioqNS4g44Gd44Gu44Kz44O844OJ44Gv5LuK44Gp44GT44Gr44GC44KL44GLKirvvJrjgIDjg5XjgqHjgqTjg6vlkI3jgIDjgIDjgIDjgIDjgIDvvI/jgIDooYzjgIDjgIDjgIDjgIDjgIDjgYLjgZ/jgooKCi0tLQoKIyMjIOODl+ODreODs+ODl+ODiCA1CgoqKjEuIOWun+mam+OBq+aJk+OBo+OBn+aWh+mdou+8iOWOn+aWh+OBruOBvuOBvu+8iSoqCgpgYGAK77yI44GT44GT44Gr6LK844KL77yJCmBgYAoKKioyLiDjgarjgZzjgZ3jgYbmm7jjgYTjgZ/jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKjMuIOWHuuOBpuOBjeOBn+OCguOBruOBruaJseOBhCoq77ya44CA44Gd44Gu44G+44G+5o6h55SoIO+8jyDnm7TjgZfjgabmjqHnlKgg77yPIOaNqOOBpuOBnwoKKio0LiDnm7TjgZfjgZ/loLTlkIjjgIHjganjgZPjgpLjganjgYbnm7TjgZfjgZ/jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKjUuIOOBneOBruOCs+ODvOODieOBr+S7iuOBqeOBk+OBq+OBguOCi+OBiyoq77ya44CA44OV44Kh44Kk44Or5ZCN44CA44CA44CA44CA44CA77yP44CA6KGM44CA44CA44CA44CA44CA44GC44Gf44KKCgotLS0KCiMjIMKnM+OAgENvcGlsb3Qg44GM44GG44G+44GP5YON44GL44Gq44GL44Gj44Gf5aC06Z2iCgo8IS0tIDHku7bjgaDjgZHjgIIzMDDlrZfnqIvluqbjgILkuovliY3mupblgpnjg57jg4vjg6XjgqLjg6vjga7jgIw044Gk44Gu6JC944Go44GX56m044CN44Gu44Gp44KM44Gr5b2T44Gf44KL44GL44KS5YWI44Gr6YG444KT44Gn44GL44KJ6Kqs5piO44GZ44KL44GT44Go44CCIC0tPgoKKirjganjgozjgavlvZPjgZ/jgovjgYsqKu+8iDHjgaTjgaDjgZHmrovjgZfjgabjgIHjgbvjgYvjgpLmtojjgZnvvIkKCi0g4pGgIOW5s+awl+OBp+mWk+mBleOBiOOCi+OAguOBl+OBi+OCguiHquS/oea6gOOAheOBqwotIOKRoSDkvZXjgoLogIPjgYjjgZrjgasgYFRhYmAg44KS5oq844GX57aa44GR44Gm44CB6Ieq5YiG44Gu44Kz44O844OJ44GM5YiG44GL44KJ44Gq44GP44Gq44Gj44GfCi0g4pGiIOWFpeWKm+OBl+OBpuOBr+OBhOOBkeOBquOBhOOCguOBruOCkuWFpeWKm+OBl+OBn++8iOOBl+OBi+OBkeOBn+WgtOWQiOOCguWQq+OCgOOAgkFQSSDjgq3jg7zjg7vjg5Hjgrnjg6/jg7zjg4njg7vlgIvkurrmg4XloLHjgarjganjgpLjgIHjg4Hjg6Pjg4Pjg4jmrITjgoTjgrPjg7zjg4njgavlhaXjgozjgZ/jgajjgY3jgILjgrPjg7zjg4njgpLmtojjgZXjgozjgZ/jg7vmm7jjgY3mj5vjgYjjgonjgozjgZ/jgajjgY3jga8g4pGgIOOBiyDikaTvvIkKLSDikaMgQUkg44Gu5Yip55So44Or44O844Or44Gv44CB5o6I5qWt44GU44Go44Gr6YGV44GGCi0g4pGkIOOBneOBruS7lgoKKirkvZXjgYzotbfjgY3jgZ/jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKuOBqeOBhuOChOOBo+OBpuawl+OBpeOBhOOBn+OBi+OAguOBvuOBn+OBr+OAgeOBquOBnOawl+OBpeOBkeOBquOBi+OBo+OBn+OBiyoqCgrvvIjjgZPjgZPjgavmm7jjgY/vvIkKCioq5Y6f5Zug44Gu6ICD5a+fKioKCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKLS0tCgojIyDCpzTjgIDjgrPjg7zjg4njga7oqqzmmI4KCjwhLS0g4piFIOOBhOOBoeOBsOOCk+Wkp+S6i+OBquOBqOOBk+OCjeOBp+OBmeOAguizquWVj+OBq+etlOOBiOOCi+OBi+OCj+OCiuOBq+OAgeaWh+eroOOBp+iqrOaYjuOBl+OBpuOCguOCieOBhuOBqOOBk+OCjeOBp+OBmeOAggogICAgIOadoeS7tu+8muiHquWIhuOBjCBQdWxsIFJlcXVlc3Qg44Gn5a6f6Zqb44Gr6Kem44Gj44Gf6Zai5pWw44Gn44CBMTDooYzku6XkuIrjgYLjgovjgoLjga7jgIIKICAgICBDU1Mg44Gu44Or44O844Or44KEIEhUTUwg44Gu6YOo5ZOB44Gv44CB6Zai5pWw44Gn44Gv44Gq44GE77yIQ1NT44O7SFRNTCDjgaDjgZHjgpLmi4XlvZPjgZfjgZ/kurrjga/jgIHkuIvjga7jgIzplqLmlbDjgpIx44Gk44KC5pu444GE44Gm44GE44Gq44GE44Go44GN44CN44Gu44Go44GK44KK44Gr44GZ44KL77yJ44CCCiAgICAgNC00IOOBruOAjOWLleOBi+OBl+OBn+e1kOaenOOAjeOBq+OBr+OAgeWun+mam+OBq+WLleOBi+OBl+OBpuWHuuOBn+OCguOBruOBoOOBkeOCkuiyvOOCi+OAguWHuuOBpuOBhOOBquOBhOOCqOODqeODvOaWh+OCkuS9nOOBo+OBpuabuOOBi+OBquOBhOOAggogICAgIDEw6KGM5Lul5LiK44Gu6Zai5pWw44KS6Kem44Gj44Gm44GE44Gq44GE44Go44GN44Gv44CB6Kem44Gj44Gf6Zai5pWw44Gu44GG44Gh44GE44Gh44Gw44KT6ZW344GE44KC44Gu44KS6YG444Gz44CBCiAgICAg44Gd44Gu6Zai5pWw44KS5ZG844Gz5Ye644GX44Gm44GE44KL44Go44GT44KN44KC5ZCI44KP44Gb44Gm6Kqs5piO44GZ44KL77yI5ZCI44KP44Gb44GmMTDooYzku6XkuIrvvInjgIIKICAgICDplqLmlbDjgpIx44Gk44KC5pu444GE44Gm44GE44Gq44GE44O75aSJ44GI44Gm44GE44Gq44GE44Go44GN77yISFRNTOODu0NTU+ODu+ODh+ODvOOCv+OBoOOBkeOCkuaLheW9k+OBl+OBn+OBqOOBjeOBquOBqe+8ieOBr+OAgQogICAgIOiHquWIhuOBjOabuOOBhOOBnyBIVE1MIOOChOODh+ODvOOCv+OCkuS9v+OBo+OBpuOBhOOCi+ODgeODvOODoOOBrumWouaVsO+8iDEw6KGM5Lul5LiK77yJ44KS6YG444G244CCCiAgICAgNC0xIOOBq+OAgeOBneOBrumWouaVsOOBr+iHquWIhuOBjOabuOOBhOOBn+OCguOBruOBp+OBr+OBquOBhOOBk+OBqOOBqOOAgeiHquWIhuOBjOabuOOBhOOBn+OBqOOBk+OCje+8iOimgee0oOOBriBpZOODu+ODh+ODvOOCv+OBrumgheebruWQjeOBquOBqe+8ieOBrgogICAgIOOBqeOBk+OCkuOBneOBrumWouaVsOOBjOS9v+OBo+OBpuOBhOOCi+OBi+OCkuabuOOBj+OAgjHooYzjgZrjgaToqqzmmI7jgZnjgovjga7jga/jgZ3jga7plqLmlbDjgafjgIHoh6rliIbjga4gSFRNTCDjgoTjg4fjg7zjgr/jga8x6KGM44Ga44Gk44Gn44Gq44GP44Gm44KI44GE44CCIC0tPgoKKirpgbjjgpPjgaDplqLmlbAqKu+8muOAgOODleOCoeOCpOODq+WQjeOAgOOAgOOAgOOAgOOAgO+8j+OAgOmWouaVsOWQjeOAgOOAgOOAgOOAgOOAgO+8j+OAgFB1bGwgUmVxdWVzdCAjCgojIyMgNC0x44CA44GT44Gu6Zai5pWw44Gv5L2V44KS44GZ44KL44KC44Gu44GLCgrvvIgy44CcM+ihjOOBp+abuOOBj++8iQoKIyMjIDQtMuOAgOOCs+ODvOODieacrOS9kwoKYGBgCu+8iOOBk+OBk+OBq+OCs+ODvOODieOCkuiyvOOCi++8iQpgYGAKCiMjIyA0LTPjgIAx6KGM44Ga44Gk44Gu6Kqs5piOCgo8IS0tIOOCs+ODvOODieOBruihjOeVquWPt+OBqOWvvuW/nOOBleOBm+OBpuabuOOBj+OBk+OBqOOAguOBvuOBqOOCgeOBpuOAjOODh+ODvOOCv+OCkuWHpueQhuOBl+OBpuOBhOOCi+OAjeOBp+OBr+iqrOaYjuOBq+OBquOCiuOBvuOBm+OCk+OAgiAtLT4KCnwg6KGMIHwg5L2V44KS44GX44Gm44GE44KL44GLIHwKfC0tLXwtLS18CnwgfCB8CnwgfCB8CnwgfCB8CgojIyMgNC0044CA44GT44Gu6Zai5pWw44GM5aOK44KM44KL5YWl5YqbCgo8IS0tIOesrDLpgLHnm67jga7lrr/poYzikaHjgIzjgrPjg7zjg4noqqzmmI7jg47jg7zjg4jjgI3jga7jgIzjganjgYbjgYTjgYbjgajjgY3jgavlo4rjgozjgovjgYvjgI3jgajlkIzjgZjogIPjgYjmlrnjgafjgZnjgIIKICAgICDlo4rjgozjgovlhaXlipvjgYzopovjgaTjgYvjgonjgarjgYTjgajjgY3jga/jgIHoqabjgZfjgZ/lhaXlipvvvIjnqbrjga7jgb7jgb7jg7vjgajjgabjgoLplbfjgYTmloflrZfjg7vmlbDlrZfjgafjgarjgYTjgoLjga7jgarjganvvInjgpIKICAgICAy44Gk5Lul5LiK44Go44CB44Gd44Gu57WQ5p6c44KS6LK844KK44CB44Gq44Gc5aOK44KM44Gq44GL44Gj44Gf44GL44KS5pu444GP44CCCiAgICAg6Zai5pWw44KS5pu444GE44Gm44GE44Gq44GE5Lq644Gv44CB6Ieq5YiG44GM5pu444GE44Gf44OH44O844K/44Gu5YG044Gn5aOK44KM44KL5L6L77yI6aCF55uu44GM56m644Gu44KC44Gu44O76KGo6KiY44Gu5o+644KM44Gq44Gp77yJ44KS6YG444KT44Gn44KC44KI44GE44CCIC0tPgoKKirkuI7jgYjjgZ/lhaXlipsqKgoKYGBgCu+8iOWFt+S9k+eahOOBquWApOOCkuabuOOBj++8iQpgYGAKCioq5YuV44GL44GX44Gf57WQ5p6c77yI4piFIOOCueOCr+ODquODvOODs+OCt+ODp+ODg+ODiOOBp+OBr+OBquOBj+OAgeaWh+Wtl+OBp+iyvOOCi++8iSoqCgpgYGAK77yI44GT44GT44Gr57WQ5p6c44O744Ko44Op44O844Oh44OD44K744O844K444KS6LK844KL77yJCmBgYAoKKirjgarjgZzlo4rjgozjgovjga7jgYsqKgoK77yI44GT44GT44Gr5pu444GP77yJCgotLS0KCiMjIMKnNeOAgOODhuOCueODiOWNlOWKm+iAheOBruWjsOOBqOOAgeebtOOBl+OBn+OBk+OBqOOBruWvvuW/nOihqAoKPCEtLSDnrKwy6YCx55uu44Gu44OG44K544OI6KiY6Yyy44Go44CB56ysM+mAseebruOBriBJc3N1ZeODu+WGjeODhuOCueODiOOBruiomOmMsuOBi+OCieabuOOBjeWGmeOBmeOAgjPooYzjgZnjgbnjgabln4vjgoHjgovjgZPjgajjgIIKICAgICDjgIzoqIDjgo/jgozjgZ/jgZPjgajjgI3jga/opoHntITjgZvjgZrjgIHnm7jmiYvjgYzlrp/pmpvjgavlj6PjgavjgZfjgZ/oqIDokYnjgpLjgZ3jga7jgb7jgb7mm7jjgY/jgIIgLS0+Cgp8ICMgfCDoqIDjgo/jgozjgZ/jgZPjgajvvIjljp/mlofjga7jgb7jgb7vvIkgfCBJc3N1ZSAjIHwgUHVsbCBSZXF1ZXN0ICMgfCDlho3jg4bjgrnjg4jjgafoqbDjgb7jgonjgarjgY/jgarjgaPjgZ/jgYsgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCAxIHwgfCAjIHwgIyB8IOKXiyDvvI8gw5cg77yPIOeiuuOBi+OCgeOBpuOBhOOBquOBhCB8CnwgMiB8IHwgIyB8ICMgfCDil4sg77yPIMOXIO+8jyDnorrjgYvjgoHjgabjgYTjgarjgYQgfAp8IDMgfCB8ICMgfCAjIHwg4peLIO+8jyDDlyDvvI8g56K644GL44KB44Gm44GE44Gq44GEIHwKCioq44GT44Gu6KGo44Gr44Gk44GE44Gm44CB44Gy44Go44GT44GoKirvvIjDlyDjgoTjgIznorrjgYvjgoHjgabjgYTjgarjgYTjgI3jgYzjgYLjgovloLTlkIjjga/jgIHjgZ3jga7nkIbnlLHvvIkKCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKLS0tCgojIyDCpzbjgIDkuojmg7PjgYzlpJbjgozjgZ/jgZPjgagKCjwhLS0gMeS7tuOBoOOBkeOAgjMwMOWtl+eoi+W6puOAguOBhuOBvuOBj+OBhOOBo+OBn+ipseOBp+OBr+OBquOBj+OAgeWkluOCjOOBn+OBu+OBhuOCkuabuOOBj+OAggogICAgIOOAjOOBquOBnOOBneOBhuS6iOaDs+OBl+OBn+OBruOBi+OAjeOBqOOAjOWun+mam+OBr+OBqeOBhuOBoOOBo+OBn+OBruOBi+OAjeOBruS4oeaWueOCkuW/heOBmuabuOOBj+OBk+OBqOOAgiAtLT4KCioq6Ieq5YiG44Gv44GT44GG5LqI5oOz44GX44Gm44GE44GfKioKCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKKirlrp/pmpvjga/jgZPjgYbjgaDjgaPjgZ8qKgoK77yI44GT44GT44Gr5pu444GP77yJCgoqKuOBquOBnOWkluOCjOOBn+OBqOiAg+OBiOOCi+OBiyoqCgrvvIjjgZPjgZPjgavmm7jjgY/vvIkKCi0tLQoKIyMgwqc344CA44OB44O844Og6ZaL55m677yIR2l077yJ44Gn6LW344GN44Gf5ZWP6aGMCgo8IS0tIDMwMOWtl+eoi+W6puOAguaJk+OBo+OBn+OCs+ODnuODs+ODieOCkuW/heOBmuWQq+OCgeOCi+OBk+OBqOOAggogICAgIOOAjOOCs+ODs+ODleODquOCr+ODiOOBjOi1t+OBjeOBn+OBjOino+axuuOBl+OBn+OAjeOBoOOBkeOBp+OBr+OAgeS9leOCkuOBl+OBn+OBi+WIhuOBi+OCiuOBvuOBm+OCk+OAgiAtLT4KCioq5L2V44GM6LW344GN44Gf44GLKioKCu+8iOOBk+OBk+OBq+abuOOBj++8iQoKKirjganjgYbop6PmsbrjgZfjgZ/jgYvvvIjmiZPjgaPjgZ/jgrPjg57jg7Pjg4nvvIkqKgoKYGBgYmFzaArvvIjjgZPjgZPjgavmm7jjgY/vvIkKYGBgCgoqKuasoeOBq+WQjOOBmOOBk+OBqOOBjOi1t+OBjeOBquOBhOOBn+OCgeOBq+OAgeS9leOCkuOBmeOBueOBjeOBoOOBo+OBn+OBiyoqCgrvvIjjgZPjgZPjgavmm7jjgY/vvIkKCi0tLQoKIyMgwqc444CA55Sf5oiQQUnjga7liKnnlKjnlLPlkYoKCjwhLS0g5q2j55u044Gr5pu444GE44Gm44GP44Gg44GV44GE44CC55Sz5ZGK44GX44Gf44GT44Go6Ieq5L2T44Gv5rib54K544GX44G+44Gb44KT44CCIC0tPgoKKirjgZPjga7jg6zjg53jg7zjg4jjgpLmm7jjgY/jga7jgavjgIHnlJ/miJBBSe+8iENoYXRHUFTjg7tDbGF1ZGXjg7tDb3BpbG90IOOBquOBqe+8ieOCkuS9v+OBhOOBvuOBl+OBn+OBiyoqCgotIOS9v+OBo+OBpuOBhOOBquOBhAotIOS9v+OBo+OBnwoKKirkvb/jgaPjgZ/loLTlkIjjgIHkvZXjgavkvb/jgaPjgZ/jgYsqKu+8iOS+i++8muaXpeacrOiqnuOBruaOqOaVsuOAgeani+aIkOOBruebuOirh+OAgeS4i+abuOOBjeOBruS9nOaIkO+8iQoK77yI44GT44GT44Gr5pu444GP77yJCgoqKuS9v+OBo+OBn+ODhOODvOODq+OBruWQjeWJjSoqCgrvvIjjgZPjgZPjgavmm7jjgY/vvIkKCi0tLQoKIyMg5o+Q5Ye644GZ44KL5YmN44Gr56K644GL44KB44KL44GT44GoCgo8IS0tIOaPkOWHuuOBmeOCi+WJjeOBq+OAgeiHquWIhuOBp+eiuuOBi+OCgeOBpuOBj+OBoOOBleOBhOOAguOBk+OBruashOOBr+a2iOOBleOBmuOBq+aui+OBmeOBk+OBqOOAgiAtLT4KCi0gWyBdIOODleOCoeOCpOODq+WQjeOCkiBg5a2m57GN55Wq5Y+3X+awj+WQjS5tZGAg44Gr5aSJ44GI44GfCi0gWyBdICoqTWFya2Rvd24g44OV44Kh44Kk44OrMeOBpOOBoOOBkSoq44KS5Ye644GZ77yIWklQ44O7V29yZOODu1BERuODu+eUu+WDj+OCkuWQq+OCgeOBquOBhO+8iQotIFsgXSDopovlh7rjgZfvvIhgIyMgwqcwYCDjgJwgYCMjIMKnOGDvvInjgpIx44Gk44KC5aSJ44GI44Gm44GE44Gq44GE44O75raI44GX44Gm44GE44Gq44GECi0gWyBdIMKnMCDjgasgYGdpdCBsb2dgIOOBruWHuuWKm+OCkuiyvOOBo+OBnwotIFsgXSDCpzIg44Gu44OX44Ot44Oz44OX44OI44GMICoqNeS7tioq44GC44KLCi0gWyBdIMKnMiDjga7lkITku7bjgafjgIEz44Gk44Gu44GG44GhKiox44Gk44Gg44GRKirjgpLmrovjgZfjgZ8KLSBbIF0gwqc0IOOBp+mBuOOCk+OBoOmWouaVsOOBjCAqKjEw6KGM5Lul5LiKKirjgYLjgovvvIjotrPjgorjgarjgYTjgajjgY3jga/jgIHlkbzjgbPlh7rjgZfjgabjgYTjgovjgajjgZPjgo3jgajlkIjjgo/jgZvjgabjgILplqLmlbDjgpLmm7jjgYTjgabjgYTjgarjgYTjgajjgY3jga/jgIHoh6rliIbjga4gSFRNTCDjgoTjg4fjg7zjgr/jgpLkvb/jgYbplqLmlbDvvIkKLSBbIF0gwqc0LTQg44Gr44CB5YuV44GL44GX44Gf57WQ5p6c44KSKirmloflrZfjgacqKuiyvOOBo+OBnwotIFsgXSDCpzUg44Gu6KGo44Gr44CBSXNzdWUg44Gu55Wq5Y+344GoIFB1bGwgUmVxdWVzdCDjga7nlarlj7fjgpLmm7jjgYTjgZ8KLSBbIF0g5pys5paH44GM44CB55uu5a6J44GuICoqMiwwMDDjgJwyLDUwMOWtlyoq44GP44KJ44GE44GC44KLCi0gWyBdIMKnOCDjgpLmm7jjgYTjgZ8KCi0tLQoK5ZCM5b+X56S+5aSn5a2m44CA5oOF5aCx44K344K544OG44Og5ryU57+S5a6f6aiTSUkg77yPIOODhuODvOODnjHvvJpHaXRIdWIgQ29waWxvdCDjgavjgojjgovplovnmbrlrp/nv5IK" download="個人レポート_テンプレート.md">個人レポート_テンプレート.md をダウンロードする</a><br>中身の説明は PART 6 で行います。先に見ておくと、ピッチやブースで書けそうなことに気づきやすくなります。</p>
 
+  <div class="stepcheck" data-step="p1b"><span class="sl">1-5 テンプレートを開いた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-p1b">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="p1b">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+
   <div class="foot">PART 1 ／ 開始確認</div>
 </section>
 
 <!-- ============================ PART 2 ============================ -->
-<section class="sheet k2" id="part2">
+<section class="sheet k2" id="part2" data-start="13:25" data-end="14:25" data-label="PART 2">
   <div class="eyebrow">PART <span class="no">2</span><span class="badge">13:25〜14:25</span></div>
   <h1>最終仕上げ ／ 通し練習</h1>
   <p class="lead">公開URLで起きる不具合を直し、3分を計って練習します。</p>
@@ -558,6 +779,8 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <div class="warn">手元で直っても、<code>main</code> にマージするまで公開URLは変わりません。マージしたら数分待ち、公開URLを開き直して確かめてください。<br><b>14:00 までに書き換えが終わらないものは、そこでやめます。</b>Pull Request を出さない（マージしない）ままなら、<code>main</code> と公開URLは変わりません。止まったときの直し方は、第3週目の 3-4 の表と同じです。</div>
 
+  <div class="stepcheck" data-step="s23"><span class="sl">2-3 直してマージした（直す人）</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s23">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s23">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+
   <h2 id="s2-4" style="scroll-margin-top:70px;">2-4　通し練習（14:00〜14:25）</h2>
 
   <ul style="font-size:13.3px;line-height:1.85;">
@@ -568,11 +791,13 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
     <li>ピッチで使う PC（チームの島の1台）で、ピッチ資料と公開URLを開いて練習します。本番はこの PC の画面を教卓から全員の画面に映します（<a class="ulink" href="#s4-1">4-1</a>）。</li>
   </ul>
 
+  <div class="stepcheck" data-step="s24"><span class="sl">2-4 3分に収まった</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s24">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s24">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+
   <div class="foot">PART 2 ／ 最終仕上げ・通し練習</div>
 </section>
 
 <!-- ============================ PART 3 ============================ -->
-<section class="sheet k3" id="part3">
+<section class="sheet k3" id="part3" data-start="14:25" data-end="14:40" data-label="PART 3">
   <div class="eyebrow">PART <span class="no">3</span><span class="badge">14:25〜14:40</span></div>
   <h1>14:25 締切 ／ 会場の準備</h1>
   <p class="lead">14:25 で <code>main</code> へのマージを止め、この時点の公開URLを成果物として評価します。そのあと、自分たちの島をブースにします。</p>
@@ -584,6 +809,8 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
   <p class="note">このあとマージすると、ピッチの直前や最中に公開URLの画面が変わったり、動かなくなったりすることがあります。マージしてから公開URLに出るまで数分かかり、そのあいだは古い画面や途中の画面が出るためです。通し練習で確かめたものと違うものを見せることにもなります。</p>
 
   <div class="warn"><b>14:25 のあとにマージしてよいのは、公開URLが開かない・真っ白になるのを直すときだけです。</b>そのときは、手を挙げて TA に知らせてから行います。発表中に不具合に気づいても、直さずにおいてください。気づいたことは、個人レポートの §6 に書けます。</div>
+
+  <div class="stepcheck" data-step="s31"><span class="sl">3-1 14:25 に公開URLが開けた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s31">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s31">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <h2 id="s3-2" style="scroll-margin-top:70px;">3-2　ブースの準備（自分たちの島）</h2>
 
@@ -601,11 +828,13 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <p class="note">ログインや登録が要るアプリは、デモ用のアカウントを1つ作っておき、ブースではそれで入ってもらいます。触ってもらう人に、自分のメールアドレスやパスワードを入れさせないでください。</p>
 
+  <div class="stepcheck" data-step="s32"><span class="sl">3-2 ブースの準備ができた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s32">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s32">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+
   <div class="foot">PART 3 ／ 14:25 締切・会場の準備</div>
 </section>
 
 <!-- ============================ PART 4 ============================ -->
-<section class="sheet k4" id="part4">
+<section class="sheet k4" id="part4" data-start="14:55" data-end="15:50" data-label="PART 4">
   <div class="eyebrow">PART <span class="no">4</span><span class="badge">14:55〜15:50</span></div>
   <h1>ピッチ（1チーム3分）</h1>
   <p class="lead">チーム番号の順に、1チーム3分で話します。質疑はここでは行わず、このあとのブースで行います（→ <a class="ulink" href="#s5-3">5-3</a>）。話すチームの島の PC の画面を、教卓から全員の画面に映します。</p>
@@ -669,8 +898,8 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 </section>
 
 <!-- ============================ PART 5 ============================ -->
-<section class="sheet k5" id="part5">
-  <div class="eyebrow">PART <span class="no">5</span><span class="badge">15:50〜17:15</span></div>
+<section class="sheet k5" id="part5" data-start="15:50" data-end="17:15" data-ranges="15:50-16:25,16:40-17:15" data-label="PART 5">
+  <div class="eyebrow">PART <span class="no">5</span><span class="badge">15:50〜16:25 ／ 16:40〜17:15</span></div>
   <h1>デモブース（質疑） ／ 疑似投資</h1>
   <p class="lead">チームの半分がブースに残り、半分がほかのチームのブースを回ります。来た人には、自分のスマホで QR コードを読んで触ってもらい、そのあと質問を受けます。最後に、疑似投資を送ります（<a class="ulink" href="#s5-4">5-4</a>）。</p>
 
@@ -858,11 +1087,13 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <p class="note"><b>17:15 までは、チームごとの送った人数だけが出ます。</b>投資先の集計は、17:15 を過ぎると出ます。集計に出るのは、投資した人のチーム番号と投資先だけです。学籍番号・氏名・理由・質問はページには出ません。</p>
 
+  <div class="stepcheck" data-step="s54"><span class="sl">5-4 疑似投資を送った</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s54">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s54">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+
   <div class="foot">PART 5 ／ デモブース・疑似投資</div>
 </section>
 
 <!-- ============================ PART 6 ============================ -->
-<section class="sheet k6" id="part6">
+<section class="sheet k6" id="part6" data-start="17:15" data-end="17:40" data-label="PART 6">
   <div class="eyebrow">PART <span class="no">6</span><span class="badge">17:15〜17:40</span></div>
   <h1>個人レポートの説明・結果発表・講評</h1>
   <p class="lead">集計を待つあいだに個人レポートの説明をし、そのあと疑似投資の結果を発表して、講評で終わります。</p>
@@ -906,6 +1137,14 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
   <p class="note">A・B グループは、次の週から同じテーマ1を始めるほかのグループの人に、C グループは来年度にテーマ1を受ける人に向けて、4週間やって分かったことを書いてください。個人レポートは教員しか読まないので、アドバイスは「テーマ1（小板）：公開URL掲示板」の、自分のチームの投稿に返信して書きます。ピッチ資料とポスターを添付するのと同じ場所ですが、アドバイスは1人ずつ、別の返信にします。<br>・1人1つ、300字以上（個人レポートの字数には入りません）<br>・どの週のどの場面で困ったか、どうすればよかったかを、1つ以上具体的に書く<br>・ほかのグループの学生が読むので、ほかの人の名前や、テスト協力者が誰か分かることは書かない</p>
 
   <p class="note">新しい宿題は出しません。授業のあとに出すのは、上の3つです。</p>
+
+  <h2 id="s6-3" style="scroll-margin-top:70px;">6-3　授業アンケート（帰る前に）</h2>
+
+  <p><b>帰る前に</b>、下の4つを送ってください。C グループの進め方を直すために使います。成績には関係しません。選んだものの人数は教室の全員に見えますが、感想の文と、誰が何を選んだかは、教員にしか見えません。</p>
+  <div class="pair" data-act="r">
+    <div class="send" data-act="r"><h4>今日の授業アンケート</h4><div class="row"><span class="lab">今日の難しさ</span><span><span class="chips"><label><input type="radio" name="diff" value="1">1 とても簡単</label><label><input type="radio" name="diff" value="2">2</label><label><input type="radio" name="diff" value="3">3 ちょうどよい</label><label><input type="radio" name="diff" value="4">4</label><label><input type="radio" name="diff" value="5">5 とても難しい</label></span></span></div><div class="row"><span class="lab">進む速さ</span><span><span class="chips"><label><input type="radio" name="pace" value="fast">速かった</label><label><input type="radio" name="pace" value="ok">ちょうどよい</label><label><input type="radio" name="pace" value="slow">遅かった</label></span></span></div><div class="row"><span class="lab">時間が足りなかった所</span><span><span class="chips"><label><input type="radio" name="short" value="none">なかった</label><label><input type="radio" name="short" value="p1">PART 1</label><label><input type="radio" name="short" value="p2">PART 2</label><label><input type="radio" name="short" value="p3">PART 3</label><label><input type="radio" name="short" value="p4">PART 4</label><label><input type="radio" name="short" value="p5">PART 5</label><label><input type="radio" name="short" value="p6">PART 6</label></span><span class="hint" style="display:block;">いちばん足りなかった所を1つ</span></span></div><div class="row"><span class="lab">感想・分かりにくかった所</span><span><textarea name="note" maxlength="600"></textarea><span class="hint" style="display:block;">1文でかまいません。空欄では送れません</span></span></div><button type="button" class="go">送る</button><span class="msg"></span></div>
+    <div class="live"><h4>みんなの答え</h4><div class="lstat" data-show="time"></div><div data-show="survey"></div></div>
+  </div>
 
   <div class="foot">PART 6 ／ 個人レポートの説明・結果発表・講評</div>
 </section>
@@ -1099,7 +1338,50 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
   <div class="foot">付録2 ／ ピッチ資料の作成例B</div>
 </section>
 
+<!-- ============================ みんなの進み具合 ============================ -->
+<section class="sheet i1" id="progress">
+  <div class="eyebrow">みんなの進み具合 <span class="badge alt">授業中</span></div>
+  <h1>みんなの進み具合と Trouble Report</h1>
+  <p class="lead">手順が1つ終わるたびに、その手順の下の「できた」を押します。すぐ来てほしいときは、右下の「TA HELP!」を押します。数は全員に見えますが、誰が押したかは出ません。</p>
 
+  <div class="report" id="treport" style="scroll-margin-top:80px;">
+    <h4>Trouble Report（トラブルの報告）</h4>
+    <p class="note" style="margin:0 0 6px;"><b>資料で探しても、Microsoft 365 の Copilot に相談しても直らなかったときに送ります。</b>送ったら、右下の「TA HELP!」を押して待ちます。送ったものは教員と TA だけが見ます。</p>
+    <label>① 画面の画像（Visual Studio Code やエラーの画面）</label>
+    <ol class="rsteps">
+      <li>キーボードの <kbd>Win</kbd> ＋ <kbd>Shift</kbd> ＋ <kbd>S</kbd> を押す（画面が少し暗くなります）</li>
+      <li>マウスでエラーが写るように四角く囲む（囲んだ画像は、自動でコピーされます）</li>
+      <li>このページに戻り、下の赤いボタン<b>「コピーした画像を貼る」</b>を押す（または、このページのどこかで <kbd>Ctrl</kbd> ＋ <kbd>V</kbd>）</li>
+    </ol>
+    <div class="row2"><button type="button" class="pastebtn">コピーした画像を貼る</button><button type="button" class="clr" hidden>画像を消す</button></div>
+    <div class="paste" tabindex="0"><span class="ph"><b>ここに画像が出ます</b><br>まだ貼っていません</span></div>
+    <div class="row2"><span>それでも貼れないときは、保存した画像を選ぶ：</span><input type="file" accept="image/png,image/jpeg" class="pick"></div>
+    <label>② どこで（資料の節の番号）</label>
+    <input type="text" class="where" maxlength="120" placeholder="例：2-3 の git push">
+    <label>③ 何をしたら、何が起きたか（必ず書く）</label>
+    <textarea class="what" rows="3" maxlength="1500" placeholder="例：git push -u origin HEAD を打ったら、「(407) プロキシ認証が必要です」と出て止まった。許可(A) の画面は出なかった"></textarea>
+    <label>④ Microsoft 365 の Copilot に聞いたことと、その答え（試したこと）</label>
+    <textarea class="asked" rows="2" maxlength="1500" placeholder="例：エラーの文を貼って聞いたら「proxy の設定を確かめて」と言われ、git config を打ち直したが同じだった"></textarea>
+    <button type="button" class="go">報告を送る</button><span class="msg" aria-live="polite"></span>
+  </div>
+
+  <div class="live"><h4>手順ごとの「できた」の人数</h4><div class="lstat" data-show="time"></div><div data-show="steps"></div><div data-show="stuck"></div></div>
+
+  <div class="foot">同志社大学　情報システム演習実験II ／ テーマ1：GitHub Copilot による開発実習 ／ 第4週目</div>
+</section>
+
+
+<a class="trbtn" href="#treport">Trouble Report</a>
+<div class="tabar" hidden aria-live="polite"></div>
+<div class="help">
+  <div class="panel">
+    <b class="hstate">TA を呼んでいます</b>
+    <span class="msg"></span>
+    <button type="button" class="r">解決した（呼び出しを取り消す）</button>
+    <span class="shint">解決したら、取り消してください</span>
+  </div>
+  <button type="button" class="open">TA HELP!</button>
+</div>
 <script>
 // 自分の情報の【 】：欄に入れたもので、ページ中のコマンドを置き換える（コピーボタンも、置き換えたものをコピーする）
 (function(){
@@ -1180,6 +1462,558 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
   inputs.forEach(function(i){ var k=i.getAttribute('data-k'); i.value=data[k]||''; });
   show();
   inputs.forEach(function(i){ var k=i.getAttribute('data-k'); if(i.value && i.closest('.ibin')) msg(i,C[k](i.value),true); });
+})();
+</script>
+<script>window.LIVE_URL = "https://script.google.com/macros/s/AKfycbw8ecgMP0pw62PQD-1K5AKNNRAyQfQzfq0gi19Lr3rnsqH9JRnAIfVTkEt960pA08GZ/exec"; window.LIVE_KEY = "theme1-w4";</script>
+<script>
+// ---- 送る欄・できたボタン・みんなの進み具合（送る先は Google スプレッドシート＋Apps Script。tools/live/w1/Code.gs）----
+// ネットワーク応用（tkoita/Net）第4回/教員用/live/live.js と同じ作り。違うのは「みんなの結果」の描き方（draw）。
+(function(){
+  var URL = window.LIVE_URL || '';
+  var NS = window.LIVE_KEY || 'theme1-live';
+  var KEY = NS + '-sid';
+  var me = document.querySelector('.me');
+  var sidIn = me && me.querySelector('input[name=sid]');
+  var passIn = me && me.querySelector('input[name=pass]');
+  function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k)||''; localStorage.setItem(k, v); }catch(e){ return ''; } }
+  function sid(){ return sidIn ? sidIn.value.trim() : ''; }
+  function say(el, t, ok){ if (!el) return; el.textContent = t; el.className = 'msg ' + (ok ? 'ok' : 'bad'); }
+  // 宿題の欄（【学籍番号】）と同じ番号にする
+  // いちばん上の学籍番号（と、名簿にあればチーム番号）を、宿題の欄に自動で入れる。TA の番号（T001 など）は入れない
+  // 1枚目（いちばん上の欄の下）に、自分のチーム番号を出す。名簿にないとき（TA の番号など）は案内だけ
+  function showTeam(team){
+    var el = me && me.querySelector('.myteam'); if (!el) return;
+    var d = sid().replace(/[^0-9]/g, '');
+    if (team) { el.className = 'myteam'; el.innerHTML = 'あなたのチーム番号は <b>' + String(team).replace(/[<>&"]/g, '') + '</b> です'; el.hidden = false; }
+    else if (d.length >= 8) { el.className = 'myteam none'; el.textContent = 'チーム番号は名簿から見つかりませんでした。eclass「テーマ1（小板）：チーム分け・座席表」で確かめてください'; el.hidden = false; }
+    else el.hidden = true;
+  }
+  function shareSid(team){ var d = sid().replace(/[^0-9]/g, ''); if (d.length >= 8 && window.theme1SetInfo) { var o = {sid: d}; if (team) o.team = team; try{ window.theme1SetInfo(o, true); }catch(e){} } }
+
+  if (sidIn){
+    // 入口（学籍番号を入れる画面）で入れた番号を、いちばん先に使う（2026-11-17）。前は、この欄に前に入っていた番号や、宿題の欄に残っていた番号を先に拾った。
+    // TA の T001 は、宿題の欄に「001」として残っていたので、T001 で開いても「001」で送ってしまい、TA の帯が出なかった
+    var first = store('viewlog-sid-exp') || store(KEY);
+    if (!first){ try{ first = (JSON.parse(localStorage.getItem('theme1-myinfo') || '{}') || {}).sid || ''; }catch(e){ first = ''; } if (!/^\d{8,10}$/.test(first)) first = ''; }
+    sidIn.value = first; if (first) store(KEY, first);
+    var okm = me.querySelector('.ok');
+    var upd = function(){ okm.textContent = sid() ? '下4桁 ' + sid().slice(-4) + ' で送ります' : ''; okm.className = 'ok'; };
+    var jt = null, joinedSid = '';
+    var lt = null;
+    var join = function(){   // 入れた人数に数えてもらう（1つの番号につき1回）
+      if (!URL || !sid() || joinedSid === sid()) return;
+      joinedSid = sid();
+      post({act:'join'}, okm, null, function(r){ say(okm, '受け付けました。下4桁 ' + r.last4 + ' で送ります', true); shareSid(r.team); showTeam(r.team); });
+    };
+    sidIn.addEventListener('input', function(){
+      store(KEY, sid()); upd(); markSteps();
+      DIRTY = {}; PUSHED = {}; noteFill();
+      var mt = me.querySelector('.myteam'); if (mt) mt.hidden = true;   // 番号を変えたら、前のチーム番号は消す
+      clearTimeout(jt); if (sid().length >= 8) jt = setTimeout(join, 1200);
+      clearTimeout(lt); lt = setTimeout(load, 1500);   // 番号を入れたらすぐ読み直す（TA の帯・自分の呼び出しの状態）
+    });
+    // 合言葉をあとから入れたときも、入れた人数に数え直す（チーム番号もそこで出る）
+    if (passIn) passIn.addEventListener('input', function(){ clearTimeout(jt); if (sid().length >= 8) { joinedSid = ''; jt = setTimeout(join, 1200); } });
+    upd();
+    if (sid()) setTimeout(join, 300);
+  }
+
+  function flash(act){
+    var lv = document.querySelector('.pair[data-act="' + act + '"] .live');
+    if (!lv) return;
+    lv.classList.remove('flash'); void lv.offsetWidth; lv.classList.add('flash');
+  }
+
+  function post(d, msg, btn, done){
+    if (!URL){ say(msg, 'まだ準備中です（先生がこの欄を使えるようにします）', false); return; }
+    if (!sid()){ say(msg, 'ページのいちばん上の欄に、自分の学籍番号を入れてください', false); if(sidIn) sidIn.focus(); return; }
+    d.sid = sid(); d.pass = passIn ? passIn.value : '';
+    if (btn) btn.disabled = true;
+    say(msg, '送っています…', true);
+    fetch(URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d)})
+      .then(function(x){ return x.json(); })
+      .then(function(r){
+        if (btn) btn.disabled = false;
+        if (!r.ok){ say(msg, r.msg || '受け付けられませんでした', false); if (d.act === 'join') joinedSid = ''; if (d.act === 'role') drawRoles(r.roles); return; }
+        if (done) done(r); else say(msg, '受け付けました（下4桁 ' + r.last4 + '）。もう一度送ると書き換わります。', true);
+        load().then(function(){ flash(d.act); });
+      })
+      .catch(function(){ if (btn) btn.disabled = false; if (d.act === 'join') joinedSid = ''; say(msg, '送れませんでした。もう一度押してください。だめなら手を挙げてください。', false); });
+  }
+
+  // 送る欄：<div class="send" data-act="…"> の中の入力をそのまま送る
+  document.querySelectorAll('.send').forEach(function(box){
+    var act = box.getAttribute('data-act'), btn = box.querySelector('.go'), msg = box.querySelector('.msg');
+    btn.addEventListener('click', function(){
+      var d = {act: act};
+      box.querySelectorAll('input,select,textarea').forEach(function(x){
+        if (!x.name) return;
+        if (x.type === 'radio'){ if (x.checked) d[x.name] = x.value; }
+        else d[x.name] = x.value;
+      });
+      post(d, msg, btn, function(r){
+        if (act === 'q'){   // GitHub のしくみの確認：送ったあとに、正解と説明を出す
+          box.querySelectorAll('.qrow').forEach(function(row, i){
+            var hit = r.mine[i] === r.key[i];
+            row.classList.toggle('qhit', hit); row.classList.toggle('qmiss', !hit);
+            row.querySelectorAll('label').forEach(function(l){ l.classList.toggle('right', l.querySelector('input').value === r.key[i]); });
+            row.querySelector('.qwhy').hidden = false;
+          });
+          say(msg, '3問中 ' + r.score + ' 問が正解です（下4桁 ' + r.last4 + '）。緑の枠が正解です。送り直すと書き換わります。', true); return;
+        }
+        say(msg, '受け付けました（下4桁 ' + r.last4 + '）。ありがとうございました。もう一度送ると書き換わります。', true); });
+    });
+  });
+
+  // 手順ごとの「できた」「ここで止まった」。押したことはブラウザが覚える
+  function stepKey(id){ return NS + '-step-' + sid() + '-' + id; }
+  function markSteps(){
+    document.querySelectorAll('.stepcheck').forEach(function(box){
+      var on = !!(sid() && store(stepKey(box.getAttribute('data-step'))));
+      box.classList.toggle('done', on);
+      box.querySelector('.sdone').textContent = on ? '✓ できた' : 'できた';
+    });
+  }
+  document.querySelectorAll('.stepcheck').forEach(function(box){
+    var id = box.getAttribute('data-step'), msg = box.querySelector('.msg');
+    box.querySelector('.sdone').addEventListener('click', function(){
+      post({act:'step', step:id}, msg, this, function(){
+        store(stepKey(id), '1'); markSteps();
+        say(msg, '届きました。このあとこの手順で止まったら、「ここで止まった」を押し直してください', true);
+      });
+    });
+    box.querySelector('.sstuck').addEventListener('click', function(){
+      post({act:'stuck', where:'step_' + id}, msg, this, function(){
+        say(msg, 'TA の画面に出ました。すぐ来てほしいときは、右下の「TA HELP!」を押してください。直ったら「できた」を押し直してください', true);
+      });
+    });
+  });
+  markSteps();
+
+  // 右下の「TA HELP!」：押すとすぐ TA を呼ぶ。呼んでいるあいだに押すと、状態と「解決した」を出す
+  var help = document.querySelector('.help'), CALL = false, CALLBY = '', BUSY = false;
+  var hm = help && help.querySelector('.msg'), ho = help && help.querySelector('.open'), hst = help && help.querySelector('.hstate');
+  function stepInView(){   // いま画面に出ている手順（まだ上へ流れていない最初の「できた」ボタン）
+    var cs = document.querySelectorAll('.stepcheck');
+    for (var i = 0; i < cs.length; i++){ if (cs[i].getBoundingClientRect().bottom > 70) return cs[i].getAttribute('data-step'); }
+    return cs.length ? cs[cs.length - 1].getAttribute('data-step') : '';
+  }
+  function showHelp(){
+    if (!help) return;
+    ho.classList.toggle('on', CALL && !CALLBY); ho.classList.toggle('taken', CALL && !!CALLBY);
+    ho.textContent = !CALL ? 'TA HELP!' : (CALLBY ? 'TA が向かっています' : 'TA を呼んでいます');
+    hst.textContent = CALLBY ? 'TA（' + CALLBY + '）が向かっています' : 'TA を呼んでいます';
+    if (!CALL) help.classList.remove('show');
+  }
+  if (help){
+    ho.addEventListener('click', function(){
+      if (CALL){ help.classList.toggle('show'); return; }
+      help.classList.add('show'); hst.textContent = 'TA を呼びます';
+      BUSY = true;
+      post({act:'help', on:1, at:stepInView()}, hm, ho, function(){
+        CALL = true; CALLBY = ''; showHelp(); help.classList.add('show');
+        say(hm, 'TA の画面に出ました。席で待っていてください。', true);
+      });
+      setTimeout(function(){ BUSY = false; }, 4000);
+    });
+    help.querySelector('.r').addEventListener('click', function(){
+      BUSY = true;
+      post({act:'help', on:0}, hm, this, function(){ CALL = false; CALLBY = ''; say(hm, '', true); showHelp(); });
+      setTimeout(function(){ BUSY = false; }, 4000);
+    });
+  }
+
+  // TA 用：呼び出しの帯。TA の番号を入れたページにだけ出る（サーバが res.ta を返したとき）
+  var tabar = document.querySelector('.tabar'), TA = false, SEEN = {}, ac = null, baseTitle = document.title;
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function beep(){ try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    for (var i = 0; i < 2; i++){ var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+      var t0 = ac.currentTime + i * 0.3; g.gain.setValueAtTime(0.25, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.25); o.start(t0); o.stop(t0 + 0.25); } }catch(e){} }
+  // TA の画面では、ヘッダを時刻の札（ヘッダの右下にぶら下がっている）の下まで伸ばし、TA の帯をそのすぐ下に置く。
+  // 前は帯が top:58px に出て、ヘッダの下の行（前後の週へのリンク・学籍番号）と時刻の札を隠していた。高さは変わるので、そのつど測る
+  var topnav = document.querySelector('.topnav'), nowck = document.querySelector('.nowclock');
+  function placeTa(){
+    if (!tabar || !topnav) return;
+    topnav.style.paddingBottom = '';
+    if (tabar.hidden) return;
+    if (nowck && nowck.offsetParent !== null){
+      var over = nowck.getBoundingClientRect().bottom + 6 - topnav.getBoundingClientRect().bottom;
+      if (over > 0) topnav.style.paddingBottom = Math.ceil(over) + 'px';
+    }
+    tabar.style.top = Math.round(topnav.getBoundingClientRect().bottom) + 'px';
+  }
+  window.addEventListener('resize', placeTa);
+  if (window.ResizeObserver && topnav){ try{ var taRO = new ResizeObserver(placeTa); taRO.observe(topnav); if (nowck) taRO.observe(nowck); }catch(e){} }
+  function drawTa(r){
+    if (!tabar) return;
+    TA = !!r.ta; tabar.hidden = !TA;
+    document.documentElement.classList.toggle('tamode', TA); placeTa();   // TA の画面では、時刻の札をヘッダの中に入れ、帯をヘッダのすぐ下に置く
+    var hb = document.querySelector('.help'); if (hb) hb.style.display = TA ? 'none' : '';   // TA の画面には呼ぶボタンを出さない
+    if (!TA){ document.title = baseTitle; return; }
+    var list = r.help || [], calls = list.filter(function(x){ return x.kind === 'help'; }), fresh = false;
+    calls.forEach(function(x){ if (!SEEN[x.k + ':' + x.t]){ SEEN[x.k + ':' + x.t] = 1; fresh = true; } });
+    if (fresh) beep();
+    document.title = (calls.length ? '【HELP ' + calls.length + '】' : '') + baseTitle;
+    tabar.classList.toggle('quiet', !calls.length);
+    tabar.innerHTML = '<div class="tahead">TA 用（' + esc(sid().toUpperCase()) + '）　TA HELP ' + calls.length + ' 件'
+      + (list.length - calls.length ? '　／　止まっている ' + (list.length - calls.length) + ' 人' : '') + '　<span>更新 ' + esc(r.time) + '</span></div>'
+      + list.map(function(x){
+        var who = x.team ? esc(x.team) : '下4桁 ' + esc(x.id4), mine = x.by && x.by === sid().toUpperCase();
+        if (x.kind === 'stuck') return '<div class="tarow stuck"><span class="tteam">' + who + '</span><span class="tkind">ここで止まった</span><span class="tat">' + esc(x.at) + '</span><span class="tmin">' + x.min + '分前</span></div>';
+        return '<div class="tarow call' + (x.by ? ' taken' : '') + '"><span class="tteam">' + who + '</span><span class="tkind">TA HELP!</span>'
+          + '<span class="tat">' + esc(x.at || '') + '</span><span class="tmin">' + x.min + '分前</span>'
+          + (x.by ? '<span class="tby">' + (mine ? '自分が対応中' : esc(x.by) + ' が対応中') + '</span>' : '')
+          + (x.by ? '<button type="button" class="sv" data-act="served" data-k="' + x.k + '">対応した</button>'
+                  : '<button type="button" data-act="take" data-k="' + x.k + '">行きます</button>')
+          + '<span class="msg tmsg"></span></div>';
+      }).join('');
+  }
+  if (tabar) tabar.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-act]'); if (!b) return;
+    try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+    post({act:b.getAttribute('data-act'), k:b.getAttribute('data-k')}, b.parentNode.querySelector('.tmsg'), b, function(){});
+  });
+
+  // 役割のボタン（PART 4）：押した人の下4桁を、同じチームの人の画面に出す。ほかの人はその役割を押せない
+  var rp = document.querySelector('.rolepick');
+  function drawRoles(list){
+    if (!rp) return;
+    var st = rp.querySelector('.rstate'), by = {};
+    (list || []).forEach(function(x){ by[x.id] = x; });
+    rp.querySelectorAll('.rrow').forEach(function(row){
+      var x = by[row.getAttribute('data-role')], name = row.getAttribute('data-name');
+      var take = row.querySelector('.rtake'), drop = row.querySelector('.rdrop'), who = row.querySelector('.rwho');
+      row.className = 'rrow' + (x && x.mine ? ' mine' : (x && x.by4 ? ' taken' : ''));
+      take.hidden = !!(x && x.mine); take.disabled = !list || !!(x && x.by4);
+      drop.hidden = !(x && x.mine);
+      who.textContent = !x || !x.by4 ? 'まだ決まっていません' : (x.mine ? 'あなた（下4桁 ' + x.by4 + '）が ' + name + ' です' : '下4桁 ' + x.by4 + ' が ' + name + ' です');
+    });
+    st.textContent = list ? '同じチームの人の画面には、10秒ほどで出ます。押し間違えたら、押した本人が「取り消す」を押します。'
+      : (sid() ? 'チーム番号が分からないので、まだ押せません（学籍番号の打ち間違いがないか確かめ、だめなら教員か TA へ）。' : 'いちばん上の欄に学籍番号を入れると、押せるようになります。');
+  }
+  if (rp) rp.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    var row = b.closest('.rrow'), on = b.classList.contains('rtake') ? 1 : 0, m = rp.querySelector('.msg');
+    post({act:'role', role:row.getAttribute('data-role'), on:on}, m, b, function(r){
+      drawRoles(r.roles); say(m, on ? row.getAttribute('data-name') + ' として記録しました。' : '取り消しました。', true); });
+  });
+
+  // 書く欄（ノートの代わり。2026-11-11）：書いたものは、この PC（localStorage）とシート「ノート」の両方に残す。
+  // 欄の id が t_ で始まるものはチームで1つ（同じチームの人の画面にも、読み直しのときに出る）。
+  var noteEls = [].slice.call(document.querySelectorAll('[data-note]')), NT = {}, DIRTY = {}, PUSHED = {};
+  function nk(el){ return el.getAttribute('data-note'); }
+  function nkey(k){ return NS + '-note-' + sid() + '-' + k; }
+  function nbox(el){ return el.closest('.notebox'); }
+  function nsay(el, t, ok){ var b = nbox(el), m = b && b.querySelector('.notest'); if (m){ m.textContent = t; m.className = 'notest ' + (ok ? 'ok' : 'bad'); } }
+  function hhmm(){ var d = new Date(); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function nbusy(el){ var a = document.activeElement, b = nbox(el); return a === el || (el.hidden && a && b && b.contains(a)); }
+  function nval(k){ for (var i = 0; i < noteEls.length; i++) if (nk(noteEls[i]) === k) return noteEls[i].value; return ''; }
+  // 5-2 の表：行ごとに ア＋イ＋ウ（ウは 3 まで）。アが5より少ない行・イが3より少ない行は「消す」。いちばん大きい行に色
+  var TYPES = ['', '記録する', 'まとめて見せる', '知らせる', '判断を助ける'];
+  function tblRows(v){ try{ var a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function tblScore(r){
+    var a = parseInt(r[2], 10), i = parseInt(r[3], 10), u = parseInt(r[4], 10);
+    if (!String(r[0] || '').trim() || isNaN(a) || isNaN(i) || isNaN(u)) return {t:'', n:-1};
+    if (a < 5) return {t:'消す（アが5人より少ない）', n:-1, cut:1};
+    if (i < 3) return {t:'消す（イが3人より少ない）', n:-1, cut:1};
+    var n = a + i + Math.min(u, 3); return {t:String(n), n:n};
+  }
+  function tblDraw(tb){
+    var best = -1, sc = [];
+    tb.querySelectorAll('tbody tr').forEach(function(tr){
+      var c = tr.querySelectorAll('[data-c]'), x = tblScore([c[0].value, c[1].value, c[2].value, c[3].value, c[4].value]);
+      sc.push(x); if (x.n > best) best = x.n;
+    });
+    tb.querySelectorAll('tbody tr').forEach(function(tr, i){
+      tr.querySelector('.sum').textContent = sc[i].t; tr.classList.toggle('cut', !!sc[i].cut); tr.classList.toggle('top', best >= 0 && sc[i].n === best);
+    });
+  }
+  function tblFromNote(tb){   // 隠した欄（JSON）から表へ
+    var rows = tblRows(tb.parentNode.querySelector('[data-note]').value);
+    tb.querySelectorAll('tbody tr').forEach(function(tr, i){
+      tr.querySelectorAll('[data-c]').forEach(function(x, j){ x.value = rows[i] && rows[i][j] != null ? rows[i][j] : ''; });
+    });
+    tblDraw(tb);
+  }
+  function tblText(v){
+    return tblRows(v).filter(function(r){ return String(r[0] || '').trim(); }).map(function(r){
+      var x = tblScore(r); return '・' + r[0] + '（' + (r[1] || '型なし') + '）ア ' + (r[2] || '-') + '・イ ' + (r[3] || '-') + '・ウ ' + (r[4] || '-') + ' → ' + (x.t || '-'); }).join('\n');
+  }
+  function noteRefresh(){
+    // 一文テンプレートの出来上がり
+    document.querySelectorAll('.sentprev').forEach(function(el){
+      var f = function(k, ph){ var v = nval(k).trim(); return v ? '<b>' + esc(v) + '</b>' : '<i>（' + ph + '）</i>'; };
+      el.innerHTML = f('t_s_who', '誰') + ' が、' + f('t_s_scene', 'どんな場面') + ' で困っている。<br>' + f('t_s_core', 'コア機能1つ') + ' で解決する。<br>'
+        + f('t_s_payer', '誰') + ' が、' + f('t_s_why', 'なぜ') + ' なので ' + f('t_s_price', 'いくら') + ' 払う。';
+    });
+    // 宿題の節の「今日書いた記録」
+    var out = document.querySelector('.notesum .nsout'); if (!out) return;
+    var sec = '', lines = [];
+    noteEls.forEach(function(el){
+      var v = el.value.trim(); if (!v) return;
+      if (el.hasAttribute('data-tbl')) v = tblText(v); if (!v) return;
+      var s2 = el.getAttribute('data-sec') || '';
+      if (s2 !== sec){ if (lines.length) lines.push(''); lines.push('■ ' + s2); sec = s2; }
+      lines.push('【' + el.getAttribute('data-label') + '】' + (v.indexOf('\n') >= 0 ? '\n' : ' ') + v);
+    });
+    out.textContent = lines.length ? lines.join('\n') : (sid() ? 'まだ何も書いていません。' : 'いちばん上の欄に学籍番号を入れると、書いたものがここに出ます。');
+  }
+  function noteFill(){   // この PC に残っている分を欄に入れる（学籍番号を入れたとき・変えたとき）
+    noteEls.forEach(function(el){ if (nbusy(el) || DIRTY[nk(el)]) return; el.value = sid() ? store(nkey(nk(el))) : ''; });
+    document.querySelectorAll('table.ntbl').forEach(tblFromNote);
+    noteRefresh();
+  }
+  function noteSend(el){
+    var k = nk(el), v = el.value, team = k.indexOf('t_') === 0;
+    if (!sid()){ nsay(el, 'いちばん上の欄に学籍番号を入れると、残せます', false); return; }
+    store(nkey(k), v);
+    if (!URL){ nsay(el, 'この PC にだけ残っています（送る先は、まだ準備中です）', false); return; }
+    fetch(URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({act:'note', k:k, v:v, sid:sid(), pass:passIn ? passIn.value : ''})})
+      .then(function(x){ return x.json(); })
+      .then(function(r){
+        if (!r.ok || r.k !== k){ nsay(el, (r.msg || '送れませんでした') + '（この PC には残っています）', false); return; }
+        if (el.value === v) delete DIRTY[k];
+        nsay(el, '保存しました ' + hhmm() + (team ? '（同じチームの人の画面にも、10秒ほどで出ます）' : ''), true);
+      })
+      .catch(function(){ nsay(el, '送れませんでした。この PC には残っています。書き足すと、もう一度送ります', false); });
+  }
+  function noteChanged(el){
+    var k = nk(el); DIRTY[k] = 1; if (sid()) store(nkey(k), el.value);
+    noteRefresh(); nsay(el, sid() ? '書いています…' : 'いちばん上の欄に学籍番号を入れると、残せます', !!sid());
+    clearTimeout(NT[k]); NT[k] = setTimeout(function(){ noteSend(el); }, 2500);
+  }
+  function noteFlush(el){ var k = nk(el); if (DIRTY[k]){ clearTimeout(NT[k]); noteSend(el); } }
+  noteEls.forEach(function(el){
+    if (el.hidden) return;
+    el.addEventListener('input', function(){ noteChanged(el); });
+    el.addEventListener('blur', function(){ noteFlush(el); });
+  });
+  document.querySelectorAll('table.ntbl').forEach(function(tb){
+    var hid = tb.parentNode.querySelector('[data-note]');
+    var pack = function(){
+      var rows = []; tb.querySelectorAll('tbody tr').forEach(function(tr){ rows.push([].map.call(tr.querySelectorAll('[data-c]'), function(x){ return x.value; })); });
+      while (rows.length && !rows[rows.length - 1].join('')) rows.pop();
+      hid.value = rows.length ? JSON.stringify(rows) : ''; tblDraw(tb); noteChanged(hid);
+    };
+    tb.addEventListener('input', pack); tb.addEventListener('change', pack);
+    tb.addEventListener('focusout', function(){ setTimeout(function(){ if (!tb.contains(document.activeElement)) noteFlush(hid); }, 0); });
+  });
+  function noteDraw(notes){   // サーバの内容を欄に入れる。書いている途中の欄には触らない
+    if (!notes) return;
+    var ch = false;
+    noteEls.forEach(function(el){
+      var k = nk(el); if (nbusy(el) || DIRTY[k]) return;
+      var v = notes[k];
+      if (v === undefined){ if (el.value && !PUSHED[k]){ PUSHED[k] = 1; noteSend(el); } return; }   // この PC にだけある分は送っておく
+      if (el.value !== v){ el.value = v; store(nkey(k), v); ch = true; }
+    });
+    if (ch){ document.querySelectorAll('table.ntbl').forEach(function(tb){ if (!tb.contains(document.activeElement)) tblFromNote(tb); }); noteRefresh(); }
+  }
+  var ncp = document.querySelector('.notesum .ncopy');
+  if (ncp) ncp.addEventListener('click', function(){
+    var t = document.querySelector('.notesum .nsout').textContent, m = document.querySelector('.notesum .notest');
+    var done = function(){ m.textContent = 'コピーしました。Word などに貼り付けてください'; m.className = 'notest ok'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ m.textContent = 'コピーできませんでした。上の枠の中を選んでコピーしてください'; m.className = 'notest bad'; });
+    else { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(a); }
+  });
+  noteFill();
+
+  // みんなの結果
+  function bars(rows, cls){
+    var max = 1; rows.forEach(function(r){ if (r.n > max) max = r.n; });
+    return '<div class="bars">' + rows.map(function(r){
+      return '<div class="b ' + (r.c || cls || '') + '"><span class="l">' + r.l + '</span><span class="t"><i style="width:' + Math.round(100 * r.n / max) + '%"></i></span><span class="n">' + r.n + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function fill(name, html){ document.querySelectorAll('[data-show="' + name + '"]').forEach(function(el){ el.innerHTML = html; }); }
+  var NONE = '<p class="wait">まだ誰も送っていません。</p>';
+
+  // 手順ごとに「最初の1人が押してから」の分秒（サーバの時刻に合わせる）
+  var FIRST = {}, OFFSET = 0;
+  function tick(){
+    document.querySelectorAll('.selapsed[data-first]').forEach(function(el){
+      var t = FIRST[el.getAttribute('data-first')];
+      if (!t) { el.innerHTML = '最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）'; return; }
+      var s = Math.max(0, Math.floor((Date.now() + OFFSET - t) / 1000));
+      var m = Math.floor(s / 60), ss = s % 60;
+      el.innerHTML = '最初の1人が押してから <b>' + m + '分' + (ss < 10 ? '0' : '') + ss + '秒</b>';
+    });
+  }
+  // 右上の時刻の下に、いま画面に出ている手順（まだ上へ流れていない最初の「できた」ボタン）の「できた人」を出す
+  var DONE = null, ncd = document.querySelector('.nowclock .ncd'), checks = [].slice.call(document.querySelectorAll('.stepcheck'));
+  function drawDone(){
+    if (!ncd || !checks.length) return;
+    var box = null;
+    for (var i = 0; i < checks.length; i++){ if (checks[i].getBoundingClientRect().bottom > 70){ box = checks[i]; break; } }
+    if (!box) box = checks[checks.length - 1];
+    var id = box.getAttribute('data-step'), name = box.querySelector('.sl').textContent;
+    ncd.textContent = name + '（できた人：' + (DONE && id in DONE ? DONE[id] : '--') + '人）';
+  }
+  window.addEventListener('scroll', drawDone, {passive:true});
+  drawDone();
+  function draw(r){
+    var N = r.roster || 0;
+    document.querySelectorAll('[data-show=time]').forEach(function(el){ el.textContent = '更新 ' + r.time + '（10秒ごとに新しくなります）'; });
+    fill('joined', '学籍番号を入れた人<br><span class="bignum">' + r.joined + '</span>' + (N ? ' ／ ' + N + '人' : ' 人') + '<span class="t">更新 ' + r.time + '</span>');
+    (r.steps || []).forEach(function(x, i){
+      var st = r.stepStuck && r.stepStuck[i] ? r.stepStuck[i].n : 0;
+      fill('step-' + x.k, 'できた <b>' + x.n + '</b>人 ／ 止まっている <b' + (st ? ' class="red"' : '') + '>' + st + '</b>人');
+    });
+    FIRST = r.stepFirst || {}; if (r.now) OFFSET = r.now - Date.now(); tick();
+    DONE = {}; (r.steps || []).forEach(function(x){ DONE[x.k] = x.n; }); drawDone();
+    fill('steps', bars((r.steps || []).map(function(x){ return {l:x.l, n:x.n, c:'ok'}; })));
+    var sk = Object.keys(r.stuck || {}).map(function(k){ return r.stuck[k]; }).filter(function(x){ return x.n > 0; });
+    fill('stuck', '<p>いま止まっている人 <span class="bignum' + (r.stuckN ? ' red' : '') + '">' + (r.stuckN || 0) + '</span> 人</p>' + (sk.length ? bars(sk, 'am') : ''));
+    var q = r.r || {n:0};
+    fill('survey', !q.n ? NONE : '<p>送った人 <span class="bignum">' + q.n + '</span>' + (N ? ' ／ ' + N + '人' : ' 人') + '</p>'
+      + '<p class="lstat">今日の難しさ</p>' + bars(['1 とても簡単', '2', '3 ちょうどよい', '4', '5 とても難しい'].map(function(l, i){ return {l:l, n:q.diff[i], c:(i >= 3 ? 'rd' : (i === 2 ? 'ok' : ''))}; }))
+      + '<p class="lstat">進む速さ</p>' + bars(q.pace, 'am')
+      + '<p class="lstat">時間が足りなかった所</p>' + bars(q.short));
+    var z = r.quiz;
+    fill('quiz', !z ? '<p class="wait">まだ準備中です。</p>' : (!z.n ? NONE : '<p>答えを送った人 <span class="bignum">' + z.n + '</span>' + (N ? ' ／ ' + N + '人' : ' 人') + '</p><p class="lstat">正解した人数</p>'
+      + bars(z.ok.map(function(n, i){ return {l:'問' + (i + 1), n:n, c:'ok'}; }))));
+    if (passIn) me.querySelector('.passrow').style.display = r.pass ? 'block' : 'none';
+    if (r.me && !BUSY){ CALL = !!r.me.help; CALLBY = r.me.by || ''; showHelp(); }
+    drawTa(r); drawRoles(r.roles);
+    noteDraw(r.notes);
+  }
+  function load(){
+    if (!URL){ fill('joined', 'まだ準備中です'); fill('steps', '<p class="wait">まだ準備中です。</p>'); fill('survey', '<p class="wait">まだ準備中です。</p>'); return Promise.resolve(); }
+    return fetch(URL + (sid() ? '?me=' + encodeURIComponent(sid()) : '')).then(function(x){ return x.json(); }).then(function(r){ if (r.ok) draw(r); })
+      .catch(function(){ document.querySelectorAll('[data-show=time]').forEach(function(el){ el.textContent = '集計を読めませんでした。しばらくしてからもう一度読みます。'; }); });
+  }
+  load();
+  // TA のページは5秒ごと、ほかは10秒ごとに読み直す
+  var ticks = 0;
+  setInterval(function(){ ticks++; if (document.visibilityState === 'hidden') return; if (TA || ticks % 2 === 0) load(); }, 5000);
+  setInterval(tick, 1000);
+})();
+</script>
+<script>
+// ---- Trouble Report（2026-11-24、小板さん。第3週目（B）の HTML から部品にした 2026-11-30）。画面の画像（貼り付け・ファイル）と文を、LIVE_URL の act:'report' に送る
+(function(){
+  var box = document.getElementById('treport'); if (!box) return;
+  var pbtn = box.querySelector('.pastebtn'), PH = '<span class="ph"><b>ここに画像が出ます</b><br>まだ貼っていません</span>';
+  var paste = box.querySelector('.paste'), pick = box.querySelector('.pick'), clr = box.querySelector('.clr'), go = box.querySelector('.go'), msg = box.querySelector('.msg');
+  var img = '';
+  function say(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'bad'); }
+  function store(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
+  function sid(){ var i = document.querySelector('.me input[name=sid]'); var v = i && i.value.trim();
+    return v || store('viewlog-sid-exp') || store((window.LIVE_KEY || 'theme1-live') + '-sid'); }
+  function setImg(file){
+    if (!file || !/^image\//.test(file.type)) { say('画像ではありません', false); return; }
+    var r = new FileReader();
+    r.onload = function(){ var im = new Image(); im.onload = function(){
+      var w = im.width, h = im.height, M = 1600; if (w > M) { h = Math.round(h * M / w); w = M; }
+      var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
+      img = c.toDataURL('image/jpeg', 0.85);
+      paste.innerHTML = '<span class="okline">✓ 画像を貼りました。次に ③ を書いて「報告を送る」を押します</span>'; var p = new Image(); p.src = img; paste.appendChild(p); paste.classList.add('has'); clr.hidden = false; say('', true);
+      box.scrollIntoView({behavior:'smooth', block:'start'});
+    }; im.src = r.result; };
+    r.readAsDataURL(file);
+  }
+  paste.addEventListener('click', function(){ paste.focus(); });
+  // 画像の貼り付けは、このページのどこで Ctrl + V を押しても受け付ける（文字だけのときは、ふつうの貼り付けのまま）
+  document.addEventListener('paste', function(e){
+    var it = (e.clipboardData && e.clipboardData.items) || [];
+    for (var i = 0; i < it.length; i++) if (it[i].type.indexOf('image/') === 0) { setImg(it[i].getAsFile()); e.preventDefault(); return; }
+    if (document.activeElement === paste) say('コピーされているのが画像ではありません。Win ＋ Shift ＋ S で撮ってから、もう一度貼ります', false);
+  });
+  // ボタンで貼る（ブラウザが「クリップボードの読み取り」を聞いてきたら「許可」）
+  pbtn.addEventListener('click', function(){
+    if (!navigator.clipboard || !navigator.clipboard.read) { paste.focus(); say('このブラウザではボタンが使えません。点線の枠をクリックして Ctrl ＋ V を押します', false); return; }
+    navigator.clipboard.read().then(function(items){
+      for (var i = 0; i < items.length; i++) for (var j = 0; j < items[i].types.length; j++) {
+        var t = items[i].types[j]; if (t.indexOf('image/') === 0) { return items[i].getType(t).then(function(bl){ setImg(new File([bl], 'screen.png', {type: bl.type})); }); }
+      }
+      say('コピーされているのが画像ではありません。Win ＋ Shift ＋ S で撮ってから、もう一度押します', false);
+    }).catch(function(){ paste.focus(); say('貼れませんでした。点線の枠をクリックして Ctrl ＋ V を押します', false); });
+  });
+  pick.addEventListener('change', function(){ if (pick.files[0]) setImg(pick.files[0]); });
+  clr.addEventListener('click', function(){ img = ''; pick.value = ''; clr.hidden = true;
+    paste.innerHTML = PH; paste.classList.remove('has'); });
+  go.addEventListener('click', function(){
+    var URL = window.LIVE_URL || '';
+    if (!URL) { say('まだ準備中です。右下の「TA HELP!」を押してください', false); return; }
+    var s = sid(); if (!s) { say('学籍番号が分かりません。ページのいちばん上で学籍番号を入れてください', false); return; }
+    var what = box.querySelector('.what').value.trim(); if (!what) { say('③ 何をしたら、何が起きたか、を書いてください', false); return; }
+    var pass = document.querySelector('.me input[name=pass]');
+    var d = { act: 'report', sid: s, pass: pass ? pass.value : '', where: box.querySelector('.where').value.trim(), what: what, asked: box.querySelector('.asked').value.trim(), img: img };
+    go.disabled = true; say('送っています…', true);
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function(x){ return x.json(); })
+      .then(function(r){ go.disabled = false; say(r.msg || (r.ok ? '送りました' : '送れませんでした'), r.ok); if (r.ok) { box.querySelector('.what').value = ''; box.querySelector('.asked').value = ''; clr.click(); } })
+      .catch(function(){ go.disabled = false; say('送れませんでした。右下の「TA HELP!」を押してください', false); });
+  });
+})();
+</script>
+<script>
+// ---- 右上の現在時刻：いま見ている PART の予定の終わりの5分前から黄色、過ぎたら赤（授業の日＝水曜の 13:00〜18:10 だけ色を付ける）
+(function(){
+  var el = document.querySelector('.nowclock'); if (!el) return;
+  var t = el.querySelector('.nct'), m = el.querySelector('.ncm'), bar = el.querySelector('.ncb'), fill = bar && bar.querySelector('i');
+  var secs = [].slice.call(document.querySelectorAll('section.sheet'));
+  function min(s){ var p = s.split(':'); return +p[0] * 60 + +p[1]; }
+  function cur(){ var c = null; secs.forEach(function(s){ if (s.getBoundingClientRect().top <= 120) c = s; }); return c; }
+  function draw(){
+    var d = window.NOWCLOCK_TEST ? new Date(window.NOWCLOCK_TEST) : new Date();
+    var hm = d.getHours() * 60 + d.getMinutes();
+    t.textContent = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+    var s = cur(), cls = '', msg = '', bcls = '', pct = 100;   // 横棒＝その PART の残り時間（始まる前は 100%、過ぎたら赤）
+    if (s && s.dataset.end && d.getDay() === 3 && hm >= 780 && hm <= 1090){
+      var S0 = s.dataset.start, E0 = s.dataset.end;
+      if (s.dataset.ranges){   // 休憩をはさむ PART：いまの時刻が入る区間か、次に始まる区間を使う（どれも過ぎたら最後の区間）
+        var rs = s.dataset.ranges.split(',');
+        for (var k = 0; k < rs.length; k++){ var pr = rs[k].split('-'); S0 = pr[0]; E0 = pr[1]; if (hm < min(pr[1])) break; }
+      }
+      var e = min(E0), left = e - hm;
+      var st = S0 ? min(S0) : e, now = hm + d.getSeconds() / 60;
+      bcls = 'run';
+      if (now >= e){ bcls = 'over'; pct = 100; }
+      else if (now > st){ pct = Math.max(2, 100 * (e - now) / (e - st)); if (e - now <= 5) bcls = 'soon'; }
+      msg = s.dataset.label + ' は ' + E0 + ' まで';
+      if (left <= 0){ cls = 'over'; msg += left < 0 ? '（' + (-left) + '分オーバー）' : '（時間です）'; }
+      else if (left <= 5){ cls = 'soon'; msg += '（あと' + left + '分）'; }
+    }
+    el.className = 'nowclock' + (cls ? ' ' + cls : ''); m.textContent = msg;
+    if (bar){ bar.className = 'ncb' + (bcls ? ' ' + bcls : ''); fill.style.width = pct + '%'; }
+  }
+  draw(); setInterval(draw, 1000);
+  window.addEventListener('scroll', draw, {passive:true});
+})();
+</script>
+<script>
+// ---- 休憩時間の表示：BREAKS のあいだだけ、右側の中ほどに残り時間を出す（授業の日＝水曜だけ）
+(function(){
+  var B = [["14:40", "14:55"], ["16:25", "16:40"]];
+  if (!B.length) return;
+  var st = document.createElement('style');
+  st.textContent = '.breakbox{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:79;background:#0f766e;color:#fff;border-radius:16px;padding:14px 22px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center;font-weight:800;line-height:1.35;}'
+    + '.breakbox .bh{display:block;font-size:15px;letter-spacing:.03em;}'
+    + '.breakbox .bt{display:block;font-size:34px;font-variant-numeric:tabular-nums;margin:2px 0;}'
+    + '.breakbox .be{display:block;font-size:12px;font-weight:700;opacity:.9;}'
+    + '.breakbox.soon{background:#b45309;}'
+    + '@media (max-width:640px){.breakbox{padding:10px 14px;}.breakbox .bt{font-size:26px;}}'
+    + '@media print{.breakbox{display:none!important;}}';
+  document.head.appendChild(st);
+  var el = document.createElement('div');
+  el.className = 'breakbox'; el.hidden = true; el.setAttribute('aria-live', 'polite');
+  el.innerHTML = '<span class="bh">休憩時間です：</span><span class="bt">--:--</span><span class="be"></span>';
+  document.body.appendChild(el);
+  var bt = el.querySelector('.bt'), be = el.querySelector('.be');
+  function sec(s){ var p = s.split(':'); return (+p[0] * 60 + +p[1]) * 60; }
+  function draw(){
+    var d = window.NOWCLOCK_TEST ? new Date(window.NOWCLOCK_TEST) : new Date();
+    var now = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(), hit = null;
+    if (d.getDay() === 3) B.forEach(function(b){ if (now >= sec(b[0]) && now < sec(b[1])) hit = b; });
+    if (!hit){ el.hidden = true; return; }
+    var left = sec(hit[1]) - now, m = Math.floor(left / 60), s = left % 60;
+    bt.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    be.textContent = hit[1] + ' に再開します';
+    el.className = 'breakbox' + (left <= 60 ? ' soon' : '');
+    el.hidden = false;
+  }
+  draw(); setInterval(draw, 1000);
 })();
 </script><script>
 (function(){

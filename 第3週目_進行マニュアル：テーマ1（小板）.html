@@ -462,7 +462,7 @@ ol.steps b{font-weight:700;}
     <label for="me-sid">自分の学籍番号</label><input id="me-sid" name="sid" inputmode="numeric" autocomplete="off" placeholder="半角の数字"><span class="ok"></span>
     <p class="myteam" hidden></p>
     <div class="passrow"><label for="me-pass">合言葉</label><input id="me-pass" name="pass" autocomplete="off"> <span class="hint">教室で伝えます</span></div>
-    <p class="hint">最初に1回だけ入れてください。このブラウザが覚えます（JM教室のPCは、ログオフすると消えます）。手順が1つ終わるたびに「できた」を押してください。止まったら「ここで止まった」を、TA に来てほしいときは右下の「TA HELP!」を押します。<b>状態が変わったら（直った・また止まった）、そのたびにボタンを押し直してください。</b>押した人数は、1人目が押したときから教室の全員に見えます。誰が押したかは出ません。</p>
+    <p class="hint">最初に1回だけ入れてください。このブラウザが覚えます（JM教室のPCは、ログオフすると消えます）。手順が1つ終わるたびに「できた」を押してください。止まって TA に来てほしいときは、右下の「TA HELP!」を押します。押した人数は、1人目が押したときから教室の全員に見えます。誰が押したかは出ません。</p>
     </div>
     <div class="mer" data-show="joined"></div>
   </div>
@@ -694,7 +694,7 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <div class="verify"><b>ここで確認</b>　<code>* main</code> と表示されれば、準備は完了です。<b><code>*</code> が付いている名前が、今いるブランチです</b>（意味は <a class="ulink" href="#s3-0">3-0</a>）。<img src="data:image/png;base64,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" alt="git branch を打って * main と出たターミナル" style="display:block;max-width:600px;width:100%;margin:8px 0 3px;border:1px solid #d9dee5;border-radius:6px;"><span class="cap" style="display:block;font-size:11.6px;line-height:1.6;">▲ 赤い枠の <code>* main</code> が出た例です。</span></div>
 
-  <div class="stepcheck" data-step="p1a"><span class="sl">1-1 準備ができた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-p1a">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="p1a">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="p1a"><span class="sl">1-1 準備ができた</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-p1a">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="p1a">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <p class="note"><code>main</code> を守る設定（第2週目の 2-2）をまだしていないチームだけ、リポジトリ担当が、第2週目の資料の手順で設定します。</p>
 
@@ -733,7 +733,7 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <div class="verify"><b>ここで確認</b>　コードが出ること（見本のときは、<code>&lt;/&gt;</code> を押して出します）。返ってこないときは、ページを再読み込みして、もう一度送ります。それでもだめなら、右下の「TA HELP!」を押します。</div>
 
-  <div class="stepcheck" data-step="p1b"><span class="sl">1-2 M365 の Copilot を開けた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-p1b">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="p1b">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="p1b"><span class="sl">1-2 M365 の Copilot を開けた</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-p1b">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="p1b">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <div class="idnote"><b>Microsoft 365 の Copilot には、チームのファイルは見えません。</b>ファイルの中身を貼って頼み、返ってきたコードを自分でファイルに貼ります（<a class="ulink" href="#s3-2-2">3-2 の ②</a>）。<b>パスワード、学籍番号、氏名、テスト協力者が分かることは、貼りません。</b></div>
 
@@ -963,7 +963,7 @@ GitHub にそのまま貼れるように、Markdown の枠に入れて返して�
 
   <div class="verify"><b>ここで確認</b>　Issues タブに3つ並び、それぞれのタイトルの後ろに <b><code>#12</code></b> のような番号が付いていること（1 から始まるとは限りません）。この番号を、<a class="ulink" href="#s2-3">2-3</a> でチームの連絡手段に書きます。</div>
 
-  <div class="stepcheck" data-step="s22"><span class="sl">2-2 Issue を作った</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s22">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s22">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="s22"><span class="sl">2-2 Issue を作った</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-s22">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="s22">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <h2 id="s2-3" style="scroll-margin-top:70px;">2-3　走る順番を決める（14:00〜14:05）</h2>
 
@@ -971,7 +971,7 @@ GitHub にそのまま貼れるように、Markdown の枠に入れて返して�
 
   <div class="verify"><b>PART 3 に入る前に、今の公開URLの画面をスマホで撮っておきます。</b>第4週目のピッチの4枚目（作る前・作った後）で使います。</div>
 
-  <div class="stepcheck" data-step="s23"><span class="sl">2-3 走る順番を決めた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s23">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s23">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="s23"><span class="sl">2-3 走る順番を決めた</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-s23">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="s23">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <div class="foot">PART 2 ／ 決め直しと Issue</div>
 </section>
@@ -1146,7 +1146,7 @@ git branch</pre>
       <span class="sub">画面が真っ白のときは、ブラウザで <code>F12</code> を押し、Console に出ている赤い文字を全部コピーして、「このエラーの原因と直し方を教えて」と付けて送ります。押しても何も起きないときは、「〇〇を押しても、何も起きません」と送ります。直したコードが返ってきたら、手順 4 から、もう一度</span></li>
   </ol>
 
-  <div class="stepcheck" data-step="s32b"><span class="sl">3-2 ② 手元で直った</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s32b">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s32b">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="s32b"><span class="sl">3-2 ② 手元で直った</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-s32b">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="s32b">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <div class="idnote">頼んだ文は ④ で Pull Request の本文に写すので、<b>Copilot のタブは閉じません。</b></div>
 
@@ -1193,7 +1193,7 @@ Microsoft 365 の Copilot に頼んだ文：
 
   <div class="verify"><b>ここで確認</b>　マージすると、<b>Issues タブから直した Issue が消え、Closed のほうに移ります。</b><code>closes #番号</code> と書いたので、自動で閉じたのです。数分たったら、<b>公開URLを開いて、直したものが出ているか</b>を確かめます。</div>
 
-  <div class="stepcheck" data-step="s32d"><span class="sl">3-2 ④ 自分の Issue がマージされた</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s32d">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s32d">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="s32d"><span class="sl">3-2 ④ 自分の Issue がマージされた</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-s32d">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="s32d">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <p class="note"><b>2人のチームで、もう1つ走る人</b>は、<a class="ulink" href="#s3-2">3-2</a> の欄の番号を変えてから、また ① から始めます（<code>git switch main</code> → <code>git pull</code> → 新しいブランチ）。</p>
 
@@ -1291,7 +1291,7 @@ Microsoft 365 の Copilot に頼んだ文：
     </tbody>
   </table>
 
-  <div class="stepcheck" data-step="s43"><span class="sl">4-3 16:20 にスマホで通った</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-s43">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="s43">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="s43"><span class="sl">4-3 16:20 にスマホで通った</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-s43">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="s43">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <div class="warn"><b>16:20 のあとにマージすると、</b>相手の前で画面が変わる・人によって触るものが違う・壊れたまま出発する、が起きます。<br><b>例外は1つだけです。</b>スマホで公開URLが開かない・「見せる操作」が最後まで通らないチームは、外に出ずに教室に残り、TA と一緒に 17:30 まで直します（<a class="ulink" href="#s5-3">5-3</a>。テストは宿題①で行います）。</div>
 
@@ -1308,7 +1308,7 @@ Microsoft 365 の Copilot に頼んだ文：
     <li><b>持って出るものをそろえる</b>（出発するチームだけ。<a class="ulink" href="#s5-1">5-1</a> の表）</li>
   </ol>
 
-  <div class="stepcheck" data-step="p44"><span class="sl">4-4 送り忘れなし</span><button type="button" class="sdone">できた</button><button type="button" class="sstuck">ここで止まった</button><span class="scount" data-show="step-p44">できた <b>0</b>人 ／ 止まっている <b>0</b>人</span><span class="shint">状態が変わったら押し直す</span><span class="selapsed" data-first="p44">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
+  <div class="stepcheck" data-step="p44"><span class="sl">4-4 送り忘れなし</span><button type="button" class="sdone">できた</button><span class="scount" data-show="step-p44">できた <b>0</b>人</span><span class="shint">止まったら右下の TA HELP!</span><span class="selapsed" data-first="p44">最初の1人が押してから <b>--分--秒</b>（まだ誰も押していません）</span><span class="msg"></span></div>
 
   <div class="foot">PART 4 ／ テストの準備</div>
 </section>
@@ -1693,7 +1693,7 @@ Microsoft 365 の Copilot に頼んだ文：
     });
   });
 
-  // 手順ごとの「できた」「ここで止まった」。押したことはブラウザが覚える
+  // 手順ごとの「できた」。押したことはブラウザが覚える（「ここで止まった」は 2026-12-08 に外した）
   function stepKey(id){ return NS + '-step-' + sid() + '-' + id; }
   function markSteps(){
     document.querySelectorAll('.stepcheck').forEach(function(box){
@@ -1707,10 +1707,11 @@ Microsoft 365 の Copilot に頼んだ文：
     box.querySelector('.sdone').addEventListener('click', function(){
       post({act:'step', step:id}, msg, this, function(){
         store(stepKey(id), '1'); markSteps();
-        say(msg, '届きました。このあとこの手順で止まったら、「ここで止まった」を押し直してください', true);
+        say(msg, '届きました。止まって TA に来てほしいときは、右下の「TA HELP!」を押してください', true);
       });
     });
-    box.querySelector('.sstuck').addEventListener('click', function(){
+    var stb = box.querySelector('.sstuck');
+    if (stb) stb.addEventListener('click', function(){
       post({act:'stuck', where:'step_' + id}, msg, this, function(){
         say(msg, 'TA の画面に出ました。すぐ来てほしいときは、右下の「TA HELP!」を押してください。直ったら「できた」を押し直してください', true);
       });
@@ -1985,7 +1986,7 @@ Microsoft 365 の Copilot に頼んだ文：
     fill('joined', '学籍番号を入れた人<br><span class="bignum">' + r.joined + '</span>' + (N ? ' ／ ' + N + '人' : ' 人') + '<span class="t">更新 ' + r.time + '</span>');
     (r.steps || []).forEach(function(x, i){
       var st = r.stepStuck && r.stepStuck[i] ? r.stepStuck[i].n : 0;
-      fill('step-' + x.k, 'できた <b>' + x.n + '</b>人 ／ 止まっている <b' + (st ? ' class="red"' : '') + '>' + st + '</b>人');
+      fill('step-' + x.k, 'できた <b>' + x.n + '</b>人');
     });
     FIRST = r.stepFirst || {}; if (r.now) OFFSET = r.now - Date.now(); tick();
     DONE = {}; (r.steps || []).forEach(function(x){ DONE[x.k] = x.n; }); drawDone();
@@ -2580,25 +2581,33 @@ html.vg-locked, html.vg-locked body{overflow:hidden;}
 <!-- xmas:start -->
 <script>window.XMAS_SAY=["メリークリスマス！", "ホッホー！テーマ1へようこそ", "グレーの提案、出た？", "コメント書いて Enter！", "/explain で読んでみよう", "/fix、試した？", "AI のコード、説明できる？", "説明できる行だけ残そう", "▷ で動かしてみて", "Ctrl＋S した？", "じゃんけん、勝てた？", "== と = は別物だよ", "期待する結果、決めた？", "GitHub の学生認証、済んだ？", "アカウントは1人1つ！", "サインイン、くり返さないでね", "困ったら TA HELP!", "チャットが変？「ローカル」に！", "名簿の5人、書けた？", "学生以外の人も入ってる？", "約束、取れた？", "聴く準備メモ、持ってきた？", "その面倒、本当にある？", "一文テンプレート、埋まった？", "テーマ、絞れてきた？", "前のグループのアプリ、触った？", "誰が・いくら・なぜ払う？", "コア機能は1つでOK", "インタビュー、行ってらっしゃい！", "相手の言葉は原文のままメモ", "チームで役割、決めた？", "今日の記録、書けた？", "アンケートも送ってね", "その調子！", "あと少し！", "git push した？", "git branch で確かめた？", "Pull Request 出した？", "マージおめでとう！", "公開URL 開いた？", "main は清書だよ", "チームどうしで聞いてみよう", "答えられない問いも収穫！", "フォルダ、信頼した？", "宿題は4つだよ"];window.XMAS_RARE=["サンタも Copilot で配達ルートを計算中", "あなたのアプリ、来年の参考アプリかも", "トナカイが公開URLから飛んできた", "今日のインタビュー、大当たりの予感", "クリスマスにマージは来る…はず！"];</script>
 <script>/* ============================================================================
- * xmas.js — 12月の資料に、クリスマスのキャラクターを1体ずつ出す（2026-12-06、小板）
+ * xmas.js — 12月の資料に、クリスマスのキャラクターを出す（2026-12-06、小板。2026-12-08 に作り直し）
  * ----------------------------------------------------------------------------
  *  ・12月1日〜12月25日（見ている人のPCの日付）だけ動く。それ以外の日は何もしない
- *  ・6体（サンタ・トナカイ・雪だるま・ジンジャーブレッド・ペンギン・ツリー）から1体、
- *    7通りの動き（歩く・はねる・すべって転ぶ・のぞく・ムーンウォーク・飛ぶ・踊る）から1つを
- *    ランダムに選び、画面を横切る。いなくなってから 15〜35 秒で次の1体
- *  ・クリックや文字の選択のじゃまをしない（pointer-events:none）。印刷には出ない
- *  ・「動きを減らす」設定の PC では出さない
- *  ・URL の ?xmas=0 で止める、?xmas=1 で12月以外でも出す（見た目の確認用）。?xmas=fast で間隔 2 秒、?xmas=rare で毎回レアの一言
+ *  ・ふだんのキャラクター（2026-12-08、小板「資料本文の邪魔とならないように」）：
+ *    資料の白い用紙（.sheet）の外の余白（左右の広いほう）の下のほうだけで動く。用紙の上には入らない。
+ *    6体（サンタ・トナカイ・雪だるま・ジンジャーブレッド・ペンギン・ツリー）から1体、6通りの小さな動き
+ *    （歩いてきょろきょろ・はねる・転ぶ・のぞく・ムーンウォーク・おどる）から1つ。いなくなってから 40〜90 秒で次の1体。
+ *    余白が 48px より狭い画面（スマホ・半分の幅のウィンドウ）では出さない。吹き出しも余白の中に収める
+ *  ・スーパースペシャル・プレミア（2026-12-08、小板「1回の授業に1人だけ」）：
+ *    授業中（同じ科目の資料を開いている人が「設定」の「プレミアの最少人数」以上いる間）に、記録シートの
+ *    Apps Script（共通/live/viewlog/Code.gs の act:'lucky'）が科目ごと・1日1人だけを抽選で選ぶ。選ばれた人の画面にだけ、
+ *    金色のそりが画面の上を飛び、紙吹雪と「プレミア」の札が出る（約12秒。クリックのじゃまはしない）。
+ *    選ばれた人はシート「プレミア」に残る。Code.gs が古いまま（act:'lucky' を知らない）なら何も起きない
+ *  ・クリックや文字の選択のじゃまをしない（pointer-events:none）。印刷には出ない。「動きを減らす」設定の PC では出さない
+ *  ・URL の ?xmas=0 で止める、?xmas=1 で12月以外でも出す。?xmas=fast で間隔 2 秒、?xmas=rare で毎回レアの一言、
+ *    ?xmas=premium で、抽選なしでこの画面にプレミアを出す（見た目の確認用。シートには残らない）
  *  ・絵はすべてこのファイルの中の SVG（オリジナル）。外のファイルは読まない
- *  入れ方：build_html.py で、このファイルの中身を script の要素にしてページの最後に置く
- *  Syspro・Exp は inject_viewlog.py の add_xmas()（入口を入れるページに自動で入る）。吹き出しの一言は window.XMAS_SAY で科目ごとに変える
+ *  入れ方：Net は各回の build_html.py の xmas_script()、Syspro・Exp は inject_viewlog.py の add_xmas()。
+ *  吹き出しの一言は window.XMAS_SAY・window.XMAS_RARE で科目ごとに変える
+ *  ★ このファイルに閉じタグの文字列を書かないこと（HTML に埋め込むと、そこで script が終わる）
  * ========================================================================== */
 (function () {
   'use strict';
   var q = (location.search.match(/[?&]xmas=([^&]*)/) || [])[1];
   if (q === '0') return;
   var d = new Date();
-  if (q !== '1' && q !== 'fast' && !(d.getMonth() === 11 && d.getDate() <= 25)) return;
+  if (!q && !(d.getMonth() === 11 && d.getDate() <= 25)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !q) return;
   if (!document.body || !document.body.animate) return;
 
@@ -2659,153 +2668,263 @@ html.vg-locked, html.vg-locked body{overflow:hidden;}
   /* ---------------------------------------------------------------- 見た目 */
   var st = document.createElement('style');
   st.textContent =
-    '.xm-w{position:fixed;left:0;top:0;width:64px;height:72px;z-index:65;pointer-events:none;will-change:transform;}' +
+    '.xm-w{position:fixed;left:0;top:0;width:64px;height:72px;z-index:65;pointer-events:none;will-change:transform;transform-origin:0 0;}' +
     '.xm-b{width:64px;height:72px;transform-origin:50% 100%;will-change:transform;}' +
     '.xm-b svg{display:block;width:64px;height:72px;overflow:visible;}' +
-    '.xm-s{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:2px solid #1f2933;' +
-    'border-radius:12px;padding:3px 9px;font:800 12.5px/1.3 system-ui,sans-serif;color:#1f2933;opacity:0;box-shadow:0 2px 6px rgba(0,0,0,.12);}' +
-    '.xm-s:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:#1f2933;border-bottom:0;}' +
+    '.xm-s{position:fixed;left:0;top:0;z-index:65;pointer-events:none;box-sizing:border-box;background:#fff;border:2px solid #1f2933;' +
+    'border-radius:12px;padding:3px 9px;font:800 12px/1.35 system-ui,sans-serif;color:#1f2933;opacity:0;box-shadow:0 2px 6px rgba(0,0,0,.12);text-align:center;word-break:break-all;}' +
     '.xm-s.xm-rare{background:linear-gradient(135deg,#fff6c8,#ffd76a);border-color:#b7791f;color:#7a4a00;box-shadow:0 0 10px rgba(245,197,24,.8);}' +
-    '.xm-s.xm-rare:after{border-top-color:#b7791f;}' +
-    '@media print{.xm-w{display:none!important;}}';
+    /* プレミア */
+    '.xm-pw{position:fixed;left:0;top:0;width:210px;height:100px;z-index:86;pointer-events:none;will-change:transform;}' +
+    '.xm-pw svg{display:block;width:210px;height:100px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,214,90,.9));}' +
+    '.xm-sp{position:fixed;z-index:85;pointer-events:none;font-size:18px;line-height:1;color:#f5c518;text-shadow:0 0 6px #fff7c2;}' +
+    '.xm-cf{position:fixed;top:-20px;z-index:85;pointer-events:none;width:9px;height:14px;border-radius:2px;}' +
+    '.xm-ban{position:fixed;left:50%;top:84px;z-index:87;pointer-events:none;transform:translateX(-50%);max-width:92vw;box-sizing:border-box;' +
+    'padding:14px 26px 12px;border-radius:18px;text-align:center;font-family:system-ui,sans-serif;color:#5a3500;' +
+    'background:linear-gradient(135deg,#fffbe6 0%,#ffe08a 45%,#f5b700 100%);border:3px solid #b7791f;' +
+    'box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 34px rgba(245,183,0,.85),0 10px 30px rgba(0,0,0,.25);opacity:0;}' +
+    '.xm-ban b{display:block;font-size:24px;font-weight:900;letter-spacing:.04em;}' +
+    '.xm-ban span{display:block;margin-top:4px;font-size:14px;font-weight:700;}' +
+    '@media print{.xm-w,.xm-s,.xm-pw,.xm-sp,.xm-cf,.xm-ban{display:none!important;}}';
   document.head.appendChild(st);
 
-  /* ---------------------------------------------------------------- 動き
-   *  各動きは「点」の列を返す：{t: 前の点からのミリ秒, x, y(上へ+), r(度), sx(向き), sy(つぶれ), say(この点で吹き出し)}
-   *  x は画面の左端からの px。y は地面（フッターの上）からの高さ */
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
-  function walkTo(p, x1, ms, step, opt) {   // よちよち歩き（左右にゆれて、少しはねる）
+  /* ---------------------------------------------------------------- 余白（白い用紙の外）を探す
+   *  {x0, x1: 余白の左右の端, outer: 画面の外の出入り口（x）, dir: 出入り口から余白の中へ向かう向き, k: 絵の大きさ, g: 足もとの y} */
+  function gutter() {
+    var W = document.documentElement.clientWidth, H = innerHeight;
+    var sh = null, all = document.querySelectorAll('.sheet, main, article');
+    for (var i = 0; i < all.length; i++) { var rr = all[i].getBoundingClientRect(); if (rr.width > 200 && rr.height > 0) { sh = rr; break; } }
+    var L = sh ? sh.left : 0, R = sh ? W - sh.right : 0, side = L >= R ? 'L' : 'R', g = side === 'L' ? L : R;
+    if (g < 48) return null;
+    var k = g >= 84 ? 1 : .6, cw = 64 * k;
+    var x0 = side === 'L' ? 4 : W - g + 4, x1 = side === 'L' ? g - 6 - cw : W - 6 - cw;
+    if (x1 < x0) x1 = x0;
+    // 足もと：フッターと、余白の下にある固定の部品（学籍番号の札・TA HELP! など）の上
+    var bottom = H, f = document.querySelector('footer.nislab-foot');
+    if (f) bottom = Math.min(bottom, f.getBoundingClientRect().top);
+    document.querySelectorAll('.vg-badge, .help, .breakbox').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (!r.width || r.top < H * .5) return;
+      if (r.right > x0 && r.left < x1 + cw) bottom = Math.min(bottom, r.top);
+    });
+    return { x0: x0, x1: x1, cw: cw, outer: side === 'L' ? -cw - 10 : W + 10, dir: side === 'L' ? 1 : -1, k: k, g: bottom - 72 * k - 4, side: side, W: W };
+  }
+
+  /* ---------------------------------------------------------------- 動き（余白の中だけ）
+   *  点の列：{t: 前の点からのミリ秒, x, y(上へ+), r(度), sx(向き), sy(つぶれ), say(この点で吹き出し)} */
+  function walkTo(p, x1, ms, step, opt) {
     opt = opt || {}; var x0 = p[p.length - 1].x, n = Math.max(2, Math.round(ms / step));
     for (var i = 1; i <= n; i++) {
-      p.push({ t: ms / n, x: x0 + (x1 - x0) * i / n, y: (opt.hop || 3) * (i % 2), r: (i % 2 ? 1 : -1) * (opt.r || 7) * (opt.back ? -1 : 1),
+      p.push({ t: ms / n, x: x0 + (x1 - x0) * i / n, y: (opt.hop || 2) * (i % 2), r: (i % 2 ? 1 : -1) * (opt.r || 5),
         sx: opt.sx !== undefined ? opt.sx : (x1 >= x0 ? 1 : -1), sy: 1 });
     }
   }
   function hold(p, ms, extra) { var l = p[p.length - 1], o = { t: ms, x: l.x, y: l.y, r: 0, sx: l.sx, sy: 1 }; for (var k in extra) o[k] = extra[k]; p.push(o); }
+  function spot(G) { return G.x0 + Math.random() * (G.x1 - G.x0); }
+  function inOut(G, inner, ms) { return Math.max(500, Math.abs(inner - G.outer) * ms); }
 
   var MOVES = {
-    walk: function (W, dir) {   // 歩いて、止まってきょろきょろ、一言いって走り去る
-      var a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80, m = W * rnd(.3, .7);
-      var p = [{ t: 0, x: a, y: 0, r: 0, sx: dir, sy: 1 }];
-      walkTo(p, m, Math.abs(m - a) * 7, 260);
-      hold(p, 400); hold(p, 350, { sx: -dir }); hold(p, 350, { sx: dir }); hold(p, 1600, { say: 1 });
-      walkTo(p, b, Math.abs(b - m) * 3, 140, { r: 12, hop: 6 });
+    walk: function (G) {   // 余白に歩いてきて、きょろきょろ、一言いって帰る
+      var m = spot(G), p = [{ t: 0, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 }];
+      walkTo(p, m, inOut(G, m, 9), 280);
+      hold(p, 500); hold(p, 400, { sx: -G.dir }); hold(p, 400, { sx: G.dir }); hold(p, 2600, { say: 1 });
+      walkTo(p, G.outer, inOut(G, m, 7), 260, { sx: -G.dir });
       return p;
     },
-    hop: function (W, dir) {    // ぴょんぴょん（着地でつぶれる）
-      var a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80, n = Math.max(5, Math.round(W / 140));
-      var p = [{ t: 0, x: a, y: 0, r: 0, sx: dir, sy: 1 }];
-      for (var i = 1; i <= n; i++) {
-        var x = a + (b - a) * i / n, xm = a + (b - a) * (i - .5) / n;
-        p.push({ t: 120, x: p[p.length - 1].x, y: 0, r: 0, sx: dir, sy: .78 });
-        p.push({ t: 380, x: xm, y: rnd(60, 130), r: dir * -10, sx: dir, sy: 1.08 });
-        p.push({ t: 380, x: x, y: 0, r: 0, sx: dir, sy: .82 });
-        if (i === Math.round(n / 2)) hold(p, 1500, { say: 1 });
+    hop: function (G) {    // ぴょんぴょん来て、その場で3回はねる
+      var m = spot(G), p = [{ t: 0, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 }];
+      walkTo(p, m, inOut(G, m, 7), 220, { hop: 6 });
+      for (var i = 0; i < 3; i++) {
+        p.push({ t: 140, x: m, y: 0, r: 0, sx: G.dir, sy: .82 });
+        p.push({ t: 320, x: m, y: 26, r: 0, sx: G.dir, sy: 1.05 });
+        p.push({ t: 320, x: m, y: 0, r: 0, sx: G.dir, sy: .86 });
       }
+      hold(p, 2600, { say: 1 });
+      walkTo(p, G.outer, inOut(G, m, 6), 220, { hop: 6, sx: -G.dir });
       return p;
     },
-    slip: function (W, dir) {   // 歩いていて、すべって転ぶ → 起き上がって続ける
-      var a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80, m = W * rnd(.35, .65);
-      var p = [{ t: 0, x: a, y: 0, r: 0, sx: dir, sy: 1 }];
-      walkTo(p, m, Math.abs(m - a) * 6, 240);
-      p.push({ t: 250, x: m + dir * 30, y: 25, r: dir * -40, sx: dir, sy: 1 });
-      p.push({ t: 250, x: m + dir * 60, y: 0, r: dir * -90, sx: dir, sy: 1 });
-      hold(p, 900, { r: dir * -90 });
-      p.push({ t: 150, x: m + dir * 60, y: 4, r: dir * -84, sx: dir, sy: 1 });
-      p.push({ t: 150, x: m + dir * 60, y: 0, r: dir * -90, sx: dir, sy: 1 });
-      p.push({ t: 500, x: m + dir * 60, y: 0, r: 0, sx: dir, sy: 1 });
-      hold(p, 1500, { say: 1 });
-      walkTo(p, b, Math.abs(b - m) * 6, 240);
+    slip: function (G) {   // 歩いてきて、すべって転ぶ → 起き上がる
+      var m = spot(G), p = [{ t: 0, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 }];
+      walkTo(p, m, inOut(G, m, 8), 260);
+      p.push({ t: 260, x: m, y: 10, r: G.dir * -40, sx: G.dir, sy: 1 });
+      p.push({ t: 260, x: m, y: 0, r: G.dir * -90, sx: G.dir, sy: 1 });
+      hold(p, 900, { r: G.dir * -90 });
+      p.push({ t: 500, x: m, y: 0, r: 0, sx: G.dir, sy: 1 });
+      hold(p, 2600, { say: 1 });
+      walkTo(p, G.outer, inOut(G, m, 7), 260, { sx: -G.dir });
       return p;
     },
-    peek: function (W, dir) {   // 画面の端から顔だけ出して、引っこむ（2回）
-      var out = dir > 0 ? -70 : W + 70, inn = dir > 0 ? -18 : W - 46, sx = dir;
-      var p = [{ t: 0, x: out, y: 0, r: 0, sx: sx, sy: 1 }];
-      p.push({ t: 700, x: inn, y: 0, r: dir * 18, sx: sx, sy: 1 }); hold(p, 1200, { r: dir * 18 });
-      p.push({ t: 300, x: out, y: 0, r: 0, sx: sx, sy: 1 }); hold(p, 900, { x: out });
-      p.push({ t: 400, x: inn + dir * 14, y: 0, r: dir * 8, sx: sx, sy: 1 }); hold(p, 1800, { r: dir * 8, say: 1 });
-      p.push({ t: 220, x: inn + dir * 14, y: 22, r: 0, sx: sx, sy: 1 });
-      p.push({ t: 220, x: inn + dir * 14, y: 0, r: 0, sx: sx, sy: .85 });
-      p.push({ t: 500, x: out, y: 0, r: 0, sx: -sx, sy: 1 });
+    peek: function (G) {   // 画面の端から顔だけ出して、一言いって引っこむ
+      var inn = G.outer + G.dir * G.cw * .7, p = [{ t: 0, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 }];
+      p.push({ t: 700, x: inn, y: 0, r: G.dir * 12, sx: G.dir, sy: 1 }); hold(p, 1200, { r: G.dir * 12 });
+      p.push({ t: 300, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 }); hold(p, 900);
+      p.push({ t: 400, x: inn + G.dir * 8, y: 0, r: G.dir * 6, sx: G.dir, sy: 1 }); hold(p, 2800, { r: G.dir * 6, say: 1 });
+      p.push({ t: 500, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 });
       return p;
     },
-    moon: function (W, dir) {   // ムーンウォーク（顔は逆、体は進む）
-      var a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80, m = W * rnd(.4, .6);
-      var p = [{ t: 0, x: a, y: 0, r: 0, sx: -dir, sy: 1 }];
-      walkTo(p, m, Math.abs(m - a) * 9, 330, { sx: -dir, r: 4, hop: 1, back: 1 });
-      hold(p, 300, { sx: dir }); p.push({ t: 600, x: m, y: 0, r: 360 * dir, sx: dir, sy: 1 }); hold(p, 1500, { r: 360 * dir, say: 1 });
-      p.push({ t: 1, x: m, y: 0, r: 0, sx: -dir, sy: 1 });
-      walkTo(p, b, Math.abs(b - m) * 9, 330, { sx: -dir, r: 4, hop: 1, back: 1 });
+    moon: function (G) {   // ムーンウォーク（顔は外、体は余白の中へ）
+      var m = spot(G), p = [{ t: 0, x: G.outer, y: 0, r: 0, sx: -G.dir, sy: 1 }];
+      walkTo(p, m, inOut(G, m, 11), 340, { sx: -G.dir, r: 3, hop: 1 });
+      hold(p, 400, { sx: G.dir }); hold(p, 2600, { say: 1 });
+      walkTo(p, G.outer, inOut(G, m, 8), 300);
       return p;
     },
-    fly: function (W, dir, H) { // 風船もないのに、ふわふわ飛んでいく
-      var a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80, base = H * rnd(.35, .6), n = 24;
-      var p = [{ t: 0, x: a, y: base, r: 0, sx: dir, sy: 1 }];
-      for (var i = 1; i <= n; i++) {
-        p.push({ t: 420, x: a + (b - a) * i / n, y: base + Math.sin(i * .9) * 40, r: Math.cos(i * .9) * 14 * dir, sx: dir, sy: 1, say: i === 9 ? 1 : 0, sayEnd: i === 13 ? 1 : 0 });
-      }
-      return p;
-    },
-    dance: function (W, dir) {  // まん中まで来て、くるくる回って、おじぎ
-      var a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80, m = W * rnd(.35, .65);
-      var p = [{ t: 0, x: a, y: 0, r: 0, sx: dir, sy: 1 }];
-      walkTo(p, m, Math.abs(m - a) * 5, 220);
-      for (var k = 0; k < 4; k++) { p.push({ t: 260, x: m, y: 16, r: 0, sx: -p[p.length - 1].sx, sy: 1.05 }); p.push({ t: 260, x: m, y: 0, r: 0, sx: p[p.length - 1].sx, sy: .88 }); }
-      p.push({ t: 700, x: m, y: 30, r: 720, sx: dir, sy: 1 });
-      p.push({ t: 200, x: m, y: 0, r: 720, sx: dir, sy: .85 });
-      p.push({ t: 500, x: m, y: 0, r: 720 + dir * 35, sx: dir, sy: 1 }); hold(p, 1400, { r: 720 + dir * 35, say: 1 });
-      p.push({ t: 400, x: m, y: 0, r: 720, sx: dir, sy: 1 });
-      walkTo(p, b, Math.abs(b - m) * 4, 200, { r: 10, hop: 5 });
+    dance: function (G) {  // 来て、左右にステップしておじぎ
+      var m = spot(G), p = [{ t: 0, x: G.outer, y: 0, r: 0, sx: G.dir, sy: 1 }];
+      walkTo(p, m, inOut(G, m, 7), 240);
+      for (var k = 0; k < 4; k++) { p.push({ t: 260, x: m, y: 10, r: 0, sx: -p[p.length - 1].sx, sy: 1.04 }); p.push({ t: 260, x: m, y: 0, r: 0, sx: p[p.length - 1].sx, sy: .9 }); }
+      p.push({ t: 400, x: m, y: 0, r: G.dir * 30, sx: G.dir, sy: 1 }); hold(p, 2600, { r: G.dir * 30, say: 1 });
+      p.push({ t: 300, x: m, y: 0, r: 0, sx: G.dir, sy: 1 });
+      walkTo(p, G.outer, inOut(G, m, 6), 220, { sx: -G.dir });
       return p;
     }
   };
   var MOVE_NAMES = Object.keys(MOVES);
 
-  /* ---------------------------------------------------------------- 1体を走らせる */
-  function ground() {   // 地面の高さ（フッターの上）
-    var f = document.querySelector('footer.nislab-foot');
-    return innerHeight - (f ? f.offsetHeight : 0) - 72 - 4;
-  }
-  var last = '';
+  /* ---------------------------------------------------------------- ふだんの1体 */
+  var last = '', busy = false;
+  function next() { setTimeout(run, q === 'fast' ? 2000 : rnd(40000, 90000)); }
   function run() {
-    if (document.hidden) { setTimeout(run, 3000); return; }
-    var W = document.documentElement.clientWidth, name, mv;
+    if (document.hidden || busy) { setTimeout(run, 5000); return; }
+    var G = gutter();
+    if (!G) { setTimeout(run, 20000); return; }   // 余白がない画面では出さない（幅が変わったら、また出る）
+    var name, mv = pick(MOVE_NAMES);
     do { name = pick(NAMES); } while (NAMES.length > 1 && name === last);
-    last = name; mv = pick(MOVE_NAMES);
-    var dir = Math.random() < .5 ? 1 : -1, G = ground();
-    var pts = MOVES[mv](W, dir, G);
+    last = name;
+    var pts = MOVES[mv](G);
 
     var w = document.createElement('div'); w.className = 'xm-w'; w.setAttribute('aria-hidden', 'true');
     var b = document.createElement('div'); b.className = 'xm-b';
     b.innerHTML = '<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg">' + C[name] + '</svg>';
-    var s = document.createElement('div'); s.className = 'xm-s';
+    w.appendChild(b); document.body.appendChild(w);
+    var s = document.createElement('div'); s.className = 'xm-s'; s.setAttribute('aria-hidden', 'true');
     if (RARE.length && Math.random() < RARE_P) { s.className += ' xm-rare'; s.textContent = '✨レア✨ ' + pick(RARE); }
     else s.textContent = pick(SAY);
-    w.appendChild(b); w.appendChild(s); document.body.appendChild(w);
+    document.body.appendChild(s);
 
     var total = 0; pts.forEach(function (p) { total += p.t; });
-    var acc = 0, kw = [], kb = [], offs = [], sayAt = -1, sayTo = -1;
+    var acc = 0, kw = [], kb = [], offs = [], sayAt = -1;
     pts.forEach(function (p, i) {
       acc += p.t; var off = total ? acc / total : 0; offs.push(off);
-      kw.push({ offset: off, transform: 'translate(' + p.x.toFixed(1) + 'px,' + (G - p.y).toFixed(1) + 'px)' });
+      kw.push({ offset: off, transform: 'translate(' + p.x.toFixed(1) + 'px,' + (G.g - p.y * G.k).toFixed(1) + 'px) scale(' + G.k + ')' });
       kb.push({ offset: off, transform: 'scaleX(' + p.sx + ') rotate(' + (p.r || 0) * p.sx + 'deg) scaleY(' + (p.sy || 1) + ')' });
       if (p.say && sayAt < 0 && i > 0) sayAt = i;
-      if (p.sayEnd && sayTo < 0) sayTo = i;
     });
-    // 吹き出しは、say の付いた点の「手前の点から、その点（sayEnd があればそこ）まで」だけ出す
+    // 吹き出し：余白の中、キャラクターの頭の上。幅は余白に収める
     var ks = [{ offset: 0, opacity: 0 }, { offset: 1, opacity: 0 }];
-    if (sayAt > 0) {
-      var o0 = offs[sayAt - 1], o1 = offs[sayTo > sayAt ? sayTo : sayAt], e = Math.min(.01, (o1 - o0) / 6);
+    var gw = (G.x1 + G.cw) - G.x0;
+    if (sayAt > 0 && gw >= 110) {   // 余白が狭いときは、吹き出しを出さない
+      var sp = pts[sayAt];
+      s.style.maxWidth = Math.max(60, Math.min(220, gw)) + 'px';
+      var bw = Math.min(s.offsetWidth, Math.max(60, Math.min(220, gw))), bh = s.offsetHeight;
+      var cx = sp.x + G.cw / 2, left = Math.max(G.x0, Math.min(cx - bw / 2, G.x1 + G.cw - bw));
+      if (G.side === 'L') left = Math.max(2, left); else left = Math.min(G.W - bw - 2, left);
+      s.style.transform = 'translate(' + left.toFixed(0) + 'px,' + (G.g - bh - 8).toFixed(0) + 'px)';
+      var o0 = offs[sayAt - 1], o1 = offs[sayAt], e = Math.min(.01, (o1 - o0) / 6);
       ks = [{ offset: 0, opacity: 0 }, { offset: o0, opacity: 0 }, { offset: o0 + e, opacity: 1 },
         { offset: o1 - e, opacity: 1 }, { offset: o1, opacity: 0 }, { offset: 1, opacity: 0 }];
     }
     var opt = { duration: total, easing: 'linear', fill: 'forwards' };
     var an = w.animate(kw, opt); b.animate(kb, opt); s.animate(ks, opt);
-    an.onfinish = function () { w.remove(); setTimeout(run, q === 'fast' ? 2000 : rnd(15000, 35000)); };
+    an.onfinish = function () { w.remove(); s.remove(); next(); };
   }
-  function start() { setTimeout(run, q ? 800 : rnd(4000, 10000)); }
+
+  /* ---------------------------------------------------------------- スーパースペシャル・プレミア */
+  // 金色のサンタのそりと、光るトナカイ（オリジナル。210×100）
+  var PREMIUM = '<defs><linearGradient id="xmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f5c518"/><stop offset="1" stop-color="#b7791f"/></linearGradient></defs>' +
+    // トナカイ（先頭）
+    '<g transform="translate(138 18)"><path d="M10 4 L6 -8 M6 -3 L0 -6 M14 4 L18 -8 M18 -3 L24 -6" stroke="#b7791f" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="30" cy="40" rx="24" ry="13" fill="#a0632f"/><rect x="12" y="48" width="6" height="16" rx="3" fill="#7a4a24" transform="rotate(25 15 48)"/><rect x="40" y="48" width="6" height="16" rx="3" fill="#7a4a24" transform="rotate(-25 43 48)"/>' +
+    '<circle cx="12" cy="20" r="12" fill="#a0632f"/><ellipse cx="6" cy="26" rx="7" ry="5" fill="#e8c9a0"/>' + EYE(10, 17) + EYE(17, 17) +
+    '<circle cx="0" cy="25" r="5" fill="#ff2d55"/><circle cx="0" cy="25" r="9" fill="#ff2d55" opacity=".25"/>' +
+    '<path d="M24 30 Q30 34 36 30" stroke="url(#xmg)" stroke-width="4" fill="none"/><circle cx="30" cy="34" r="3" fill="url(#xmg)"/></g>' +
+    // 手綱
+    '<path d="M60 52 Q110 40 160 50" stroke="#b7791f" stroke-width="2" fill="none"/>' +
+    // そり
+    '<path d="M6 82 Q4 96 20 96 L96 96 Q108 96 112 86" stroke="url(#xmg)" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M14 52 L96 52 Q104 52 102 62 L96 84 L22 84 Q12 84 12 74Z" fill="#d92b2b" stroke="url(#xmg)" stroke-width="4"/>' +
+    '<path d="M24 64 Q40 58 56 64 Q72 70 88 64" stroke="url(#xmg)" stroke-width="3" fill="none"/>' +
+    // 金のサンタ
+    '<circle cx="52" cy="34" r="13" fill="#ffd9b8"/><path d="M38 35 Q52 60 66 35 Q60 42 52 42 Q44 42 38 35Z" fill="#fff"/>' + EYE(47, 32) + EYE(57, 32) + CHEEK(43, 38) + CHEEK(61, 38) +
+    '<path d="M38 26 Q50 4 70 14 L66 25Z" fill="url(#xmg)"/><rect x="37" y="23" width="30" height="6" rx="3" fill="#fff"/>' +
+    '<path d="M44 14 L47 6 L52 12 L57 4 L60 12 L65 7 L66 16Z" fill="url(#xmg)" stroke="#b7791f" stroke-width="1"/>' +
+    // プレゼントの袋
+    '<circle cx="24" cy="44" r="12" fill="#22a45a"/><path d="M18 34 Q24 28 30 34" stroke="url(#xmg)" stroke-width="3" fill="none"/>';
+  var CF = ['#f5c518', '#d92b2b', '#22a45a', '#1668B5', '#ffffff', '#f97316', '#e879f9'];
+
+  var premiumShown = false;
+  function premium() {
+    if (premiumShown) return; premiumShown = true; busy = true;
+    var W = document.documentElement.clientWidth, H = innerHeight, dir = Math.random() < .5 ? 1 : -1;
+    var a = dir > 0 ? -230 : W + 20, bx = dir > 0 ? W + 20 : -230, top = Math.max(70, H * .12), dur = 7000;
+    // そりが、きらきらを残して画面の上のほうを横切る
+    var w = document.createElement('div'); w.className = 'xm-pw'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<svg viewBox="0 0 210 100" xmlns="http://www.w3.org/2000/svg"><g transform="' + (dir < 0 ? 'translate(210 0) scale(-1 1)' : '') + '">' + PREMIUM + '</g></svg>';
+    document.body.appendChild(w);
+    var kf = [], n = 30;
+    for (var i = 0; i <= n; i++) kf.push({ offset: i / n, transform: 'translate(' + (a + (bx - a) * i / n).toFixed(0) + 'px,' + (top + Math.sin(i / n * Math.PI * 3) * 34).toFixed(0) + 'px) rotate(' + (Math.cos(i / n * Math.PI * 3) * -6 * dir).toFixed(1) + 'deg)' });
+    w.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' }).onfinish = function () { w.remove(); };
+    var t0 = performance.now();
+    (function sparkle() {
+      var el = performance.now() - t0; if (el > dur) return;
+      var f = el / dur, x = a + (bx - a) * f + (dir > 0 ? 10 : 190), y = top + Math.sin(f * Math.PI * 3) * 34 + 80;
+      var sp = document.createElement('div'); sp.className = 'xm-sp'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = pick(['✦', '✧', '★', '❄']);
+      sp.style.left = x + rnd(-10, 10) + 'px'; sp.style.top = y + rnd(-14, 14) + 'px'; document.body.appendChild(sp);
+      sp.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'translateY(40px) scale(.3) rotate(90deg)' }], { duration: 1400, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { sp.remove(); };
+      setTimeout(sparkle, 70);
+    })();
+    // 札と紙吹雪
+    setTimeout(function () {
+      var ban = document.createElement('div'); ban.className = 'xm-ban'; ban.setAttribute('role', 'status');
+      ban.innerHTML = '<b>✨ スーパースペシャル・プレミア ✨</b><span>今日の授業で、この画面のあなた1人だけに出ました。おめでとう！</span>';
+      document.body.appendChild(ban);
+      ban.animate([{ opacity: 0, transform: 'translateX(-50%) scale(.6)' }, { opacity: 1, transform: 'translateX(-50%) scale(1.06)', offset: .06 },
+        { opacity: 1, transform: 'translateX(-50%) scale(1)', offset: .1 }, { opacity: 1, transform: 'translateX(-50%) scale(1)', offset: .9 },
+        { opacity: 0, transform: 'translateX(-50%) scale(.9)' }], { duration: 9000, fill: 'forwards' }).onfinish = function () { ban.remove(); busy = false; };
+      for (var j = 0; j < 140; j++) (function (j) {
+        var c = document.createElement('div'); c.className = 'xm-cf'; c.setAttribute('aria-hidden', 'true');
+        c.style.left = rnd(0, W) + 'px'; c.style.background = pick(CF); if (Math.random() < .3) c.style.borderRadius = '50%';
+        document.body.appendChild(c);
+        var dx = rnd(-120, 120), rot = rnd(-720, 720);
+        c.animate([{ transform: 'translate(0,0) rotate(0deg)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + (H + 40) + 'px) rotate(' + rot + 'deg)', opacity: .9 }],
+          { duration: rnd(2600, 4800), delay: rnd(0, 1600), easing: 'cubic-bezier(.25,.6,.5,1)', fill: 'forwards' }).onfinish = function () { c.remove(); };
+      })(j);
+    }, 2600);
+  }
+
+  // 抽選：記録シートの Apps Script に、ときどき「当たり？」と聞く。科目ごと・1日1人だけ当たる（決めるのはサーバ）
+  function lottery() {
+    var V = window.VIEWLOG || {}, course = V.course || '', url = V.url || '';
+    if (!url || !course) return;
+    var today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), done = 'xmas-premium-' + course + '-' + today;
+    function ls(v) { try { if (v === undefined) return localStorage.getItem(done); localStorage.setItem(done, v); } catch (e) { return null; } }
+    if (ls()) return;
+    var t0 = Date.now();
+    function ask() {
+      if (Date.now() - t0 > 150 * 60000) return;   // 開いてから2時間半で聞くのをやめる
+      var sid = ''; try { sid = localStorage.getItem('viewlog-sid-' + course) || ''; } catch (e) {}
+      if (document.hidden || !sid) { setTimeout(ask, 60000); return; }
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ act: 'lucky', course: course, page: V.page || document.title, sid: sid }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r || !r.ok || r.off) return;                       // 古い Code.gs・名簿にない・記録を止めている → 何もしない
+          if (r.premium) { ls('1'); premium(); return; }
+          if (r.done) { ls('0'); return; }                         // 今日はもう誰かに出た
+          setTimeout(ask, rnd(60000, 120000));
+        })
+        .catch(function () { setTimeout(ask, rnd(120000, 240000)); });
+    }
+    setTimeout(ask, rnd(60000, 120000));
+  }
+
+  function start() {
+    setTimeout(run, q ? 800 : rnd(10000, 20000));
+    if (q === 'premium') setTimeout(premium, 1500); else lottery();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>

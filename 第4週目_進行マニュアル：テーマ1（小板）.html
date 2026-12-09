@@ -190,6 +190,12 @@ ol.steps b{font-weight:700;}
 .ng{display:inline-block;width:1em;height:1em;vertical-align:-.12em;overflow:hidden;text-indent:200%;white-space:nowrap;background:currentColor;-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4 L12 12 M12 4 L4 12' stroke='%23000' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4 L12 12 M12 4 L4 12' stroke='%23000' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;}
 @media print{html{scroll-behavior:auto;}body{background:#fff;padding:0;}.topnav,.copybtn,.ckprog,.ckhint{display:none!important;}a.ulink{border-bottom:none;}.sheet{box-shadow:none;border:none;border-radius:0;max-width:none;padding:24px 28px;margin:0;}.topnotice{box-shadow:none;max-width:none;margin:0 0 14px;}.sheet.i2,.sheet.k1,.sheet.k2,.sheet.k3,.sheet.k4,.sheet.k5,.sheet.k6{page-break-before:always;}.level,pre.code,.record,.card,.verify,.checklist,.ainote,.warn,.dayof,.idnote,.figure,table.levels{break-inside:avoid;}}
 @media (max-width:640px){.topnav .inner{height:50px;gap:9px;}.topnav .brand span{display:none;}.topnav .go{padding:6px 10px;font-size:11px;}.qrbox{width:100%;}.qrimg{margin:0 auto;}.sheet{padding:30px 22px 40px;}h1{font-size:23px;}pre.code{font-size:12px;padding:15px;}.record{flex-direction:column;align-items:flex-start;}.frow{flex-wrap:wrap;gap:7px;}}
+
+/* 授業アンケートの感想（送った文をそのまま全員に。2026-12-10、小板） */
+.vnotes{list-style:none;margin:6px 0 0;padding:0;max-height:340px;overflow:auto;border:1px solid #d8dee6;border-radius:8px;background:#fff;}
+.vnotes li{padding:7px 10px;border-bottom:1px solid #eef1f5;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;}
+.vnotes li:last-child{border-bottom:none;}
+.vnotes .vt{display:inline-block;margin-right:8px;font-size:11.5px;font-weight:800;color:#64748b;font-variant-numeric:tabular-nums;}
 </style><style>
 /* ブランチ名の【名字】：欄に入れた名字で、コマンドの中を置き換える（2026-10-24） */
 .nm{background:#fde68a;border-radius:3px;padding:0 2px;font-weight:700;color:#111827;}
@@ -1140,9 +1146,9 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 
   <h2 id="s6-3" style="scroll-margin-top:70px;">6-3　授業アンケート（帰る前に）</h2>
 
-  <p><b>帰る前に</b>、下の4つを送ってください。C グループの進め方を直すために使います。成績には関係しません。選んだものの人数は教室の全員に見えますが、感想の文と、誰が何を選んだかは、教員にしか見えません。</p>
+  <p><b>帰る前に</b>、下の4つを送ってください。C グループの進め方を直すために使います。成績には関係しません。選んだものの人数と感想の文は教室の全員に見えます（感想は送った文がそのまま出ます。名前は出ません）。誰が何を選んだかは、教員にしか見えません。</p>
   <div class="pair" data-act="r">
-    <div class="send" data-act="r"><h4>今日の授業アンケート</h4><div class="row"><span class="lab">今日の難しさ</span><span><span class="chips"><label><input type="radio" name="diff" value="1">1 とても簡単</label><label><input type="radio" name="diff" value="2">2</label><label><input type="radio" name="diff" value="3">3 ちょうどよい</label><label><input type="radio" name="diff" value="4">4</label><label><input type="radio" name="diff" value="5">5 とても難しい</label></span></span></div><div class="row"><span class="lab">進む速さ</span><span><span class="chips"><label><input type="radio" name="pace" value="fast">速かった</label><label><input type="radio" name="pace" value="ok">ちょうどよい</label><label><input type="radio" name="pace" value="slow">遅かった</label></span></span></div><div class="row"><span class="lab">時間が足りなかった所</span><span><span class="chips"><label><input type="radio" name="short" value="none">なかった</label><label><input type="radio" name="short" value="p1">PART 1</label><label><input type="radio" name="short" value="p2">PART 2</label><label><input type="radio" name="short" value="p3">PART 3</label><label><input type="radio" name="short" value="p4">PART 4</label><label><input type="radio" name="short" value="p5">PART 5</label><label><input type="radio" name="short" value="p6">PART 6</label></span><span class="hint" style="display:block;">いちばん足りなかった所を1つ</span></span></div><div class="row"><span class="lab">感想・分かりにくかった所</span><span><textarea name="note" maxlength="600"></textarea><span class="hint" style="display:block;">1文でかまいません。空欄では送れません</span></span></div><button type="button" class="go">送る</button><span class="msg"></span></div>
+    <div class="send" data-act="r"><h4>今日の授業アンケート</h4><div class="row"><span class="lab">今日の難しさ</span><span><span class="chips"><label><input type="radio" name="diff" value="1">1 とても簡単</label><label><input type="radio" name="diff" value="2">2</label><label><input type="radio" name="diff" value="3">3 ちょうどよい</label><label><input type="radio" name="diff" value="4">4</label><label><input type="radio" name="diff" value="5">5 とても難しい</label></span></span></div><div class="row"><span class="lab">進む速さ</span><span><span class="chips"><label><input type="radio" name="pace" value="fast">速かった</label><label><input type="radio" name="pace" value="ok">ちょうどよい</label><label><input type="radio" name="pace" value="slow">遅かった</label></span></span></div><div class="row"><span class="lab">時間が足りなかった所</span><span><span class="chips"><label><input type="radio" name="short" value="none">なかった</label><label><input type="radio" name="short" value="p1">PART 1</label><label><input type="radio" name="short" value="p2">PART 2</label><label><input type="radio" name="short" value="p3">PART 3</label><label><input type="radio" name="short" value="p4">PART 4</label><label><input type="radio" name="short" value="p5">PART 5</label><label><input type="radio" name="short" value="p6">PART 6</label></span><span class="hint" style="display:block;">いちばん足りなかった所を1つ</span></span></div><div class="row"><span class="lab">感想・分かりにくかった所</span><span><textarea name="note" maxlength="600"></textarea><span class="hint" style="display:block;">1文でかまいません。空欄では送れません。送った文は、名前を出さずにそのまま全員の画面に出ます</span></span></div><button type="button" class="go">送る</button><span class="msg"></span></div>
     <div class="live"><h4>みんなの答え</h4><div class="lstat" data-show="time"></div><div data-show="survey"></div></div>
   </div>
 
@@ -1852,6 +1858,14 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
   }
   window.addEventListener('scroll', drawDone, {passive:true});
   drawDone();
+  // 授業アンケートの感想：送った文をそのまま、新しい順に出す（名前は出さない。2026-12-10、小板。3科目共通）
+  function vesc(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]; }); }
+  function vnotes(a){
+    if (!a) return '';
+    return '<p class="lstat">みんなの感想（送った文がそのまま出ます。名前は出ません）</p>'
+      + (!a.length ? '<p class="wait">まだありません。</p>'
+        : '<ul class="vnotes">' + a.map(function(x){ return '<li>' + (x.t ? '<span class="vt">' + vesc(x.t) + '</span>' : '') + vesc(x.s) + '</li>'; }).join('') + '</ul>');
+  }
   function draw(r){
     var N = r.roster || 0;
     document.querySelectorAll('[data-show=time]').forEach(function(el){ el.textContent = '更新 ' + r.time + '（10秒ごとに新しくなります）'; });
@@ -1869,7 +1883,7 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
     fill('survey', !q.n ? NONE : '<p>送った人 <span class="bignum">' + q.n + '</span>' + (N ? ' ／ ' + N + '人' : ' 人') + '</p>'
       + '<p class="lstat">今日の難しさ</p>' + bars(['1 とても簡単', '2', '3 ちょうどよい', '4', '5 とても難しい'].map(function(l, i){ return {l:l, n:q.diff[i], c:(i >= 3 ? 'rd' : (i === 2 ? 'ok' : ''))}; }))
       + '<p class="lstat">進む速さ</p>' + bars(q.pace, 'am')
-      + '<p class="lstat">時間が足りなかった所</p>' + bars(q.short));
+      + '<p class="lstat">時間が足りなかった所</p>' + bars(q.short) + vnotes(q.notes));
     var z = r.quiz;
     fill('quiz', !z ? '<p class="wait">まだ準備中です。</p>' : (!z.n ? NONE : '<p>答えを送った人 <span class="bignum">' + z.n + '</span>' + (N ? ' ／ ' + N + '人' : ' 人') + '</p><p class="lstat">正解した人数</p>'
       + bars(z.ok.map(function(n, i){ return {l:'問' + (i + 1), n:n, c:'ok'}; }))));
@@ -2081,29 +2095,6 @@ git config --global http.proxy http://<span class="nm" data-k="userid">【同志
 window.addEventListener('beforeprint',function(){document.querySelectorAll('details.planb').forEach(function(d){d.dataset.wasOpen=d.open?'1':'0';d.open=true;});});
 window.addEventListener('afterprint',function(){document.querySelectorAll('details.planb').forEach(function(d){d.open=(d.dataset.wasOpen==='1');});});
 </script>
-<!-- sitefooter:start -->
-<style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
-<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span></div></footer>
-<script>(function(){
-var f=document.querySelector('footer.nislab-foot');if(!f)return;
-try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
- if(c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)')f.style.background=c.backgroundColor;
- if(c.borderBottomColor&&parseFloat(c.borderBottomWidth)>0)f.style.borderTopColor=c.borderBottomColor;}}catch(e){}
-var busy=false;
-function lift(){busy=false;var h=f.offsetHeight,vh=innerHeight;
- var els=document.body.querySelectorAll(':scope > *, :scope > * > *');
- for(var i=0;i<els.length;i++){var el=els[i];if(el===f||f.contains(el))continue;
-  var cs=getComputedStyle(el);if(cs.position!=='fixed')continue;
-  var b=el.getAttribute('data-nf-b');
-  if(b===null){if(cs.bottom==='auto'||cs.top!=='auto'&&parseFloat(cs.top)<vh*0.5)continue;
-   b=parseFloat(cs.bottom);if(!(b<120))continue;el.setAttribute('data-nf-b',b);}
-  el.style.setProperty('bottom',(parseFloat(b)+h)+'px','important');}}
-function req(){if(!busy){busy=true;requestAnimationFrame(lift);}}
-req();addEventListener('load',req);addEventListener('resize',req);
-try{new MutationObserver(req).observe(document.body,{childList:true,subtree:false});}catch(e){}
-setTimeout(req,1500);
-})();</script>
-<!-- sitefooter:end -->
 <!-- bgphoto:start -->
 <script>/* ============================================================================
  * bgphoto.js — 資料の背景（灰色のところ）に、明るい風景の写真を出す（2026-12-06 作成・2026-12-07 改訂、小板）
@@ -2237,6 +2228,29 @@ setTimeout(req,1500);
 })();
 </script>
 <!-- bgphoto:end -->
+<!-- sitefooter:start -->
+<style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-10 04:44</b></span></div></footer>
+<script>(function(){
+var f=document.querySelector('footer.nislab-foot');if(!f)return;
+try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
+ if(c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)')f.style.background=c.backgroundColor;
+ if(c.borderBottomColor&&parseFloat(c.borderBottomWidth)>0)f.style.borderTopColor=c.borderBottomColor;}}catch(e){}
+var busy=false;
+function lift(){busy=false;var h=f.offsetHeight,vh=innerHeight;
+ var els=document.body.querySelectorAll(':scope > *, :scope > * > *');
+ for(var i=0;i<els.length;i++){var el=els[i];if(el===f||f.contains(el))continue;
+  var cs=getComputedStyle(el);if(cs.position!=='fixed')continue;
+  var b=el.getAttribute('data-nf-b');
+  if(b===null){if(cs.bottom==='auto'||cs.top!=='auto'&&parseFloat(cs.top)<vh*0.5)continue;
+   b=parseFloat(cs.bottom);if(!(b<120))continue;el.setAttribute('data-nf-b',b);}
+  el.style.setProperty('bottom',(parseFloat(b)+h)+'px','important');}}
+function req(){if(!busy){busy=true;requestAnimationFrame(lift);}}
+req();addEventListener('load',req);addEventListener('resize',req);
+try{new MutationObserver(req).observe(document.body,{childList:true,subtree:false});}catch(e){}
+setTimeout(req,1500);
+})();</script>
+<!-- sitefooter:end -->
 <!-- viewlog:start -->
 <style>/* ---- 学籍番号の入口（3科目共通。共通/live/viewgate.js といっしょに使う。2026-11-11）---- */
 html.vg-locked body > *:not(.vg-gate){filter:blur(7px);pointer-events:none;user-select:none;}

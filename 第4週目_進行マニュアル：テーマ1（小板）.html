@@ -2973,6 +2973,7 @@ html.vg-locked, html.vg-locked body{overflow:hidden;}
 .xf-p.bye{opacity:0;transform:translateX(30px);max-height:0;padding-top:0;padding-bottom:0;overflow:hidden;}
 @keyframes xfin{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
 .xf-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;letter-spacing:-.02em;}
+.xf-av.sm{font-size:10px;}
 .xf-bd{flex:1;min-width:0;}
 .xf-nm{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:13.5px;}
 .xf-nm b{font-weight:800;}
@@ -3007,7 +3008,7 @@ html:not(.xf-wide):not(.xf-open) .xf{display:none;}
 html.xf-open:not(.xf-wide) .xf-tab{display:none;}
 @media print{.xf,.xf-tab{display:none!important;}html.xf-wide body{padding-right:0;}}
 </style>
-<script>window.XFEED = {"url": "", "page": "第4週目_進行マニュアル：テーマ1（小板）"};</script>
+<script>window.XFEED = {"url": "https://script.google.com/macros/s/AKfycbyGT48P-RZwW3allF9Qebk7NuATgsQqz62Zi_yitgb_fMizJtRH41ps4EW57iHMD42T/exec", "page": "第4週目_進行マニュアル：テーマ1（小板）"};</script>
 <script>// ---- みんなのタイムライン（X 風。投稿は 30 秒だけ表示。2026-12-09、小板さん）----
 // 送る先は Google スプレッドシート＋Apps Script（tools/xfeed/Code.gs）。window.XFEED = {url, page}。
 // 学籍番号は入口（viewgate）の番号（localStorage の viewlog-sid-exp）を使う。チーム番号は宿題の欄（theme1-myinfo）から。
@@ -3028,6 +3029,9 @@ html.xf-open:not(.xf-wide) .xf-tab{display:none;}
   }
   function team(){ try{ return ((JSON.parse(st('theme1-myinfo') || '{}') || {}).team || '').toUpperCase(); }catch(e){ return ''; } }
   function now(){ return Date.now() + skew; }
+  // 表示名：PCのシールの IP アドレスの4つ目の数字（サーバと同じ決まり）。TA は「TA」、10（教卓）は「Koita」
+  function seatOct(){ var t = String(window.VIEWLOG_SEAT || '').trim(); if (t === '-1') return '-1'; var m = t.match(/(?:^|\.)(\d{1,3})$/); return m ? String(parseInt(m[1], 10)) : ''; }
+  function myName(){ var s = sid(), o = seatOct(); if (o === '10' || s === 'T000') return 'Koita'; if (/^T/.test(s)) return 'TA'; return o || '?'; }
 
   // ---- 部品 ----
   var box = document.createElement('aside'); box.className = 'xf'; box.setAttribute('aria-label', 'みんなのタイムライン');
@@ -3037,7 +3041,7 @@ html.xf-open:not(.xf-wide) .xf-tab{display:none;}
     '<div class="xf-cp"><div class="who"></div><textarea rows="2" maxlength="500" placeholder="いまどうしてる？（質問・できた・つまずき）"></textarea>' +
     '<div class="row"><span class="note"></span><span class="cnt"></span><button type="button" class="go">ポスト</button></div></div>' +
     '<div class="xf-tl" aria-live="polite"></div>' +
-    '<div class="xf-ft">名前の代わりにチーム番号と学籍番号の下4桁が出ます。投稿は記録に残ります</div>';
+    '<div class="xf-ft">名前の代わりに、PCのシールの番号（IP アドレスの最後の数字）が出ます。投稿は記録に残ります</div>';
   var tab = document.createElement('button'); tab.type = 'button'; tab.className = 'xf-tab'; tab.innerHTML = 'タイムライン<span class="dot"></span>';
   var tl = box.querySelector('.xf-tl'), ta = box.querySelector('textarea'), go = box.querySelector('.go'), note = box.querySelector('.note'),
       cnt = box.querySelector('.cnt'), who = box.querySelector('.who'), liveEl = box.querySelector('.live'), dot = tab.querySelector('.dot');
@@ -3071,8 +3075,7 @@ html.xf-open:not(.xf-wide) .xf-tab{display:none;}
   function who_(){
     var s = sid();
     if (!s){ who.innerHTML = '入口で学籍番号を入れると、書けるようになります'; return false; }
-    var t = team(), staff = /^T/.test(s);
-    who.innerHTML = '<b>' + esc(staff ? s : (t || 'チーム番号なし')) + '</b>' + (staff ? '' : ' @' + esc(s.slice(-4))) + ' として書きます';
+    who.innerHTML = '<b>' + esc(myName()) + '</b> として書きます';
     return true;
   }
   function count(){
@@ -3117,12 +3120,10 @@ html.xf-open:not(.xf-wide) .xf-tab{display:none;}
   }
   function ago(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return s < 60 ? s + '秒' : Math.floor(s / 60) + '分'; }
   function item(p){
-    var staff = p.role === 'teacher' || p.role === 'ta', name = p.role === 'teacher' ? '先生' : p.role === 'ta' ? 'TA' : (p.team || 'チーム番号なし');
-    var av = p.role === 'teacher' ? '先生' : p.role === 'ta' ? 'TA' : (p.team || '?');
-    var el = document.createElement('article'); el.className = 'xf-p' + (p.mine || (p.id4 && sid().slice(-4) === p.id4 && !staff) ? ' mine' : ''); el.setAttribute('data-id', p.id);
-    el.innerHTML = '<div class="xf-av" style="background:' + (staff ? (p.role === 'ta' ? '#b91c1c' : '#0b5cad') : color(p.team)) + '">' + esc(av) + '</div>' +
-      '<div class="xf-bd"><div class="xf-nm"><b>' + esc(name) + '</b>' + (staff ? '<span class="bdg' + (p.role === 'ta' ? ' t' : '') + '">' + (p.role === 'ta' ? 'TA' : '先生') + '</span>' : '') +
-      '<span class="h">@' + esc(p.id4) + '</span><span class="tm">· <span class="ag"></span></span></div>' +
+    var staff = p.role === 'teacher' || p.role === 'ta', name = p.name || '?';
+    var el = document.createElement('article'); el.className = 'xf-p' + (p.mine ? ' mine' : ''); el.setAttribute('data-id', p.id);
+    el.innerHTML = '<div class="xf-av' + (name.length > 3 ? ' sm' : '') + '" style="background:' + (staff ? (p.role === 'ta' ? '#b91c1c' : '#0b5cad') : color(name)) + '">' + esc(name) + '</div>' +
+      '<div class="xf-bd"><div class="xf-nm"><b>' + esc(name) + '</b><span class="tm">· <span class="ag"></span></span></div>' +
       '<div class="xf-tx">' + esc(p.text) + '</div>' +
       '<div class="xf-ac"><button type="button" class="xf-lk"><span class="hrt">♡</span><span class="n"></span></button><span class="xf-left"></span></div></div>' +
       '<div class="xf-bar"></div>';
@@ -3190,18 +3191,18 @@ html.xf-open:not(.xf-wide) .xf-tab{display:none;}
 
   // ---- ためし（?xfeed=demo）----
   var DP = [], DL = 0;
-  var SAMPLE = [['C-3','1044','2-3 の /explain、3行にまとめるのむずい…'],['C-7','2210','PART 1 の ③、55 出た！'],['','T001','ローカルにすると直ります。困ったら TA HELP! で','ta'],
-    ['C-1','3381','ブランチ名って名字だけでいいんだっけ'],['C-5','0712','インタビュー相手、生協の人に約束とれた'],['C-9','1520','コンフリクトの印 <<<<<<< ってどこまで消す？']];
+  var SAMPLE = [['23','2-3 の /explain、3行にまとめるのむずい…'],['41','PART 1 の ③、55 出た！'],['TA','ローカルにすると直ります。困ったら TA HELP! で','ta'],
+    ['17','ブランチ名って名字だけでいいんだっけ'],['Koita','16:40 までに宿題の説明を聞いてから出発してください','teacher'],['62','コンフリクトの印 <<<<<<< ってどこまで消す？']];
   function demoGet(){
     var t = Date.now(); DP = DP.filter(function(p){ return t - p.t < LIFE * 1000; });
     if (t - DL > 6000){ DL = t; var s = SAMPLE[Math.floor(Math.random() * SAMPLE.length)];
-      DP.push({id:'d' + t.toString(36), t:t, team:s[0], id4:s[1], role:s[3] || '', text:s[2], likes:Math.floor(Math.random() * 4)}); }
+      DP.push({id:'d' + t.toString(36), t:t, name:s[0], role:s[2] || '', text:s[1], likes:Math.floor(Math.random() * 4)}); }
     DP.forEach(function(p){ if (Math.random() < .15) p.likes++; });
-    return {ok:true, open:true, now:t, life:LIFE, max:MAX, posts:DP.map(function(p){ return {id:p.id,t:p.t,team:p.team,id4:p.id4,role:p.role,text:p.text,likes:p.likes}; })};
+    return {ok:true, open:true, now:t, life:LIFE, max:MAX, posts:DP.map(function(p){ return {id:p.id,t:p.t,name:p.name,role:p.role,text:p.text,likes:p.likes}; })};
   }
   function demoPost(d){
     var t = Date.now();
-    if (d.act === 'post'){ var s = d.sid || '0000', staff = /^T/.test(s), p = {id:'m' + t.toString(36), t:t, team:staff ? '' : d.team, id4:staff ? s : s.slice(-4), role:staff ? 'ta' : '', text:d.text, likes:0}; DP.push(p); return {ok:true, post:p, now:t, life:LIFE}; }
+    if (d.act === 'post'){ var nm = myName(), p = {id:'m' + t.toString(36), t:t, name:nm, role:nm === 'Koita' ? 'teacher' : nm === 'TA' ? 'ta' : '', text:d.text, likes:0}; DP.push(p); return {ok:true, post:p, now:t, life:LIFE}; }
     if (d.act === 'like'){ var n = 0; DP.forEach(function(p){ if (p.id === d.id) n = ++p.likes; }); return {ok:true, likes:n}; }
     return {ok:false};
   }

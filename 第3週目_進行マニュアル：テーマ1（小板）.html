@@ -500,31 +500,6 @@ html:not(.sm-wide):not(.sm-open) .sm-tab{display:block;}
 @media print{.adv{display:none!important;}}
 @media print{.sm,.sm-tab{display:none!important;}html.sm-wide body{padding-left:0;}}
 </style>
-<style>
-/* ---- Trouble Report（右下の黒いボタンと、送る欄） */
-.trbtn{position:fixed;right:150px;bottom:14px;z-index:79;font-weight:800;font-size:14px;padding:11px 16px;border-radius:26px;background:#1f2937;color:#fff!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(0,0,0,.25);}
-.trbtn:hover{background:#374151;}
-@media print{.trbtn{display:none!important;}}
-.report{border:2px solid #b91c1c;background:#fff5f5;border-radius:12px;padding:14px 16px;margin:14px 0;}
-.report h4{margin:0 0 8px;color:#b91c1c;font-size:16px;}
-.report label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px;}
-.report input[type=text],.report textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c7ccd4;border-radius:6px;background:#fff;}
-.report .paste{border:2px dashed #b91c1c;border-radius:8px;background:#fff;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:10px;color:#6b7280;font-size:13px;text-align:center;cursor:text;outline:none;}
-.report .paste:focus{background:#fffaf0;}
-.trfig .cap{display:block;font-size:12.5px;color:#4b5563;margin-bottom:8px;}
-.report .rsteps{margin:4px 0 6px 20px;padding:0;font-size:13.5px;line-height:1.7;}
-.report kbd{font-family:inherit;font-size:12px;font-weight:700;border:1px solid #9ca3af;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;}
-.report .pastebtn{font:inherit;font-weight:800;font-size:14px;padding:8px 18px;border-radius:20px;border:0;background:#b91c1c;color:#fff;cursor:pointer;}
-.report .clr{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:16px;border:1px solid #9ca3af;background:#fff;cursor:pointer;}
-.report .paste.has{border-style:solid;border-color:#16a34a;background:#f0fdf4;}
-.report .paste .okline{color:#166534;font-weight:800;font-size:13.5px;}
-.report .paste img{max-width:100%;max-height:320px;border:1px solid #d9dee5;border-radius:4px;}
-.report .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;}
-.report .go{font:inherit;font-weight:800;font-size:15px;padding:9px 22px;border-radius:22px;border:0;background:#b91c1c;color:#fff;cursor:pointer;margin-top:12px;}
-.report .go:disabled{opacity:.6;cursor:default;}
-.report .msg{margin-left:10px;font-weight:700;font-size:13px;}
-.report .msg.ok{color:#166534;}.report .msg.bad{color:#b91c1c;}
-</style>
 </head>
 <body>
 
@@ -572,7 +547,7 @@ html:not(.sm-wide):not(.sm-open) .sm-tab{display:block;}
     <li><b>16:20 が締切です</b>　書き換えは 16:00 まで、<code>main</code> へのマージは 16:20 まで。</li>
     <li><b>16:40 に教室を出て、戻りません</b>　再テストは 17:30 まで。記録はその場で書き上げ、23:59 までに出します。</li>
     <li><b>push していない作業は、ログオフで消えます</b>　教室を出る前に、すべて GitHub に送ってください。</li>
-    <li>困ったとき　① <a class="ulink" href="#s3-3">3-3</a> の表で探す　② VS Code のチャット欄に聞く（<a class="ulink" href="#s3-3">3-3</a> の頼み方）　③ いちばん最後のページの Trouble Report で画面を送り、右下の「TA HELP!」を押す。</li>
+    <li>困ったとき　① <a class="ulink" href="#s3-3">3-3</a> の表で探す　② VS Code のチャット欄に聞く（<a class="ulink" href="#s3-3">3-3</a> の頼み方）　③ 直らなければ、右下の「TA HELP!」を押す。</li>
   </ul>
 
   <div class="axis">
@@ -1050,7 +1025,7 @@ app.js</pre>
 
   <h2 id="s3-3" style="scroll-margin-top:70px;">3-3　止まったとき（git は VS Code のチャット欄に聞く）</h2>
 
-  <div class="unit"><span class="ul">誰が</span><span class="ut">止まった人</span><span class="ul">やること</span><span class="ut">① 下の表で探す → ② なければ VS Code のチャット欄に聞く → ③ 5分で直らなければ Trouble Report と TA HELP!</span><span class="ul">終わりの合図</span><span class="ut">出た文が「出れば OK」と同じになる</span></div>
+  <div class="unit"><span class="ul">誰が</span><span class="ut">止まった人</span><span class="ul">やること</span><span class="ut">① 下の表で探す → ② なければ VS Code のチャット欄に聞く → ③ 5分で直らなければ TA HELP!</span><span class="ul">終わりの合図</span><span class="ut">出た文が「出れば OK」と同じになる</span></div>
 
   <details class="fold" style="margin:10px 0 14px;border:1px solid #c2cbd6;border-radius:8px;background:#f8fafc;padding:2px 14px;"><summary style="cursor:pointer;font-weight:800;font-size:13.4px;padding:8px 0;color:#0f4c47;">① よくある止まり方の表（まずここを探す）</summary>
   <table class="levels">
@@ -1090,7 +1065,7 @@ app.js</pre>
     <li>チャット欄が答えない（① が 100% など）ときは、同じ文を Microsoft 365 の Copilot に送ります（<a class="ulink" href="#s3-2-2">3-2 の ②</a> の折りたたみの開き方）。</li>
   </ul>
 
-  <p class="note">③ 5分試して直らなければ、いちばん最後のページの Trouble Report で画面の画像を送り、右下の「TA HELP!」を押して、席で待ちます。</p>
+  <p class="note">③ 5分試して直らなければ、右下の「TA HELP!」を押して、席で待ちます。</p>
 
   <h2 id="s3-4" style="scroll-margin-top:70px;">3-4　休憩について</h2>
 
@@ -1321,29 +1296,8 @@ app.js</pre>
 <!-- ============================ みんなの進み具合 ============================ -->
 <section class="sheet i1" id="progress">
   <div class="eyebrow">みんなの進み具合 <span class="badge alt">授業中</span></div>
-  <h1>みんなの進み具合と Trouble Report</h1>
+  <h1>みんなの進み具合</h1>
   <p class="lead">手順が1つ終わるたびに、その手順の下の「できた」を押してください。止まって TA に来てほしいときは、右下の「TA HELP!」を押します。数は全員に見えますが、誰が押したかは出ません。</p>
-
-  <div class="report" id="treport" style="scroll-margin-top:80px;">
-    <h4>Trouble Report（トラブルの報告）</h4>
-    <p class="note" style="margin:0 0 6px;"><a class="ulink" href="#s3-3">3-3</a> の表と VS Code のチャット欄で直らないときは、画面の画像と、何をしたら何が起きたかを送ってから、右下の「TA HELP!」を押してください。TA が画像を見てから向かいます。送ったものは、教室のほかの人には見えません。</p>
-    <label>① 画面の画像（Visual Studio Code やエラーの画面）</label>
-    <ol class="rsteps">
-      <li>キーボードの <kbd>Win</kbd> ＋ <kbd>Shift</kbd> ＋ <kbd>S</kbd> を押す（画面が少し暗くなります）</li>
-      <li>マウスでエラーが写るように四角く囲む（囲んだ画像は、自動でコピーされます）</li>
-      <li>このページに戻り、下の赤いボタン<b>「コピーした画像を貼る」</b>を押す（または、このページのどこかで <kbd>Ctrl</kbd> ＋ <kbd>V</kbd>）</li>
-    </ol>
-    <div class="row2"><button type="button" class="pastebtn">コピーした画像を貼る</button><button type="button" class="clr" hidden>画像を消す</button></div>
-    <div class="paste" tabindex="0"><span class="ph"><b>ここに画像が出ます</b><br>まだ貼っていません</span></div>
-    <div class="row2"><span>それでも貼れないときは、保存した画像を選ぶ：</span><input type="file" accept="image/png,image/jpeg" class="pick"></div>
-    <label>② どこで（資料の節の番号）</label>
-    <input type="text" class="where" maxlength="120" placeholder="例：2-3 の git push">
-    <label>③ 何をしたら、何が起きたか（必ず書く）</label>
-    <textarea class="what" rows="3" maxlength="1500" placeholder="例：git push -u origin HEAD を打ったら、「(407) プロキシ認証が必要です」と出て止まった。許可(A) の画面は出なかった"></textarea>
-    <label>④ チャット欄（または Microsoft 365 の Copilot）に聞いたことと、その答え（試したこと）</label>
-    <textarea class="asked" rows="2" maxlength="1500" placeholder="例：エラーの文を貼って聞いたら「proxy の設定を確かめて」と言われ、git config を打ち直したが同じだった"></textarea>
-    <button type="button" class="go">報告を送る</button><span class="msg" aria-live="polite"></span>
-  </div>
 
   <div class="live"><h4>手順ごとの「できた」の人数</h4><div class="lstat" data-show="time"></div><div data-show="steps"></div></div>
 
@@ -1351,7 +1305,6 @@ app.js</pre>
 </section>
 
 
-<a class="trbtn" href="#treport">Trouble Report</a>
 <div class="tabar" hidden aria-live="polite"></div>
 <div class="help">
   <div class="panel">
@@ -2099,64 +2052,6 @@ app.js</pre>
 })();
 </script>
 <script>
-// ---- Trouble Report（2026-11-24、小板さん。第3週目（B）の HTML から部品にした 2026-11-30）。画面の画像（貼り付け・ファイル）と文を、LIVE_URL の act:'report' に送る
-(function(){
-  var box = document.getElementById('treport'); if (!box) return;
-  var pbtn = box.querySelector('.pastebtn'), PH = '<span class="ph"><b>ここに画像が出ます</b><br>まだ貼っていません</span>';
-  var paste = box.querySelector('.paste'), pick = box.querySelector('.pick'), clr = box.querySelector('.clr'), go = box.querySelector('.go'), msg = box.querySelector('.msg');
-  var img = '';
-  function say(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'bad'); }
-  function store(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
-  function sid(){ var i = document.querySelector('.me input[name=sid]'); var v = i && i.value.trim();
-    return v || store('viewlog-sid-exp') || store((window.LIVE_KEY || 'theme1-live') + '-sid'); }
-  function setImg(file){
-    if (!file || !/^image\//.test(file.type)) { say('画像ではありません', false); return; }
-    var r = new FileReader();
-    r.onload = function(){ var im = new Image(); im.onload = function(){
-      var w = im.width, h = im.height, M = 1600; if (w > M) { h = Math.round(h * M / w); w = M; }
-      var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
-      img = c.toDataURL('image/jpeg', 0.85);
-      paste.innerHTML = '<span class="okline">✓ 画像を貼りました。次に ③ を書いて「報告を送る」を押します</span>'; var p = new Image(); p.src = img; paste.appendChild(p); paste.classList.add('has'); clr.hidden = false; say('', true);
-      box.scrollIntoView({behavior:'smooth', block:'start'});
-    }; im.src = r.result; };
-    r.readAsDataURL(file);
-  }
-  paste.addEventListener('click', function(){ paste.focus(); });
-  // 画像の貼り付けは、このページのどこで Ctrl + V を押しても受け付ける（文字だけのときは、ふつうの貼り付けのまま）
-  document.addEventListener('paste', function(e){
-    var it = (e.clipboardData && e.clipboardData.items) || [];
-    for (var i = 0; i < it.length; i++) if (it[i].type.indexOf('image/') === 0) { setImg(it[i].getAsFile()); e.preventDefault(); return; }
-    if (document.activeElement === paste) say('コピーされているのが画像ではありません。Win ＋ Shift ＋ S で撮ってから、もう一度貼ります', false);
-  });
-  // ボタンで貼る（ブラウザが「クリップボードの読み取り」を聞いてきたら「許可」）
-  pbtn.addEventListener('click', function(){
-    if (!navigator.clipboard || !navigator.clipboard.read) { paste.focus(); say('このブラウザではボタンが使えません。点線の枠をクリックして Ctrl ＋ V を押します', false); return; }
-    navigator.clipboard.read().then(function(items){
-      for (var i = 0; i < items.length; i++) for (var j = 0; j < items[i].types.length; j++) {
-        var t = items[i].types[j]; if (t.indexOf('image/') === 0) { return items[i].getType(t).then(function(bl){ setImg(new File([bl], 'screen.png', {type: bl.type})); }); }
-      }
-      say('コピーされているのが画像ではありません。Win ＋ Shift ＋ S で撮ってから、もう一度押します', false);
-    }).catch(function(){ paste.focus(); say('貼れませんでした。点線の枠をクリックして Ctrl ＋ V を押します', false); });
-  });
-  pick.addEventListener('change', function(){ if (pick.files[0]) setImg(pick.files[0]); });
-  clr.addEventListener('click', function(){ img = ''; pick.value = ''; clr.hidden = true;
-    paste.innerHTML = PH; paste.classList.remove('has'); });
-  go.addEventListener('click', function(){
-    var URL = window.LIVE_URL || '';
-    if (!URL) { say('まだ準備中です。右下の「TA HELP!」を押してください', false); return; }
-    var s = sid(); if (!s) { say('学籍番号が分かりません。ページのいちばん上で学籍番号を入れてください', false); return; }
-    var what = box.querySelector('.what').value.trim(); if (!what) { say('③ 何をしたら、何が起きたか、を書いてください', false); return; }
-    var pass = document.querySelector('.me input[name=pass]');
-    var d = { act: 'report', sid: s, pass: pass ? pass.value : '', where: box.querySelector('.where').value.trim(), what: what, asked: box.querySelector('.asked').value.trim(), img: img };
-    go.disabled = true; say('送っています…', true);
-    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ ip: window.VIEWLOG_IP || '', seat: window.VIEWLOG_SEAT || '' }, d)) })
-      .then(function(x){ return x.json(); })
-      .then(function(r){ go.disabled = false; say(r.msg || (r.ok ? '送りました' : '送れませんでした'), r.ok); if (r.ok) { box.querySelector('.what').value = ''; box.querySelector('.asked').value = ''; clr.click(); } })
-      .catch(function(){ go.disabled = false; say('送れませんでした。右下の「TA HELP!」を押してください', false); });
-  });
-})();
-</script>
-<script>
 // ---- 右上の現在時刻：いま見ている PART の予定の終わりの5分前から黄色、過ぎたら赤（授業の日＝水曜の 13:00〜18:10 だけ色を付ける）
 (function(){
   var el = document.querySelector('.nowclock'); if (!el) return;
@@ -2294,7 +2189,7 @@ window.addEventListener('afterprint',function(){document.querySelectorAll('detai
 </script>
 <!-- sitefooter:start -->
 <style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
-<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-18 09:44</b></span></div></footer>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-18 10:28</b></span></div></footer>
 <script>(function(){
 var f=document.querySelector('footer.nislab-foot');if(!f)return;
 try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);

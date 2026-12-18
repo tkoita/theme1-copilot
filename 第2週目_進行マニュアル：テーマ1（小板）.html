@@ -502,31 +502,6 @@ html:not(.sm-wide):not(.sm-open) .sm-tab{display:block;}
 @media print{.sm,.sm-tab{display:none!important;}html.sm-wide body{padding-left:0;}}
 </style>
 <style>
-/* ---- Trouble Report（右下の黒いボタンと、送る欄） */
-.trbtn{position:fixed;right:150px;bottom:14px;z-index:79;font-weight:800;font-size:14px;padding:11px 16px;border-radius:26px;background:#1f2937;color:#fff!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(0,0,0,.25);}
-.trbtn:hover{background:#374151;}
-@media print{.trbtn{display:none!important;}}
-.report{border:2px solid #b91c1c;background:#fff5f5;border-radius:12px;padding:14px 16px;margin:14px 0;}
-.report h4{margin:0 0 8px;color:#b91c1c;font-size:16px;}
-.report label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px;}
-.report input[type=text],.report textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c7ccd4;border-radius:6px;background:#fff;}
-.report .paste{border:2px dashed #b91c1c;border-radius:8px;background:#fff;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:10px;color:#6b7280;font-size:13px;text-align:center;cursor:text;outline:none;}
-.report .paste:focus{background:#fffaf0;}
-.trfig .cap{display:block;font-size:12.5px;color:#4b5563;margin-bottom:8px;}
-.report .rsteps{margin:4px 0 6px 20px;padding:0;font-size:13.5px;line-height:1.7;}
-.report kbd{font-family:inherit;font-size:12px;font-weight:700;border:1px solid #9ca3af;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;}
-.report .pastebtn{font:inherit;font-weight:800;font-size:14px;padding:8px 18px;border-radius:20px;border:0;background:#b91c1c;color:#fff;cursor:pointer;}
-.report .clr{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:16px;border:1px solid #9ca3af;background:#fff;cursor:pointer;}
-.report .paste.has{border-style:solid;border-color:#16a34a;background:#f0fdf4;}
-.report .paste .okline{color:#166534;font-weight:800;font-size:13.5px;}
-.report .paste img{max-width:100%;max-height:320px;border:1px solid #d9dee5;border-radius:4px;}
-.report .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;}
-.report .go{font:inherit;font-weight:800;font-size:15px;padding:9px 22px;border-radius:22px;border:0;background:#b91c1c;color:#fff;cursor:pointer;margin-top:12px;}
-.report .go:disabled{opacity:.6;cursor:default;}
-.report .msg{margin-left:10px;font-weight:700;font-size:13px;}
-.report .msg.ok{color:#166534;}.report .msg.bad{color:#b91c1c;}
-</style>
-<style>
 /* ---- チームごとの注意点（2026-12-16、小板さん。teamnote.js）---- */
 .tnwrap{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:20px;}
 .tnwrap[hidden]{display:none!important;}
@@ -598,7 +573,7 @@ html.tn-open{overflow:hidden;}
     <li><b>GitHub の ID とパスワードを持参</b>　今日は Copilot のサインインと、リポジトリの設定（<a class="ulink" href="#s2-1">2-1</a>）で使います。<b><code>git clone</code> のときは、同志社のユーザID とパスワードも入力します</b>（→ <a class="ulink" href="#part1">PART 1</a>）。</li>
     <li>GitHub へのサインインは1回だけ　うまくいかなくても、サインアウト・サインインをくり返さず、右下の「TA HELP!」を押します。新しい GitHub アカウントも作りません（→ <a class="ulink" href="#part1">PART 1</a>）。</li>
     <li><b>17:15 が、今日の最後のマージの目安です</b>　そのあと全員のスマホで、公開URLが動くかを確かめます（→ <a class="ulink" href="#part3">PART 3</a>）。</li>
-    <li>困ったとき　① この資料の表で探す　② Microsoft 365 の Copilot に聞く（<a class="ulink" href="#s3-2">3-2</a> の最後）　③ いちばん最後のページの Trouble Report で画面の画像を送り、右下の「TA HELP!」を押す。</li>
+    <li>困ったとき　① この資料の表で探す　② Microsoft 365 の Copilot に聞く（<a class="ulink" href="#s3-2">3-2</a> の最後）　③ 直らなければ、右下の「TA HELP!」を押す。</li>
     <li><b><code>push</code> していない作業は、ログオフで消えます</b>　JM教室のPCは初期化されます。今日書いたものは、帰る前にすべて GitHub に送ってください。</li>
   </ul>
 
@@ -1743,29 +1718,8 @@ git push -u origin HEAD</pre>
 <!-- ============================ みんなの進み具合 ============================ -->
 <section class="sheet i1" id="progress">
   <div class="eyebrow">みんなの進み具合 <span class="badge alt">授業中</span></div>
-  <h1>みんなの進み具合と Trouble Report</h1>
+  <h1>みんなの進み具合</h1>
   <p class="lead">手順が1つ終わるたびに、その手順の下の「できた」を押してください。止まって TA に来てほしいときは、右下の「TA HELP!」を押します。下の数は、1人目が押したときから教室の全員に見えます。出るのは人数だけで、誰が押したかは出ません。</p>
-
-  <div class="report" id="treport" style="scroll-margin-top:80px;">
-    <h4>Trouble Report（トラブルの報告）</h4>
-    <p class="note" style="margin:0 0 6px;">この資料の表と Microsoft 365 の Copilot で直らないときは、画面の画像と、何をしたら何が起きたかを送ってから、右下の「TA HELP!」を押してください。TA が画像を見てから向かいます。送ったものは、教室のほかの人には見えません。</p>
-    <label>① 画面の画像（Visual Studio Code やエラーの画面）</label>
-    <ol class="rsteps">
-      <li>キーボードの <kbd>Win</kbd> ＋ <kbd>Shift</kbd> ＋ <kbd>S</kbd> を押す（画面が少し暗くなります）</li>
-      <li>マウスでエラーが写るように四角く囲む（囲んだ画像は、自動でコピーされます）</li>
-      <li>このページに戻り、下の赤いボタン<b>「コピーした画像を貼る」</b>を押す（または、このページのどこかで <kbd>Ctrl</kbd> ＋ <kbd>V</kbd>）</li>
-    </ol>
-    <div class="row2"><button type="button" class="pastebtn">コピーした画像を貼る</button><button type="button" class="clr" hidden>画像を消す</button></div>
-    <div class="paste" tabindex="0"><span class="ph"><b>ここに画像が出ます</b><br>まだ貼っていません</span></div>
-    <div class="row2"><span>それでも貼れないときは、保存した画像を選ぶ：</span><input type="file" accept="image/png,image/jpeg" class="pick"></div>
-    <label>② どこで（資料の節の番号）</label>
-    <input type="text" class="where" maxlength="120" placeholder="例：2-3 の git push">
-    <label>③ 何をしたら、何が起きたか（必ず書く）</label>
-    <textarea class="what" rows="3" maxlength="1500" placeholder="例：git push -u origin HEAD を打ったら、「(407) プロキシ認証が必要です」と出て止まった。許可(A) の画面は出なかった"></textarea>
-    <label>④ Microsoft 365 の Copilot に聞いたことと、その答え（試したこと）</label>
-    <textarea class="asked" rows="2" maxlength="1500" placeholder="例：エラーの文を貼って聞いたら「proxy の設定を確かめて」と言われ、git config を打ち直したが同じだった"></textarea>
-    <button type="button" class="go">報告を送る</button><span class="msg" aria-live="polite"></span>
-  </div>
 
   <div class="live"><h4>手順ごとの「できた」の人数</h4><div class="lstat" data-show="time"></div><div data-show="steps"></div></div>
 
@@ -1773,7 +1727,6 @@ git push -u origin HEAD</pre>
 </section>
 
 
-<a class="trbtn" href="#treport">Trouble Report</a>
 <div class="tabar" hidden aria-live="polite"></div>
 <div class="help">
   <div class="panel">
@@ -2221,22 +2174,44 @@ git push -u origin HEAD</pre>
       .catch(function(){ nsay(el, '送れませんでした。この PC には残っています。書き足すと、もう一度送ります', false); });
   }
   // Copilot の使用量（2026-12-14）：u_ の欄は、3科目共通のスプレッドシート「Copilot 使用量（3科目共通）」にも送る
-  var ugrid = document.querySelector('.ugrid[data-usage-url]'), UURL = ugrid ? ugrid.getAttribute('data-usage-url') : '', UT = 0;
-  function usageSend(){
+  // 2026-12-18（第3週目 C）：授業のはじめ（data-phase="start"。欄は u_credit・u_inline）とおわり（"end"。u_e_credit・u_e_inline）の2回。
+  // 送る資料の名前の後ろに（授業のはじめ）（授業のおわり）を付けて、シートの「記録」で見分ける。phase のない欄（第2週目）は前と同じ
+  var ugrids = [].slice.call(document.querySelectorAll('.ugrid[data-usage-url]')), UURL = ugrids.length ? ugrids[0].getAttribute('data-usage-url') : '', UT = {};
+  function uphase(k){ return k.indexOf('u_e_') === 0 ? 'end' : ((ugrids[0] && ugrids[0].getAttribute('data-phase')) || ''); }
+  function usageSend(ph){
+    ph = ph || '';
     if (!UURL || !sid()) return;
-    clearTimeout(UT);
-    UT = setTimeout(function(){
-      var b = {act:'usage', course:'exp', page:document.title, sid:sid(), plan:nval('u_plan'), credit:nval('u_credit'), inline:nval('u_inline'), ip:window.VIEWLOG_IP || '', seat:window.VIEWLOG_SEAT || ''};
-      if (!b.plan && b.credit === '' && b.inline === '') return;
+    clearTimeout(UT[ph]);
+    UT[ph] = setTimeout(function(){
+      var e = ph === 'end';
+      var b = {act:'usage', course:'exp', page:document.title + (ph ? (e ? '（授業のおわり）' : '（授業のはじめ）') : ''), sid:sid(), plan:nval('u_plan'),
+               credit:nval(e ? 'u_e_credit' : 'u_credit'), inline:nval(e ? 'u_e_inline' : 'u_inline'), ip:window.VIEWLOG_IP || '', seat:window.VIEWLOG_SEAT || ''};
+      if (b.credit === '' && b.inline === '' && (e || !b.plan)) return;
+      var g = ugrids.filter(function(x){ return (x.getAttribute('data-phase') || '') === ph; })[0] || ugrids[0];
       fetch(UURL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(b)})
         .then(function(x){ return x.json(); })
-        .then(function(r){ if (!r.ok){ var el = ugrid.querySelector('[data-note]'); if (el) nsay(el, r.msg || '送れませんでした', false); } })
+        .then(function(r){ if (!r.ok){ var el = g.querySelector('[data-note]'); if (el) nsay(el, r.msg || '送れませんでした', false); } })
         .catch(function(){});
     }, 1500);
   }
+  // 今日の授業で増えた分（授業のおわりの欄の下）。はじめとおわりの両方が入っているときだけ出す
+  function usageDiff(){
+    document.querySelectorAll('.udiff').forEach(function(p){
+      function n(k){ var v = nval(k); return v === '' || isNaN(+v) ? null : +v; }
+      var o = [], bad = false;
+      [['u_credit', 'u_e_credit', '① クレジット'], ['u_inline', 'u_e_inline', '② インライン候補']].forEach(function(a){
+        var s0 = n(a[0]), s1 = n(a[1]); if (s0 === null || s1 === null) return;
+        var d = s1 - s0; if (d < 0) bad = true;
+        o.push(a[2] + ' ' + s0 + '% → ' + s1 + '%（' + (d >= 0 ? '+' : '') + d + '）');
+      });
+      p.className = 'udiff' + (bad ? ' bad' : '');
+      p.textContent = o.length ? (bad ? 'はじめ（1-2）より小さい数があります。打ち間違いがないか確かめてください。' : '今日の授業で増えた分：') + o.join('　／　') : '';
+    });
+  }
+  if (document.querySelector('.udiff')) setInterval(usageDiff, 1500);
   function noteChanged(el){
     var k = nk(el); DIRTY[k] = 1; if (sid()) store(nkey(k), el.value);
-    if (k.indexOf('u_') === 0) usageSend();
+    if (k.indexOf('u_') === 0){ usageSend(uphase(k)); usageDiff(); }
     noteRefresh(); nsay(el, sid() ? '書いています…' : 'いちばん上の欄に学籍番号を入れると、残せます', !!sid());
     clearTimeout(NT[k]); NT[k] = setTimeout(function(){ noteSend(el); }, 2500);
   }
@@ -2498,64 +2473,6 @@ git push -u origin HEAD</pre>
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
-<script>
-// ---- Trouble Report（2026-11-24、小板さん。第3週目（B）の HTML から部品にした 2026-11-30）。画面の画像（貼り付け・ファイル）と文を、LIVE_URL の act:'report' に送る
-(function(){
-  var box = document.getElementById('treport'); if (!box) return;
-  var pbtn = box.querySelector('.pastebtn'), PH = '<span class="ph"><b>ここに画像が出ます</b><br>まだ貼っていません</span>';
-  var paste = box.querySelector('.paste'), pick = box.querySelector('.pick'), clr = box.querySelector('.clr'), go = box.querySelector('.go'), msg = box.querySelector('.msg');
-  var img = '';
-  function say(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'bad'); }
-  function store(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
-  function sid(){ var i = document.querySelector('.me input[name=sid]'); var v = i && i.value.trim();
-    return v || store('viewlog-sid-exp') || store((window.LIVE_KEY || 'theme1-live') + '-sid'); }
-  function setImg(file){
-    if (!file || !/^image\//.test(file.type)) { say('画像ではありません', false); return; }
-    var r = new FileReader();
-    r.onload = function(){ var im = new Image(); im.onload = function(){
-      var w = im.width, h = im.height, M = 1600; if (w > M) { h = Math.round(h * M / w); w = M; }
-      var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
-      img = c.toDataURL('image/jpeg', 0.85);
-      paste.innerHTML = '<span class="okline">✓ 画像を貼りました。次に ③ を書いて「報告を送る」を押します</span>'; var p = new Image(); p.src = img; paste.appendChild(p); paste.classList.add('has'); clr.hidden = false; say('', true);
-      box.scrollIntoView({behavior:'smooth', block:'start'});
-    }; im.src = r.result; };
-    r.readAsDataURL(file);
-  }
-  paste.addEventListener('click', function(){ paste.focus(); });
-  // 画像の貼り付けは、このページのどこで Ctrl + V を押しても受け付ける（文字だけのときは、ふつうの貼り付けのまま）
-  document.addEventListener('paste', function(e){
-    var it = (e.clipboardData && e.clipboardData.items) || [];
-    for (var i = 0; i < it.length; i++) if (it[i].type.indexOf('image/') === 0) { setImg(it[i].getAsFile()); e.preventDefault(); return; }
-    if (document.activeElement === paste) say('コピーされているのが画像ではありません。Win ＋ Shift ＋ S で撮ってから、もう一度貼ります', false);
-  });
-  // ボタンで貼る（ブラウザが「クリップボードの読み取り」を聞いてきたら「許可」）
-  pbtn.addEventListener('click', function(){
-    if (!navigator.clipboard || !navigator.clipboard.read) { paste.focus(); say('このブラウザではボタンが使えません。点線の枠をクリックして Ctrl ＋ V を押します', false); return; }
-    navigator.clipboard.read().then(function(items){
-      for (var i = 0; i < items.length; i++) for (var j = 0; j < items[i].types.length; j++) {
-        var t = items[i].types[j]; if (t.indexOf('image/') === 0) { return items[i].getType(t).then(function(bl){ setImg(new File([bl], 'screen.png', {type: bl.type})); }); }
-      }
-      say('コピーされているのが画像ではありません。Win ＋ Shift ＋ S で撮ってから、もう一度押します', false);
-    }).catch(function(){ paste.focus(); say('貼れませんでした。点線の枠をクリックして Ctrl ＋ V を押します', false); });
-  });
-  pick.addEventListener('change', function(){ if (pick.files[0]) setImg(pick.files[0]); });
-  clr.addEventListener('click', function(){ img = ''; pick.value = ''; clr.hidden = true;
-    paste.innerHTML = PH; paste.classList.remove('has'); });
-  go.addEventListener('click', function(){
-    var URL = window.LIVE_URL || '';
-    if (!URL) { say('まだ準備中です。右下の「TA HELP!」を押してください', false); return; }
-    var s = sid(); if (!s) { say('学籍番号が分かりません。ページのいちばん上で学籍番号を入れてください', false); return; }
-    var what = box.querySelector('.what').value.trim(); if (!what) { say('③ 何をしたら、何が起きたか、を書いてください', false); return; }
-    var pass = document.querySelector('.me input[name=pass]');
-    var d = { act: 'report', sid: s, pass: pass ? pass.value : '', where: box.querySelector('.where').value.trim(), what: what, asked: box.querySelector('.asked').value.trim(), img: img };
-    go.disabled = true; say('送っています…', true);
-    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ ip: window.VIEWLOG_IP || '', seat: window.VIEWLOG_SEAT || '' }, d)) })
-      .then(function(x){ return x.json(); })
-      .then(function(r){ go.disabled = false; say(r.msg || (r.ok ? '送りました' : '送れませんでした'), r.ok); if (r.ok) { box.querySelector('.what').value = ''; box.querySelector('.asked').value = ''; clr.click(); } })
-      .catch(function(){ go.disabled = false; say('送れませんでした。右下の「TA HELP!」を押してください', false); });
-  });
-})();
-</script>
 <script>window.TEAMNOTES = {"C-6": "<p class=\"tnlead\">第1週目の提出物を読んだ教員から、C-6 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">コア機能を「罰金」にしない<\/b>企画シートのコア機能は「身代金（罰金の自動計算と分配）」で、働く人が1回100円払う形になっています。職場で、働く人から罰金を集める仕組みは、労働基準法（第16条「賠償予定の禁止」、第91条「制裁規定の制限」など）にかかわり、問題になりやすいものです。アプリに罰金の機能は入れないでください。<\/li><li><b class=\"tnh\">聴いて分かったことに寄せる<\/b>第1週目に聴いて分かったのは「LINE で連絡が埋もれる」「来るのか来ないのか分からない」で、罰金の話は出ていません。コア機能と「17:15 に見せる操作」（<a class=\"ulink\" href=\"#s3-1-1\">3-1 ①<\/a>）は、こちら（連絡が届いたか、来るかどうかが分かる）に寄せます。<\/li><li><b class=\"tnh\">2-3 の前に決める<\/b>README の「コア機能1つ」と「誰が・いくら・なぜ払うか」は、<a class=\"ulink\" href=\"#s2-3\">2-3<\/a>（14:05〜）で書きます。それまでに、チームで直す方向を決めてください。迷ったら、教員か TA に声をかけてください。<\/li><\/ol>", "C-9": "<p class=\"tnlead\">第1週目の提出物を読んだ教員から、C-9 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">テストでは、本物の学籍番号・氏名を入れてもらわない<\/b>企画のアプリは、予約のときに学籍番号と氏名を入れる作りです。宿題①のテストでは、テスト協力者に本物を入れてもらわないでください。入力欄の例や頼む文で、「テスト」「0000」のような仮の値を入れるように伝えます。<\/li><li><b class=\"tnh\">本物の名簿や予約の一覧を、公開するところに置かない<\/b>リポジトリと公開URLは、誰でも見られます（<a class=\"ulink\" href=\"#s2-1-1\">2-1 ①<\/a>）。本物の学生の名簿や予約の一覧を、コードや README に書かないでください。入れたものを外のサービス（スプレッドシートなど）に送る作りにしたくなったら、作る前に教員に相談してください。<\/li><\/ol>"};</script>
 <script>
 // ---- チームごとの注意点（2026-12-16、小板さん。C グループ第2週目の C-6・C-9）----
@@ -2780,7 +2697,7 @@ window.addEventListener('afterprint',function(){document.querySelectorAll('detai
 </script>
 <!-- sitefooter:start -->
 <style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
-<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-16 03:50</b></span></div></footer>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-18 10:55</b></span></div></footer>
 <script>(function(){
 var f=document.querySelector('footer.nislab-foot');if(!f)return;
 try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);

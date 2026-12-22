@@ -2191,7 +2191,7 @@ window.addEventListener('afterprint',function(){document.querySelectorAll('detai
 </script>
 <!-- sitefooter:start -->
 <style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
-<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-18 10:28</b></span></div></footer>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-23 06:05</b></span></div></footer>
 <script>(function(){
 var f=document.querySelector('footer.nislab-foot');if(!f)return;
 try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
@@ -2230,44 +2230,22 @@ setTimeout(req,1500);
   var CDN = 'https://images.unsplash.com/photo-';
   var EVERY_MIN = 15;
   // [写真の番号, 撮影者, Unsplash のページの id, 景色]
-  var LIST = [
-    ['1784712673780-142867e93784', 'Wolfgang Weiser', 'Wb2ME59xivE', '青空とひまわり畑'],
-    ['1627891374362-c6ca6c675cb3', 'Allyson Beaucourt', '8bEMXJ_NwF4', '日の差すひまわり畑'],
-    ['1783442472040-8af1e5228a72', 'Wojciech Wyszkowski', 'sjtY-X5RVw0', '青空と黄色い菜の花畑'],
-    ['1599652087006-e7318231a70f', 'Michael Obeysekera', 'ou8QcATVmh4', '白い雲と菜の花畑'],
-    ['1774479341808-def72e8236ac', 'Fred Amini', 'TzoWpI57mGw', '色とりどりのチューリップ畑'],
-    ['1619540778121-83b18d2c867d', 'Christiana Bohorquez', 'dx2xcwgn5ps', '赤いチューリップ畑'],
-    ['1629725593792-727bbe2255b2', 'Ken Shono', 'QdUvMdmbrRg', '丘に広がる花の帯'],
-    ['1678964335849-30d96ce65870', 'Wenhao Ruan', 'NB-y3no23Iw', '青空と桜の枝'],
-    ['1462524500090-89443873e2b4', 'Anders Jildén', 'O85h02qZ24w', '見上げた桜と日の光'],
-    ['1615045888740-fae1556c0e9e', 'Stefan K', '3dEejEXQZcg', '満開の桜と青空'],
-    ['1514923995763-768e52f5af87', 'Kyle Hinkson', 'xyXcGADvAwE', '青空にたくさんの熱気球'],
-    ['1497531551184-06b252e1bee1', 'Aaron Burden', 'h7wpIMY3O3E', '青空に浮かぶ熱気球'],
-    ['1507608869274-d3177c8bb4c7', 'ian dooley', 'DuBNA1QMpPA', '空いっぱいの熱気球'],
-    ['1593362831502-5c3ad1c05f57', 'Stainless Images', 'JzCf5Y3XmFU', '虹と緑の草原'],
-    ['1766833796799-a861104c7013', 'Hansjörg Rath', 'dMp-ozvn2iE', '虹と湖畔の赤い小屋'],
-    ['1600699260716-d5ed9a3f9efe', 'Dimitri Iakymuk', 'mCR10j_B6sM', '青空とラベンダー畑'],
-    ['1499002238440-d264edd596ec', 'Léonard Cotte', 'c1Jp-fo53U8', '夕日のラベンダー畑'],
-    ['1773201074266-5e923d725cad', 'Vivu Vietnam', 'vx5R9iWEunQ', '丘に並ぶカラフルな家'],
-    ['1596654907140-cac29b49fca4', 'Tjaard Krusch', '9qb1eRkgxc0', 'カラフルな家並み'],
-    ['1778295468457-34bd9f61456a', 'Declan Sun', 'EoPquBLBtnM', '日だまりの黄色い野の花'],
-    ['1780169875518-80d86c19f3ba', 'Krzysztof Płocha', 'i48EHn6ZY6Q', 'ポピーの咲く畑'],
-    ['1518717202715-9fa9d099f58a', 'Chris Barbalis', '-nYBR0LFTvQ', '青空と緑の丘'],
-    ['1678989400539-51724d43b9ac', 'Tatiana Reusche', '76AZ_C1lDgU', '白い雲と緑の草原'],
-    ['1780408452842-e0c4ba054e64', 'Georgi Kalaydzhiev', 'eVvu0PIDrJI', '緑の谷と雪山'],
-    ['1545579133-99bb5ab189bd', 'jcob nasyr', 'ppMxyOhPtd8', 'ヤシの木と白い砂浜'],
-    ['1775990694711-5b59dcdd9d88', 'Armand Mckenzie', 'a_-xp8Ju_b4', 'ターコイズの海と白い砂州'],
-    ['1623876355063-15d1d5e5b89b', 'Marty O’Neill', 'ELz250C4R6U', '白い砂浜と青い海'],
-    ['1608738201873-b041cfa51059', 'Elizabeth Biar', 'bE3su6FSNbs', '青い海とヨット'],
-    ['1748623865362-69cd120dc9f0', 'Nusrat Unissa', 'q9FdM2YMYXs', '日の光と湖'],
-    ['1535608577102-bb54e62fe045', 'Justin Cron', 'XRsk4uKgqJE', '青空と赤いカエデ']
-  ];
+  var LIST = [["1510798831971-661eb04b3739", "Ian Keefe", "OgcJIKRnRC8", "雪の湖畔のログハウス"],
+    ["1482784160316-6eb046863ece", "jms", "kFHz9Xh3PPU", "雪のヨセミテ渓谷"],
+    ["1770287691979-6b8ec41f5331", "Harri P", "L8p9qMMiCWs", "朝日の差す樹氷の森"],
+    ["1773398348702-500c3d26a6c1", "Krists Luhaers", "e_z1BLzRbS8", "雪の森の一本道"],
+    ["1519552928909-67ca7aef9265", "Michael Niessl", "KraoHdRYrRE", "夕焼けの雪の村"],
+    ["1638359662007-997ab22d68a0", "Juho Luomala", "yvExPDdAvfc", "雪の森を流れる川"],
+    ["1529973625058-a665431328fb", "Roberto Nickson", "5PQn41LFsQk", "雪の夜のクリスマスの街"],
+    ["1704388788163-e5a40cb2c788", "Denisa-Elena Ficau", "ch6zS_xujok", "雪をかぶったツリーの灯り"],
+    ["1645541842639-756da85c2175", "Hyungman Jeon", "8nM5OvAtP4k", "雪の合掌造りの集落"],
+    ["1531366936337-7c912a4589a7", "Lightscape", "LtnPejWDSAY", "雪原のオーロラ"]];
   var q = (location.search.match(/[?&]bg=([^&]*)/) || [])[1];
   if (q === '0') return;
   var qm = parseFloat((location.search.match(/[?&]bgmin=([^&]*)/) || [])[1]);
   if (qm > 0) EVERY_MIN = qm;
   var fixed = !!(q && /^\d+$/.test(q) && +q >= 1 && +q <= LIST.length);
-  var KEY = 'bgphoto-last', cur = -1;
+  var KEY = 'bgphoto-last-winter', cur = -1;
   try { cur = parseInt(localStorage.getItem(KEY), 10); } catch (e) {}
   if (!(cur >= 0 && cur < LIST.length)) cur = -1;
 
@@ -3479,5 +3457,182 @@ html.xf-open:not(.xf-wide) .xf-tab{display:none;}
 })();
 </script>
 <!-- xfeed:end -->
+<!-- snow:start -->
+<script>
+// ---- 雪とサンタのそり（2026-12-23、小板さん「文面以外のところで雪を降らせて、ウィンドウに積もっていく。最初の20〜40分の間に、手のひらサイズのサンタがトナカイのそりで画面を横切る」）----
+//  ・12月23日〜25日（見ている人の PC の日付）だけ動く
+//  ・雪は、背景の写真と白い用紙のあいだの層（z-index:-1）に描くので、用紙の文の上には降らない。
+//    積もるのは、画面のいちばん下（フッターの上）・白い用紙の上端・左右の窓（座席・カレンダー・タイムライン）の上端。
+//    その日にはじめて開いてから約1時間でいっぱいになる。開き直しても、積もった高さは時刻から戻す
+//  ・サンタは、その日に1回だけ。はじめて開いた時刻（授業の日の水曜は、13:10 より前に開いていれば 13:10）から
+//    20〜40分のどこか（PC ごとに違う）。その時刻に別の画面を見ていた人には、この資料に戻ったときに出す
+//  ・クリックのじゃまをしない。印刷に出ない。「動きを減らす」設定の PC では出さない。左下の「マスコット」のスイッチで消える
+//  ・見た目の確認：?snow=0 で止める／?snow=1 でほかの日も／?snow=fast で早く積もる／?santa=now で3秒後にサンタ（記録しない）
+(function(){
+  'use strict';
+  function arg(k){ return (location.search.match(new RegExp('[?&]' + k + '=([^&]*)')) || [])[1]; }
+  var q = arg('snow'), sq = arg('santa'), d = new Date(), H = document.documentElement;
+  if (q === '0') return;
+  if (!q && !sq && !(d.getMonth() === 11 && d.getDate() >= 23 && d.getDate() <= 25)) return;
+  if (!q && !sq && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!document.body.animate) return;
+  var SPEED = q === 'fast' ? 60 : 1, MIN = 60000;
+
+  /* 今日の記録：t0＝はじめて開いた時刻、due＝サンタの時刻、done＝もう出した */
+  var KEY = 'snow-' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), S = null;
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!S || !S.t0 || !S.due) {
+    var c = new Date(d); c.setHours(13, 10, 0, 0);
+    var base = d.getDay() === 3 ? Math.max(+d, +c) : +d;
+    S = { t0: +d, due: base + (20 + Math.random() * 20) * MIN, done: 0 };
+    save();
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var st = document.createElement('style');
+  st.textContent = '.sn-b,.sn-f{position:fixed;left:0;top:0;pointer-events:none;}.sn-b{z-index:-1;}.sn-f{z-index:72;}' +
+    '.sn-s{position:fixed;left:0;top:0;width:420px;height:150px;z-index:90;pointer-events:none;will-change:transform;}' +
+    '.sn-s svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 6px rgba(20,30,45,.28));}' +
+    '.sn-s .bob{animation:snBob .5s ease-in-out infinite alternate;}.sn-s .r2{animation-delay:-.25s;}' +
+    '.sn-s .lf{animation:snLeg .5s ease-in-out infinite alternate;}.sn-s .lb{animation:snLeg .5s ease-in-out infinite alternate-reverse;}' +
+    '.sn-s .wave{animation:snWave .45s ease-in-out infinite alternate;}' +
+    '@keyframes snBob{from{transform:translateY(2px)}to{transform:translateY(-4px)}}' +
+    '@keyframes snLeg{from{transform:rotate(-26deg)}to{transform:rotate(24deg)}}' +
+    '@keyframes snWave{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}' +
+    '.sn-p{position:fixed;z-index:89;pointer-events:none;font-size:17px;line-height:1;color:#f5b700;text-shadow:0 0 5px #fff7c2;}' +
+    'html.xm-off .sn-b,html.xm-off .sn-f,html.xm-off .sn-s,html.xm-off .sn-p{display:none!important;}' +
+    '@media print{.sn-b,.sn-f,.sn-s,.sn-p{display:none!important;}}';
+  document.head.appendChild(st);
+
+  /* ---------------------------------------------------------------- 雪 */
+  function layer(cls){ var e = document.createElement('canvas'); e.className = cls; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); return e; }
+  var cb = layer('sn-b'), cf = layer('sn-f'), gb = cb.getContext('2d'), gf = cf.getContext('2d');
+  var W = 0, V = 0, STEP = 6, floor = null, caps = [], sheets = [].slice.call(document.querySelectorAll('.sheet')), gaps = [], topY = 0, footY = 0, flakes = [];
+  function R(a, b){ return a + Math.random() * (b - a); }
+  // 積もった雪：h＝いまの高さ、n＝でこぼこ（0.6〜1.1）
+  function pile(w, max){ var n = Math.ceil(w / STEP) + 1, a = R(0, 9), b = R(0, 9), p = { w: w, max: max, h: [], n: [] };
+    for (var i = 0; i < n; i++) { var x = i * STEP; p.n.push(.84 + .16 * Math.sin(x / 61 + a) + .1 * Math.sin(x / 23 + b)); p.h.push(p.n[i] * max * grow()); }
+    return p; }
+  function grow(){ return 1 - Math.exp(-(Date.now() - S.t0) * SPEED / (22 * MIN)); }
+  function land(p, x, r){ var i = Math.round(x / STEP); for (var k = -2; k <= 2; k++) if (p.h[i + k] !== undefined) p.h[i + k] = Math.min(p.h[i + k] + r * .22 * (3 - Math.abs(k)) / 3, p.n[i + k] * p.max); }
+  function ease(p){ var g = grow() * p.max; for (var i = 0; i < p.h.length; i++) { var t = g * p.n[i]; p.h[i] += (t - p.h[i]) * .004; } }
+  function at(p, x){ return p.h[Math.max(0, Math.min(p.h.length - 1, Math.round(x / STEP)))]; }
+  function paint(g, p, x, y, round){
+    var n = p.h.length - 1, i, k = function(i){ if (!round) return 1; var e = Math.min(i * STEP, p.w - i * STEP) / 16; return e >= 1 ? 1 : Math.sqrt(Math.max(0, e)); };
+    if (p.h[n >> 1] < .4) return;
+    g.beginPath(); g.moveTo(x, y + (round ? 3 : 0)); 
+    for (i = 0; i <= n; i++) g.lineTo(x + Math.min(p.w, i * STEP), y - p.h[i] * k(i));
+    g.lineTo(x + p.w, y + (round ? 3 : 0)); g.closePath();
+    g.fillStyle = '#fdfeff'; g.fill();
+    g.beginPath(); for (i = 0; i <= n; i++) g[i ? 'lineTo' : 'moveTo'](x + Math.min(p.w, i * STEP), y - p.h[i] * k(i));
+    g.strokeStyle = 'rgba(120,150,185,.55)'; g.lineWidth = 1.2; g.stroke();
+  }
+  // 画面の部品の場所を読む（0.5秒ごと）
+  function look(){
+    var w = H.clientWidth, v = innerHeight;
+    if (w !== W || v !== V) { W = w; V = v; [cb, cf].forEach(function(e){ e.width = W; e.height = V; }); floor = pile(W, Math.min(74, V * .09)); }
+    var hd = document.querySelector('.topnav'), ft = document.querySelector('footer.nislab-foot');
+    topY = hd ? hd.getBoundingClientRect().bottom : 0; footY = ft ? ft.getBoundingClientRect().top : V;
+    var old = caps, busy = []; caps = [];
+    ['.sm', '.adv', '.xf'].forEach(function(s){
+      var e = document.querySelector(s); if (!e) return; var r = e.getBoundingClientRect();
+      if (r.width < 60 || r.height < 30 || getComputedStyle(e).visibility === 'hidden') return;
+      busy.push([r.left, r.right]);
+      var o = old.filter(function(z){ return z.s === s && z.p.w === r.width; })[0];
+      caps.push({ s: s, x: r.left, y: r.top, p: o ? o.p : pile(r.width, 13) });
+    });
+    var sh = sheets[0] && sheets[0].getBoundingClientRect(); if (sh) busy.push([sh.left, sh.right]);
+    // 何にも隠れていない左右のすき間（雪をここに多めに降らせる）
+    busy.sort(function(a, b){ return a[0] - b[0]; }); gaps = []; var x = 0;
+    busy.forEach(function(b){ if (b[0] - x > 5) gaps.push([x, b[0]]); x = Math.max(x, b[1]); }); if (W - x > 5) gaps.push([x, W]);
+    gf.clearRect(0, 0, W, V); caps.forEach(function(z){ ease(z.p); paint(gf, z.p, z.x, z.y, true); });
+  }
+  // 雪の粒（先に描いておいて写す。明るい背景でも見えるよう、うすい青の影をつける）
+  var dot = document.createElement('canvas'); dot.width = dot.height = 32;
+  (function(g){ var a = g.createRadialGradient(16, 16, 2, 16, 16, 15); a.addColorStop(0, '#fff'); a.addColorStop(.6, 'rgba(255,255,255,.96)'); a.addColorStop(.76, 'rgba(140,170,205,.42)'); a.addColorStop(1, 'rgba(140,170,205,0)'); g.fillStyle = a; g.fillRect(0, 0, 32, 32); })(dot.getContext('2d'));
+  function fresh(f, any){
+    f.r = R(2.2, 6.2); f.v = R(26, 48) * (f.r / 4.4 * .6 + .4); f.a = R(4, 16); f.w = R(.5, 1.2); f.p = R(0, 6.3); f.t = 0;
+    var tot = 0, i, u; gaps.forEach(function(g){ tot += g[1] - g[0]; });
+    if (tot && Math.random() < .8) { u = Math.random() * tot; for (i = 0; i < gaps.length - 1 && u > gaps[i][1] - gaps[i][0]; i++) u -= gaps[i][1] - gaps[i][0]; f.x = gaps[i][0] + u; f.a = Math.min(f.a, (gaps[i][1] - gaps[i][0]) / 3); } else f.x = R(0, W);
+    f.y = any ? R(topY, footY) : topY - 8 - R(0, 40); return f;
+  }
+  function draw(dt){
+    var want = Math.max(40, Math.min(130, Math.round(W / 14)));
+    while (flakes.length < want) flakes.push(fresh({}, true)); flakes.length = want;
+    gb.clearRect(0, 0, W, V);
+    var tops = []; sheets.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.top > 0 && r.top < V + 20) { if (!s._sn || s._sn.w !== r.width) s._sn = pile(r.width, 17); ease(s._sn); tops.push([r, s._sn]); } });
+    ease(floor);
+    flakes.forEach(function(f){
+      var y0 = f.y; f.t += dt; f.y += f.v * dt; var x = f.x + Math.sin(f.p + f.t * f.w) * f.a, i, gone = false;
+      for (i = 0; i < tops.length; i++) { var r = tops[i][0]; if (x > r.left && x < r.right) { var s = r.top - at(tops[i][1], x - r.left); if (y0 <= s && f.y >= s) { land(tops[i][1], x - r.left, f.r); gone = true; } } }
+      if (!gone && f.y >= footY - at(floor, x)) { land(floor, x, f.r); gone = true; }
+      if (gone || f.y > V) { fresh(f); return; }
+      var z = f.r * 2.7; gb.drawImage(dot, x - z / 2, f.y - z / 2, z, z);
+    });
+    tops.forEach(function(t){ paint(gb, t[1], t[0].left, t[0].top, true); });
+    paint(gb, floor, 0, footY, false);
+  }
+  var last = 0, seen = 0;
+  function loop(t){
+    requestAnimationFrame(loop);
+    if (t - last < 32 || H.classList.contains('xm-off')) return;   // 1秒に30回まで
+    var dt = Math.min(.1, (t - last) / 1000); last = t;
+    if (!W || t - seen > 500) { seen = t; look(); }
+    draw(dt);
+  }
+  requestAnimationFrame(loop);
+  // 隠れていたあいだの分は、戻ったときに時刻に合わせて積もらせる
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { W = 0; caps = []; sheets.forEach(function(s){ s._sn = null; }); } });
+
+  /* ---------------------------------------------------------------- サンタのそり（右向き。420×150） */
+  function leg(x, y, c){ return '<g class="' + c + '" style="transform-origin:' + x + 'px ' + y + 'px"><path d="M' + x + ' ' + y + 'l3 17l-5 15" stroke="#8a5229" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + (x - 2) + ' ' + (y + 31) + 'l1 3" stroke="#3b2414" stroke-width="6.5" stroke-linecap="round"/></g>'; }
+  function deer(x, cls, nose){
+    return '<g transform="translate(' + x + ' 0)"><g class="bob ' + cls + '">' + leg(16, 88, 'lb') + leg(56, 88, 'lf') +
+      '<path d="M4 72q-7-5-6-12q7 1 10 8z" fill="#e8c9a0"/><ellipse cx="36" cy="79" rx="33" ry="16" fill="#a0632f"/><ellipse cx="38" cy="87" rx="22" ry="7" fill="#c98f58"/>' +
+      '<path d="M50 78L62 44L79 52L68 86Z" fill="#a0632f"/>' + leg(22, 88, 'lf') + leg(62, 88, 'lb') +
+      '<path d="M67 34q-7-9-4-22m-1 12q-7-2-9-9m22 17q1-11 9-17m-6 9q7 1 11-4" stroke="#6b3f1d" stroke-width="3.6" stroke-linecap="round" fill="none"/>' +
+      '<path d="M60 40l-12-5q3 10 12 11z" fill="#8a5229"/><ellipse cx="75" cy="44" rx="16" ry="11.5" transform="rotate(16 75 44)" fill="#a0632f"/><ellipse cx="86" cy="49" rx="8" ry="6.5" fill="#e8c9a0"/>' +
+      '<circle cx="76" cy="40" r="2.6" fill="#1f2933"/><circle cx="77" cy="39" r=".9" fill="#fff"/><circle cx="93" cy="47" r="' + (nose ? 5 : 3.4) + '" fill="' + (nose ? '#e11d2e' : '#3b2414') + '"/>' + (nose ? '<circle cx="91.5" cy="45.5" r="1.5" fill="#fff" opacity=".85"/>' : '') +
+      '<path d="M53 66l19 8" stroke="#d92b2b" stroke-width="6" stroke-linecap="round"/><circle cx="63" cy="73" r="4" fill="#f5c518" stroke="#b7791f"/><path d="M36 63v32" stroke="#d92b2b" stroke-width="5"/></g></g>';
+  }
+  var SVG = '<svg viewBox="0 0 420 150">' +
+    '<path d="M118 80Q190 96 236 78M118 80Q260 104 336 78" stroke="#7a1f1f" stroke-width="2.2" fill="none"/>' +
+    '<g class="bob"><path d="M22 60q-14 26 6 44h30l4-46q-22-16-40 2z" fill="#9a6a3a"/><path d="M27 58q12-9 32-3" stroke="#f5c518" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    '<rect x="42" y="42" width="20" height="18" rx="2" fill="#1668B5" transform="rotate(-12 52 51)"/><path d="M50 41l4 19" stroke="#f5c518" stroke-width="4"/>' +
+    '<ellipse cx="90" cy="80" rx="23" ry="26" fill="#d92b2b"/><path d="M68 88h44" stroke="#1f2933" stroke-width="7"/><rect x="92" y="83" width="11" height="10" rx="2" fill="#f5c518"/>' +
+    '<path d="M98 72L120 80" stroke="#c02020" stroke-width="11" stroke-linecap="round"/><circle cx="121" cy="80" r="6" fill="#22a45a"/>' +
+    '<g class="wave" style="transform-origin:76px 68px"><path d="M76 68L62 40" stroke="#d92b2b" stroke-width="11" stroke-linecap="round"/><path d="M58 40l10-4" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="31" r="6.5" fill="#22a45a"/></g>' +
+    '<circle cx="94" cy="42" r="17" fill="#ffd9b8"/><path d="M78 43q-3 30 18 30q18 0 17-24q-6 5-12 2q-8 5-14-2q-5 1-9-6z" fill="#fff" stroke="#dbe3ec"/>' +
+    '<circle cx="93" cy="38" r="2.5" fill="#1f2933"/><circle cx="104" cy="38" r="2.5" fill="#1f2933"/><circle cx="101" cy="45" r="4" fill="#f08080"/><path d="M95 54q5 4 9 0" stroke="#b4433f" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M77 31Q80 6 100 12Q72 4 58 20Q68 16 77 31L112 29Q110 12 98 11z" fill="#d92b2b"/><path d="M78 30Q95 22 112 29" stroke="#fff" stroke-width="8.5" stroke-linecap="round" fill="none"/><circle cx="58" cy="21" r="6" fill="#fff" stroke="#dbe3ec"/>' +
+    '<path d="M8 66Q0 62 4 54M8 64Q14 118 40 118H112Q140 118 146 84Q148 70 138 68Q130 68 132 76Q130 92 112 92H50Q28 92 22 64Q14 54 8 64Z" fill="#b91c1c" stroke="#7f1212" stroke-width="2"/><path d="M20 80q8 24 26 25h66q18 0 26-18" stroke="#f5c518" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M46 118v14M108 118v14M20 132H132Q152 132 152 116" stroke="#b7791f" stroke-width="5" stroke-linecap="round" fill="none"/></g>' +
+    deer(208, 'r2', false) + deer(308, '', true) + '</svg>';
+
+  var flying = false;
+  function santa(){
+    if (flying) return; flying = true;
+    var w = innerWidth, h = innerHeight, k = Math.min(1, w / 700), sw = 420 * k, dir = Math.random() < .5 ? 1 : -1, top = Math.max(90, h * .2);
+    var e = document.createElement('div'); e.className = 'sn-s'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = SVG; document.body.appendChild(e);
+    var a = dir > 0 ? -sw - 20 : w + 20, b = dir > 0 ? w + 20 : -sw - 20, fr = [], N = 24, dur = Math.max(9000, Math.min(17000, w * 9)), i;
+    function py(f){ return top + Math.sin(f * Math.PI * 3) * 26 - Math.sin(f * Math.PI) * 24; }
+    for (i = 0; i <= N; i++) { var f = i / N, sl = (py(f + .01) - py(f)) / ((b - a) * .01) * 57 * dir;
+      fr.push({ transform: 'translate(' + (a + (b - a) * f) + 'px,' + py(f) + 'px) translate(' + (sw / 2) + 'px,0) scale(' + (dir * k) + ',' + k + ') rotate(' + sl.toFixed(1) + 'deg) translate(-210px,0)' }); }
+    e.style.transformOrigin = '0 0';
+    var an = e.animate(fr, { duration: dur, easing: 'linear', fill: 'both' });
+    var t0 = performance.now(), tm = setInterval(function(){   // そりの後ろに星のくず
+      var f = (performance.now() - t0) / dur; if (f > 1 || document.hidden) return;
+      var p = document.createElement('div'); p.className = 'sn-p'; p.textContent = Math.random() < .5 ? '✦' : '✧'; p.setAttribute('aria-hidden', 'true');
+      p.style.left = (a + (b - a) * f + (dir > 0 ? 0 : sw)) + 'px'; p.style.top = (py(f) + R(60, 125) * k) + 'px'; document.body.appendChild(p);
+      p.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'translateY(46px) scale(.3) rotate(90deg)' }], { duration: 1500 }).onfinish = function(){ p.remove(); };
+    }, 110);
+    an.onfinish = function(){ clearInterval(tm); e.remove(); flying = false; };
+  }
+  function ready(){ return !document.hidden && !H.classList.contains('vg-locked') && !H.classList.contains('xm-off'); }
+  if (sq === 'now') setTimeout(santa, 3000);
+  else setInterval(function(){ if (S.done || Date.now() < S.due || !ready()) return; S.done = Date.now(); save(); santa(); }, 3000);
+})();
+</script>
+<!-- snow:end -->
 </body>
 </html>

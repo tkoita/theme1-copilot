@@ -500,6 +500,46 @@ html:not(.sm-wide):not(.sm-open) .sm-tab{display:block;}
 @media print{.adv{display:none!important;}}
 @media print{.sm,.sm-tab{display:none!important;}html.sm-wide body{padding-left:0;}}
 </style>
+<style>
+/* ---- チームごとの注意点（2026-12-16、小板さん。teamnote.js）---- */
+.tnwrap{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:20px;}
+.tnwrap[hidden]{display:none!important;}
+.tncard{position:relative;background:#fff;width:100%;max-width:680px;max-height:calc(100vh - 40px);overflow:auto;border-radius:14px;border-top:10px solid #b91c1c;box-shadow:0 14px 44px rgba(0,0,0,.35);padding:20px 28px 18px;color:#1f2937;}
+.tncard .tnteam{display:inline-block;font-weight:900;font-size:13px;color:#fff;background:#b91c1c;border-radius:6px;padding:2px 10px;letter-spacing:.04em;}
+.tncard h2{margin:8px 0 8px;padding:0;border:0;background:none;font-size:24px;line-height:1.35;color:#7f1d1d;}
+.tncard h2::before,.tncard h2::after{content:none;}
+.tncard .tnlead{margin:0 0 12px;font-size:14.5px;line-height:1.8;}
+.tncard .tnlist{margin:0;padding:0;list-style:none;counter-reset:tn;}
+.tncard .tnlist li{counter-increment:tn;position:relative;margin:0 0 10px;padding:10px 14px 10px 46px;background:#fef2f2;border-left:6px solid #ef4444;border-radius:8px;font-size:14px;line-height:1.8;}
+.tncard .tnlist li::before{content:counter(tn);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:#b91c1c;color:#fff;font-weight:900;font-size:13px;line-height:24px;text-align:center;}
+.tncard .tnlist li b.tnh{display:block;font-size:15.5px;color:#7f1d1d;margin-bottom:2px;}
+.tncard .tnx{position:absolute;right:10px;top:6px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#64748b;padding:4px 8px;}
+.tncard .tnx:hover{color:#111827;}
+.tncard .tnfoot{text-align:center;margin-top:14px;}
+.tncard .tnok{font-weight:800;font-size:15px;padding:10px 24px;border-radius:24px;border:0;background:#b91c1c;color:#fff;cursor:pointer;}
+.tncard .tnok:hover{background:#991b1b;}
+.tncard .tnhint{font-size:12.5px;color:#4b5563;margin:8px 0 0;}
+html.tn-open{overflow:hidden;}
+.tnrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.tnlink{font-size:11.5px;font-weight:800;color:#b91c1c!important;background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:0 8px;text-decoration:none!important;white-space:nowrap;line-height:1.55;}
+.tnlink:hover{background:#fecaca;}
+.tnlink[hidden]{display:none!important;}
+.tnlink.tnfloat{position:fixed;right:14px;top:64px;z-index:80;font-size:13px;padding:3px 10px;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+@media print{.tnwrap,.tnlink{display:none!important;}}
+/* 黄色の警告（2026-12-23、小板さん。第3週目 C。teamnote.css のあとに重ねる）*/
+.tncard{border-top-color:#facc15;}
+.tncard .tnteam{color:#422006;background:#facc15;}
+.tncard h2{color:#713f12;}
+.tncard h2::before{content:none;}
+.tncard .tnteam::before{content:"⚠ ";}
+.tncard .tnlist li{background:#fef9c3;border-left-color:#eab308;}
+.tncard .tnlist li::before{background:#facc15;color:#422006;}
+.tncard .tnlist li b.tnh{color:#713f12;}
+.tncard .tnok{background:#facc15;color:#422006;}
+.tncard .tnok:hover{background:#eab308;}
+.tnlink{color:#713f12!important;background:#fef08a;border-color:#eab308;}
+.tnlink:hover{background:#fde047;}
+</style>
 </head>
 <body>
 
@@ -2053,6 +2093,92 @@ app.js</pre>
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<script>window.TEAMNOTES = {"C-1": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-1 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">16:40 から会う相手を、いま決める（1-4）<\/b>記録では、今日また会えそうな相手は1人だけで、時刻が書いてありません。13:30 までに連絡して、時刻を決めてください。会えなくなったら、<a class=\"ulink\" href=\"#s1-4\">1-4<\/a> の「代わりの相手」を探します。<\/li><li><b class=\"tnh\">「直す3つ」の候補<\/b>記録に多かったのは、次の3つです。<br>・追加した商品が、調味料・野菜などの分類に入らず「追加商品」に入る<br>・定番のボタンを続けて押すと、同じ商品が何個も増える<br>・はじめて見た人に、何をするアプリか伝わらない<\/li><li><b class=\"tnh\">最初から入っている商品にも戸惑っている<\/b>チェック済みの商品が最初から入っていて、「これ以上何をすればいいのか」と止まった人がいます。3つを選ぶときに、あわせて考えてください。<\/li><\/ol>", "C-2": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-2 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">「直す3つ」が足りなくなりそうです<\/b>5人とも「迷わなかった」で、直す点としてはっきりしているのは「誤字を消せない」くらいです。<a class=\"ulink\" href=\"#s2-1\">2-1<\/a> では、5人の ★ の言葉と「止まった場所」を読み直して、残りを探してください。<\/li><li><b class=\"tnh\">それでも足りないとき<\/b>自分たちのスマホで公開URLを開き、相手に頼んだ操作をもう一度通してみます。登録したものが増えたときに探しにくいなど、使う人が困りそうな場面から選べます。<\/li><li><b class=\"tnh\">時刻が決まっていない相手がいる（1-4）<\/b>再訪が「後日」「帰宅後」の相手は、今日の 16:40〜17:30 に会えるかを確かめてください。会えない相手は、宿題①の分に回します。<\/li><\/ol>", "C-3": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-3 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">会う時刻が 17:30 に重なっている（1-4）<\/b>3人とも 17:30 で、場所も自宅と大学に分かれています。再テストは 17:30 までなので、時刻を早めてもらうか、誰がどこへ行くかを、いま決めてください。17:30 より後になる相手は、宿題①の分です。<\/li><li><b class=\"tnh\">テストのときの画面が、いまと違うかもしれない<\/b>「明日」のボタンが動かないという記録がありますが、12/18 に公開した版では動く作りです。直す前に、公開URLをスマホで開き直して、いまも起きるかを確かめてください。もう直っているものは、3つに入れません。<\/li><li><b class=\"tnh\">「直す3つ」の候補<\/b>いまの画面でも確かめたうえで選んでください。<br>・2人目からの家族の登録のしかたが分かりにくい<br>・「全部消す」で、どこまで消えるのか分からない<br>・人数を変えても、すぐに変わらない<\/li><\/ol>", "C-4": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-4 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">今日会えるのは、学生2人だけです（1-4）<\/b>2人とも 16:40 なので、分かれて行くか、順番を決めてください。学生ではない3人は「会えない」となっています。宿題①で会えるように、日を決めて頼んでおきます。<\/li><li><b class=\"tnh\">「直す3つ」の候補<\/b>記録に出ていたのは、次の3つです。<br>・「理解した」を押すと、登録したもの全部が理解済みになり、戻せない<br>・登録しても、下の一覧に出たことに気づかない<br>・何を書けばよいか分からない（記入例がない）<\/li><li><b class=\"tnh\">「誰が読んだか分からない」は大きな直し<\/b>名前を出すには、作りを広く変えることになります。今日の3つに入れるなら、16:20 のマージに間に合う大きさに小さくしてください。<\/li><\/ol>", "C-5": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-5 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">まだ <code>main<\/code> に入っていない作業がある<\/b>12/21 に作った4つ（残量の表示、献立の追加、食材の編集、削除ボタン）が、ブランチに残ったままです。<a class=\"ulink\" href=\"#s2-1\">2-1<\/a> で3つを選ぶときに、今日使うかどうかをチームで決めてください。選んだ3つに関係しないものは、今日は入れません。<\/li><li><b class=\"tnh\">外のサイトの献立は、入れる前に教員に声をかける<\/b>追加した献立は、レシピのサイトをもとにしています。公開URLは誰でも見られるので、<code>main<\/code> に入れる前に相談してください。<\/li><li><b class=\"tnh\">要望は、小さくして選ぶ<\/b>カロリー・調理時間・分量・ジャンルなど、情報を足してほしいという声が中心でした。全部は入らないので、16:20 に間に合う3つに絞ります。<\/li><li><b class=\"tnh\">16:40〜17:30 に会えるのは2人です（1-4）<\/b>17:00 と 17:20 で場所が違うので、誰が行くかを決めてください。夜に会う相手は、宿題①の分です。<\/li><\/ol>", "C-6": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-6 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">回る順番と担当を決める（1-4）<\/b>5人と約束できていますが、16:40 から 17:20 までに、別々の場所を回る予定です。1人では回れないので、分担を決めてください。「予定・要確認」の相手には、今日の都合を確かめます。<\/li><li><b class=\"tnh\">「直す3つ」の候補<\/b>「在庫に、何をどこまで書けばよいか迷う」という声が、複数の人から出ています。まずこれを入れて、残りの2つを選んでください。<\/li><li><b class=\"tnh\">再テストの記録には、時刻まで書く<\/b>第2週目の記録の日時に、時刻がありませんでした。今日は「12/23 16:50」のように、時刻まで書いてください。<\/li><\/ol>", "C-7": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-7 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">今日会える相手が1人だけです（1-4）<\/b>17:00 の1人だけで、ほかの4人は「会えない」となっています。約束の時刻に遅れないように出てください。会えなくなったら、<a class=\"ulink\" href=\"#s1-4\">1-4<\/a> の「代わりの相手」を探します。<\/li><li><b class=\"tnh\">残りの4人とは、宿題①の日を決める<\/b>再テストは、宿題①と合わせて最低3人です。今日の1人だけでは足りないので、第4週目（1/13）までに会える日を頼んでおきます。<\/li><li><b class=\"tnh\">「直す3つ」の候補<\/b>記録に出ていたのは、次の3つです。<br>・最後の人の割合を、自分で入れないといけない<br>・人数を変えると、割合を入れ直すのか分からない<br>・割り切れないとき、余りを誰が払うのか分からない<\/li><\/ol>", "C-8": "<p class=\"tnlead\">第2週目の提出物を読んだ教員から、C-8 への注意点です。PART 2 に入る前（13:30 まで）に、チームの全員で読んでください。<\/p><ol class=\"tnlist\"><li><b class=\"tnh\">16:40 になったら、すぐに出る（1-4）<\/b>JM のカウンターの2人に会えるのは、17:00 までです。先にこの2人に会ってください。もう1人の「会える」相手は時刻が書いていないので、いま決めます。<\/li><li><b class=\"tnh\">「直す3つ」の候補<\/b>記録に出ていたのは、次の3つです。<br>・送信できたかどうかが分からない（一覧が見えず、何度も押した人がいる）<br>・教室名の例が「1年1組」で、教室番号だけでよいのか迷う<br>・機械の種類や不具合の内容が空のままでも、送信できる<\/li><li><b class=\"tnh\">会えない2人は、宿題①で会う<\/b>2人は「16:40〜17:30 に会えない」となっています。第4週目（1/13）までに会える日を頼んでおいてください。<\/li><\/ol>"};</script>
+<script>
+// ---- チームごとの注意点（2026-12-16、小板さん。C グループ第2週目の C-6・C-9）----
+// window.TEAMNOTES = {"C-6": "<p>…</p><ol>…</ol>"} のうち、自分のチームのものだけを、資料を開いたときに出す。
+// チーム番号は live.js の join の返事（「名簿」の C 列）から受け取る（できごと theme1team）。
+// 返事が来ないとき（送る先につながらないなど）は、5秒待ってから theme1-myinfo のチーム番号を使う。
+// 自動で出すのは、そのブラウザで1日1回（「読みました」を押すまで、開くたびに出る）。そのあとは、ヘッダの「C-6チームの注意点」からいつでも開ける。
+// 確かめ用：URL に ?teamnote=C-6 を付けると、学籍番号に関係なく、そのチームの注意点を出す（読んだ記録は残さない）。
+(function(){
+  var N = window.TEAMNOTES || {};
+  if (!Object.keys(N).length) return;
+  var SEEN = (window.LIVE_KEY || 'theme1') + '-tn-seen';
+  var T0 = Date.now();
+  function store(k, v){ try{ if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); }catch(e){ return ''; } }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function norm(t){
+    t = String(t || '').replace(/[Ａ-Ｚａ-ｚ０-９－]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/[ー−‐]/g, '-').replace(/\s/g, '').toUpperCase();
+    var m = t.match(/^([A-Z])-?0*(\d{1,2})$/);
+    return m ? m[1] + '-' + m[2] : '';
+  }
+  var q = (location.search.match(/[?&]teamnote=([^&#]+)/) || [])[1];
+  var force = q ? norm(decodeURIComponent(q)) : '';
+  var team = force, fromJoin = false, shown = '';
+
+  var wrap = document.createElement('div');
+  wrap.className = 'tnwrap'; wrap.hidden = true;
+  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'tn-h');
+  wrap.innerHTML = '<div class="tncard"><button type="button" class="tnx" aria-label="閉じる">×</button><div class="tnbody"></div>'
+    + '<div class="tnfoot"><button type="button" class="tnok">読みました（閉じる）</button><p class="tnhint"></p></div></div>';
+  document.body.appendChild(wrap);
+  var body = wrap.querySelector('.tnbody'), hint = wrap.querySelector('.tnhint');
+
+  // ヘッダの「みんなの進み具合 ↓」の右に置く。無い資料では、右上に浮かせる
+  var link = document.createElement('a');
+  link.className = 'tnlink'; link.href = '#teamnote'; link.hidden = true;
+  var mid = document.querySelector('.topnav .midstack .mid');
+  if (mid){
+    var row = document.createElement('div'); row.className = 'tnrow';
+    mid.parentNode.insertBefore(row, mid); row.appendChild(mid); row.appendChild(link);
+  } else {
+    link.classList.add('tnfloat'); document.body.appendChild(link);
+  }
+
+  function label(t){ return t + 'チームの注意点'; }
+  function locked(){ return document.documentElement.classList.contains('vg-locked'); }
+  function open(){
+    var n = N[team]; if (!n) return;
+    body.innerHTML = '<div class="tnteam">チーム ' + team + '</div><h2 id="tn-h">' + label(team) + '</h2>' + n;
+    hint.textContent = 'このあとは、画面の上の「' + label(team) + '」から、いつでも開けます。';
+    wrap.hidden = false; document.documentElement.classList.add('tn-open');
+    try{ wrap.querySelector('.tnok').focus({preventScroll: true}); }catch(e){}
+  }
+  function close(){
+    if (wrap.hidden) return;
+    wrap.hidden = true; document.documentElement.classList.remove('tn-open');
+    if (team && !force) store(SEEN, today() + '|' + team);
+  }
+  function apply(){
+    var has = !!N[team];
+    link.hidden = !has;
+    if (!has){ wrap.hidden = true; document.documentElement.classList.remove('tn-open'); shown = ''; return; }
+    link.textContent = label(team);
+    if (locked() || shown === team) return;   // 学籍番号の入口が出ているあいだは待つ
+    shown = team;
+    if (!force && store(SEEN) === today() + '|' + team) return;   // 今日このブラウザで「読みました」を押していれば、自動では出さない
+    open();
+  }
+  // live.js が、名簿から分かったチーム番号を知らせる（名簿にない番号・TA の番号は空）
+  window.addEventListener('theme1team', function(e){ if (force) return; fromJoin = true; team = norm(e.detail); apply(); });
+  function fallback(){
+    if (force || fromJoin) return;
+    if (window.LIVE_URL && Date.now() - T0 < 5000) return;   // まず名簿の返事を待つ（前の人のチーム番号が残っていることがあるため）
+    var t = ''; try{ t = (JSON.parse(localStorage.getItem('theme1-myinfo') || '{}') || {}).team || ''; }catch(e){}
+    team = norm(t);
+  }
+  setInterval(function(){ fallback(); apply(); }, 1000);
+
+  link.addEventListener('click', function(e){ e.preventDefault(); if (N[team]) open(); });
+  wrap.querySelector('.tnx').addEventListener('click', close);
+  wrap.querySelector('.tnok').addEventListener('click', close);
+  wrap.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('.tnbody a'); if (a) close(); });   // 本文の中のリンク（3-1 など）を押したら閉じて、その節へ
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  window.addEventListener('hashchange', function(){ if (location.hash === '#teamnote' && N[team]) open(); });
+})();
+</script>
 <script>
 // ---- 右上の現在時刻：いま見ている PART の予定の終わりの5分前から黄色、過ぎたら赤（授業の日＝水曜の 13:00〜18:10 だけ色を付ける）
 (function(){
@@ -2189,29 +2315,6 @@ app.js</pre>
 window.addEventListener('beforeprint',function(){document.querySelectorAll('details.planb').forEach(function(d){d.dataset.wasOpen=d.open?'1':'0';d.open=true;});});
 window.addEventListener('afterprint',function(){document.querySelectorAll('details.planb').forEach(function(d){d.open=(d.dataset.wasOpen==='1');});});
 </script>
-<!-- sitefooter:start -->
-<style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
-<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-23 06:05</b></span></div></footer>
-<script>(function(){
-var f=document.querySelector('footer.nislab-foot');if(!f)return;
-try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
- if(c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)')f.style.background=c.backgroundColor;
- if(c.borderBottomColor&&parseFloat(c.borderBottomWidth)>0)f.style.borderTopColor=c.borderBottomColor;}}catch(e){}
-var busy=false;
-function lift(){busy=false;var h=f.offsetHeight,vh=innerHeight;
- var els=document.body.querySelectorAll(':scope > *, :scope > * > *');
- for(var i=0;i<els.length;i++){var el=els[i];if(el===f||f.contains(el))continue;
-  var cs=getComputedStyle(el);if(cs.position!=='fixed')continue;
-  var b=el.getAttribute('data-nf-b');
-  if(b===null){if(cs.bottom==='auto'||cs.top!=='auto'&&parseFloat(cs.top)<vh*0.5)continue;
-   b=parseFloat(cs.bottom);if(!(b<120))continue;el.setAttribute('data-nf-b',b);}
-  el.style.setProperty('bottom',(parseFloat(b)+h)+'px','important');}}
-function req(){if(!busy){busy=true;requestAnimationFrame(lift);}}
-req();addEventListener('load',req);addEventListener('resize',req);
-try{new MutationObserver(req).observe(document.body,{childList:true,subtree:false});}catch(e){}
-setTimeout(req,1500);
-})();</script>
-<!-- sitefooter:end -->
 <!-- bgphoto:start -->
 <script>/* ============================================================================
  * bgphoto.js — 資料の背景（灰色のところ）に、明るい風景の写真を出す（2026-12-06 作成・2026-12-07 改訂、小板）
@@ -2827,6 +2930,29 @@ setTimeout(req,1500);
 })();
 </script>
 <!-- xmas:end -->
+<!-- sitefooter:start -->
+<style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-23 12:29</b></span></div></footer>
+<script>(function(){
+var f=document.querySelector('footer.nislab-foot');if(!f)return;
+try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
+ if(c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)')f.style.background=c.backgroundColor;
+ if(c.borderBottomColor&&parseFloat(c.borderBottomWidth)>0)f.style.borderTopColor=c.borderBottomColor;}}catch(e){}
+var busy=false;
+function lift(){busy=false;var h=f.offsetHeight,vh=innerHeight;
+ var els=document.body.querySelectorAll(':scope > *, :scope > * > *');
+ for(var i=0;i<els.length;i++){var el=els[i];if(el===f||f.contains(el))continue;
+  var cs=getComputedStyle(el);if(cs.position!=='fixed')continue;
+  var b=el.getAttribute('data-nf-b');
+  if(b===null){if(cs.bottom==='auto'||cs.top!=='auto'&&parseFloat(cs.top)<vh*0.5)continue;
+   b=parseFloat(cs.bottom);if(!(b<120))continue;el.setAttribute('data-nf-b',b);}
+  el.style.setProperty('bottom',(parseFloat(b)+h)+'px','important');}}
+function req(){if(!busy){busy=true;requestAnimationFrame(lift);}}
+req();addEventListener('load',req);addEventListener('resize',req);
+try{new MutationObserver(req).observe(document.body,{childList:true,subtree:false});}catch(e){}
+setTimeout(req,1500);
+})();</script>
+<!-- sitefooter:end -->
 <!-- viewlog:start -->
 <style>/* ---- 学籍番号の入口（3科目共通。共通/live/viewgate.js といっしょに使う。2026-11-11）---- */
 html.vg-locked body > *:not(.vg-gate){filter:blur(7px);pointer-events:none;user-select:none;}

@@ -664,6 +664,7 @@ html.tn-open{overflow:hidden;}
     var p = parse(m[3]), x = toLch(p[0], p[1], p[2]);
     if (x[0] > .4 || /:(hover|before|after)/.test(r.selectorText)) return;
     var e = first(r.selectorText);
+    if (e === root || e === document.body) return;   // ページ全体の地（近未来の背景など）は囲みではない．入れると，中の色がすべて変わらなくなる
     if (e && !e.closest('svg') && (e.tagName === 'PRE' || e.offsetHeight > 70)) dark.push(r.selectorText);
   }
   function walk(rules, t, fn) {

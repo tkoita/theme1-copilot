@@ -932,6 +932,67 @@ html.tn-open{overflow:hidden;}
     </tbody>
   </table>
 
+  <h2 id="askai" style="scroll-margin-top:70px;">AI に質問・コメントする（授業について）</h2>
+  <p class="note">この授業について、大学の Microsoft 365 の Copilot に質問やコメントを送れます。欄に書いて「送る文をコピーする」を押すと、この週の時刻や決まりを添えた文ができるので、Copilot に貼って送ります。<br>AI の答えは間違うことがあります。時刻・締切・提出先は、この資料で確かめてください。氏名・学籍番号・パスワード、テスト協力者が分かることは書きません。この欄に書いたものは教員には届きません。教員に伝えたいことは、授業アンケートに書いてください。急ぐときは「TA HELP!」です。</p>
+<!-- askai:start -->
+<style>
+.askai{margin-top:12px;padding:14px 16px;border:1px solid #74c8bc;border-left:6px solid #0f766e;border-radius:8px;}
+.askai fieldset{border:0;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;}
+.askai label.aq{display:block;margin:10px 0 4px;font-size:13.5px;font-weight:700;}
+.askai textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.6;padding:8px 10px;border:1px solid #7b8ea3;border-radius:6px;background:#fff;color:#1f2933;resize:vertical;}
+.askai .aex{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 0;}
+.askai .aex button{font:inherit;font-size:12.5px;line-height:1.45;text-align:left;padding:5px 11px;border:1px solid #0f766e;border-radius:14px;background:#fff;color:#0b5c55;cursor:pointer;}
+.askai .ago{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;}
+.askai .ago button{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border:0;border-radius:6px;background:#0f766e;color:#fff;cursor:pointer;}
+.askai .ago a{font-size:13.5px;font-weight:700;}
+.askai .ast{margin:8px 0 0;font-size:13px;font-weight:700;min-height:1.6em;}
+.askai summary{cursor:pointer;font-size:13px;}
+@media print{.askai{display:none;}}
+</style>
+<div class="askai">
+  <fieldset><label><input type="radio" name="askkind" value="q" checked> 質問</label><label><input type="radio" name="askkind" value="c"> コメント（感想・分かりにくかった所）</label></fieldset>
+  <div class="apre"><label class="aq" for="ask-own">① 自分の考え（先に書く）</label>
+  <textarea id="ask-own" rows="2" maxlength="600" placeholder="例：同じファイルだから、前の人のマージを待つのだと思う。見当がつかなければ「分からない」だけでも"></textarea></div>
+  <label class="aq" for="ask-text"><span class="an">② AI に聞きたいこと</span></label>
+  <textarea id="ask-text" rows="3" maxlength="1000"></textarea>
+  <div class="aex" aria-label="例"></div>
+  <div class="ago"><button type="button">送る文をコピーする</button><a href="https://doshisha.ex-tic.com/" target="_blank" rel="noopener">Microsoft 365 の Copilot を開く ↗</a></div>
+  <p class="ast" role="status"></p>
+  <details hidden><summary>コピーした文を見る</summary><textarea class="aout" rows="10" readonly aria-label="コピーした文"></textarea></details>
+</div>
+<script>
+// AI への質問・コメント（2026-12-31）。送る文を組み立ててコピーするだけ。どこにも送らず、残さない。
+// 資料の決まりは、案内アバターの台詞（window.THEME1_AVATAR の day・topics）から付ける
+(function(){
+  var W = 3, EX = {"q": ["なぜ、同じファイルは前の人のマージのあとで直すのですか？", "テスト協力者の言葉から、直すことを3つに絞るには、どう考えればよいですか？", "再テストで、こちらから説明してはいけないのはなぜですか？", "Issue の番号を Pull Request に書くと、何がよいのですか？"], "c": ["リレーで待つ時間が長く、何をすればよいか迷いました。", "直したのに、再テストで同じ所で止まられました。"]}, box = document.querySelector('.askai'), own = document.getElementById('ask-own'), txt = document.getElementById('ask-text'), ex = box.querySelector('.aex'), st = box.querySelector('.ast'), det = box.querySelector('details'), out = box.querySelector('.aout');
+  function kind(){ return box.querySelector('input[name=askkind]:checked').value; }
+  function draw(){
+    var q = kind() === 'q'; box.querySelector('.apre').hidden = !q; box.querySelector('.an').textContent = q ? '② AI に聞きたいこと' : '授業へのコメント';
+    ex.textContent = ''; EX[kind()].forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ txt.value = t; txt.focus(); }; ex.appendChild(b); });
+  }
+  function build(){
+    var D = window.THEME1_AVATAR, q = kind() === 'q', L = ['あなたは、大学の授業「情報システム演習実験II テーマ1：GitHub Copilot による開発実習」の第' + W + '週目を受けている学生の相談相手です。日本語で、短く答えてください。', '',
+      '【守ること】', '・授業の時刻・締切・提出先・決まりは、下の【資料の抜き書き】だけをもとに答える。書いていなければ「資料には書いていないので、教員か TA に確かめてください」と答える。', '・成績や評価を予想しない。', '・コードやレポートの完成品をまるごと書かず、考え方と次にすることを示す。'];
+    if (q) L.push('・はじめに、私の考えの合っている所と違う所を言い、そのあとで説明する。最後に、私が分かったかを確かめる問いを1つ出す。', '', '【私の考え】', own.value.trim(), '', '【質問】', txt.value.trim());
+    else L.push('・コメントの中の困りごとを1つにしぼって言い直し、次に私が試せることを1つ挙げる。ほめるだけで終わらない。', '', '【授業へのコメント】', txt.value.trim());
+    if (D){ L.push('', '【資料の抜き書き（第' + W + '週目）】', D.day.map(function(r){ return r[0] + ' ' + r[1]; }).join('／')); Object.keys(D.topics).forEach(function(k){ var t = D.topics[k]; L.push('・' + t.t + '：' + t.a); }); }
+    return L.join('\n');
+  }
+  function say(t, bad){ st.textContent = t; st.style.color = bad ? '#b91c1c' : ''; }
+  box.querySelector('.ago button').onclick = function(){
+    if (kind() === 'q' && !own.value.trim()){ say('先に ① に自分の考えを書いてください。「分からない」だけでもかまいません。', 1); own.focus(); return; }
+    if (!txt.value.trim()){ say(kind() === 'q' ? '② に聞きたいことを書いてください。' : 'コメントを書いてください。', 1); txt.focus(); return; }
+    out.value = build(); det.hidden = false;
+    var ok = function(){ say('コピーしました。Copilot を開き、入力欄に Ctrl + V で貼って送ります。'); }, ng = function(){ det.open = true; out.focus(); out.select(); var r = false; try{ r = document.execCommand('copy'); }catch(e){} if (r) ok(); else say('コピーできませんでした。下の文を選んで、Ctrl + C でコピーしてください。', 1); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(ok, ng); else ng();
+  };
+  box.addEventListener('change', function(e){ if (e.target.name === 'askkind'){ draw(); say(''); } });
+  draw();
+  window.theme1AskAi = function(t){ if (t){ box.querySelector('input[value=q]').checked = true; draw(); txt.value = t; } document.getElementById('askai').scrollIntoView({block: 'start'}); own.focus({preventScroll: true}); };
+})();
+</script>
+<!-- askai:end -->
+
   <div class="foot">同志社大学　情報システム演習実験II ／ テーマ1：GitHub Copilot による開発実習 ／ 第3週目</div>
 </section>
 
@@ -3088,7 +3149,7 @@ window.addEventListener('afterprint',function(){document.querySelectorAll('detai
 <!-- xmas:end -->
 <!-- sitefooter:start -->
 <style>.nislab-foot-sp{height:44px}footer.nislab-foot{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;margin:0;padding:0 16px;max-width:none;background:rgba(220,226,233,.95);backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);border-top:1px solid #c2cbd6;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;color:#52606d}footer.nislab-foot .nf-in{height:34px;display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;overflow:hidden}footer.nislab-foot a{color:#1f5fa8;text-decoration:none}footer.nislab-foot a:hover{text-decoration:underline}footer.nislab-foot .sep{margin:0 .8em;color:#9aa5b1;font-weight:400}footer.nislab-foot .nf-upd{font-weight:400;color:#52606d}footer.nislab-foot .nf-upd b{font-weight:700;font-variant-numeric:tabular-nums}@media (max-width:560px){footer.nislab-foot .nf-mail{display:none}footer.nislab-foot .sep2{display:none}footer.nislab-foot{font-size:11px;padding:0 8px}footer.nislab-foot .sep{margin:0 .5em}}@media print{footer.nislab-foot{position:static;background:none;border-top:1px solid #ccc}.nislab-foot-sp{display:none}}</style>
-<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-23 12:29</b></span></div></footer>
+<div class="nislab-foot-sp" aria-hidden="true"></div><footer class="nislab-foot"><div class="nf-in"><a href="https://nisk.doshisha.ac.jp/" target="_blank" rel="noopener">NISLab (Koita &amp; Kohiga)</a><span class="sep">＋</span><a href="https://zenn.dev/p/nislab" target="_blank" rel="noopener">Zenn</a><span class="sep sep2">｜</span><span class="nf-mail">Koita (<a href="mailto:tkoita@mail.doshisha.ac.jp">tkoita@mail.doshisha.ac.jp</a>)</span><span class="sep">｜</span><span class="nf-upd" title="このページを最後に直した日時">最終更新 <b>2026-12-31 02:51</b></span></div></footer>
 <script>(function(){
 var f=document.querySelector('footer.nislab-foot');if(!f)return;
 try{var t=document.querySelector('.topnav,header');if(t){var c=getComputedStyle(t);
@@ -8251,6 +8312,8 @@ window.THEME1_AVATAR_IMG = {"a_cheer": "data:image/webp;base64,UklGRhjGAQBXRUJQV
     ids.forEach(function(k){ var b = el('button', '', D.topics[k].t); b.onclick = function(){ show(k); }; r.appendChild(b); }); bd.appendChild(r);
   }
   function taBtn(r){ var h = document.querySelector('.help .open'); if (!h) return; var b = el('button', 'ta', 'TA HELP! の場所'); b.onclick = function(){ close(); h.classList.remove('av-hint'); void h.offsetWidth; h.classList.add('av-hint'); }; r.appendChild(b); }
+  function aiBtn(r, q){ if (!window.theme1AskAi) return; var b = el('button', '', 'AI に質問・コメントする'); b.onclick = function(){ close(); window.theme1AskAi(q || ''); }; r.appendChild(b); }   // 本文の「AI に質問・コメントする」の欄へ（2026-12-31）
+  function aiRow(q){ var r = el('div', 'av-row'); aiBtn(r, q); if (r.firstChild) bd.appendChild(r); }
   var side = 'A';
   function dock(w){ side = w; (w === 'R' ? rslot : box).insertBefore(card, (w === 'R' ? rslot : box).firstChild); card.classList.toggle('r', w === 'R'); }
   function show(k, w){
@@ -8264,12 +8327,12 @@ window.THEME1_AVATAR_IMG = {"a_cheer": "data:image/webp;base64,UklGRhjGAQBXRUJQV
   }
   function label(id){ var m = id.match(/^s(\d)-(\d)(?:-(\d))?$/); return m ? '本文の ' + m[1] + '-' + m[2] + (m[3] ? ' の ' + '①②③④'[m[3] - 1] : '') + ' を見る' : id === 'report' ? '本文の「個人レポート」を見る' : id === 'hw' ? '本文の「宿題」を見る' : id === 'appendix' ? '付録1を見る' : /^part\d$/.test(id) ? '本文の PART ' + id.slice(4) + ' を見る' : '「今日やること」を見る'; }
   function spot(){ return D.spots[cur] || D.spots.overview; }
-  function home(){ var s = spot(); topic = ''; dock('A'); bd.textContent = ''; hdt.textContent = '案内'; face(s[1], 6); bd.appendChild(el('h4', '', s[0])); chips(s[2], 'ここでよくある質問'); chips((D.also || []).filter(function(k){ return s[2].indexOf(k) < 0; }), 'ほかに'); open(); }
+  function home(){ var s = spot(); topic = ''; dock('A'); bd.textContent = ''; hdt.textContent = '案内'; face(s[1], 6); bd.appendChild(el('h4', '', s[0])); chips(s[2], 'ここでよくある質問'); chips((D.also || []).filter(function(k){ return s[2].indexOf(k) < 0; }), 'ほかに'); aiRow(); open(); }
   function trouble(){
     topic = ''; dock('R'); bd.textContent = ''; hdt.textContent = '困ったとき'; bot.act('hi', 3); bot.say(1.6);
     bd.appendChild(el('h4', '', '何が起きましたか？')); bd.appendChild(el('p', '', '下の欄に、出たエラーの文をそのまま貼ってください。よくあるものは、ここから選べます。'));
     var h = spot()[2].filter(function(k){ return D.topics[k].who === 'R'; }), all = D.first;
-    chips(h.concat(all.filter(function(k){ return h.indexOf(k) < 0; })), 'よくあるもの'); open(); if (matchMedia('(pointer:fine)').matches) inp.focus({preventScroll: true});
+    chips(h.concat(all.filter(function(k){ return h.indexOf(k) < 0; })), 'よくあるもの'); aiRow(); open(); if (matchMedia('(pointer:fine)').matches) inp.focus({preventScroll: true});
   }
   function open(){ card.hidden = false; say.hidden = rsay.hidden = true; (side === 'R' ? rdot : dot).hidden = true; me.setAttribute('aria-expanded', side === 'A'); rme.setAttribute('aria-expanded', side === 'R'); place(); }
   function close(){ if (card.hidden) return; var f = card.contains(document.activeElement); card.hidden = true; me.setAttribute('aria-expanded', 'false'); rme.setAttribute('aria-expanded', 'false'); place(); if (f) (side === 'R' ? rme : me).focus({preventScroll: true}); }
@@ -8279,7 +8342,7 @@ window.THEME1_AVATAR_IMG = {"a_cheer": "data:image/webp;base64,UklGRhjGAQBXRUJQV
     var hit = (D.rules || []).filter(function(r){ return r[0].test(n); })[0];
     if (hit) L = [[hit[1], 99]].concat(L.filter(function(a){ return a[0] !== hit[1]; }));
     if (L.length){ show(L[0][0]); if (L.length > 1){ var m = bd.querySelector('.av-more'); if (m) { m.nextSibling.remove(); m.remove(); } chips(L.slice(1, 4).map(function(a){ return a[0]; }), 'こちらかもしれません'); } return; }
-    topic = ''; bd.textContent = ''; if (side === 'R') bot.act('shake', 2); else face('think', 6); bd.appendChild(el('h4', '', '合う答えが見つかりません')); bd.appendChild(el('p', '', 'Microsoft 365 の Copilot に、何をしたら何が起きたかを書いて聞いてみてください。それでも直らなければ、右下の「TA HELP!」を押します。')); var r = el('div', 'av-row'); taBtn(r); bd.appendChild(r); chips(spot()[2], 'ここでよくある質問'); open();
+    topic = ''; bd.textContent = ''; if (side === 'R') bot.act('shake', 2); else face('think', 6); bd.appendChild(el('h4', '', '合う答えが見つかりません')); bd.appendChild(el('p', '', 'Microsoft 365 の Copilot に、何をしたら何が起きたかを書いて聞いてみてください。それでも直らなければ、右下の「TA HELP!」を押します。')); var r = el('div', 'av-row'); aiBtn(r, q.trim()); taBtn(r); bd.appendChild(r); chips(spot()[2], 'ここでよくある質問'); open();
   }
   ask.onsubmit = function(e){ e.preventDefault(); find(inp.value); inp.select(); };
   me.onclick = function(){ if (!card.hidden && side === 'A') return close(); if (!say.hidden && say._k) show(say._k, 'A'); else home(); };
